@@ -1,9 +1,9 @@
 ---
 title: Pruebe su aplicación LLM como complemento de ChatGPT
 description: Cree un complemento ChatGPT a partir de la URL de su servidor MCP de aplicaciones LLM de Adobe y pruébelo en una conversación.
-source-git-commit: 0f9dd0a5b1008e183eb8ab5a4c2eae34a78923bb
+source-git-commit: 2892acf4b3042c296203377a06bc3ff80fd375a5
 workflow-type: tm+mt
-source-wordcount: '546'
+source-wordcount: '627'
 ht-degree: 0%
 ---
 
@@ -71,6 +71,10 @@ Compruebe que:
 - Los controles de widget funcionan según lo esperado.
 
 Compruebe también la entrada no válida, los resultados vacíos, los mensajes no relacionados que no llaman a la aplicación y las acciones que cambian datos. Revise cada mensaje de confirmación y autenticación en lugar de aprobar todas las solicitudes por adelantado.
+
+### Prueba de extensiones opcionales
+
+Si configuró [extensiones ChatGPT](/help/guides/chatgpt-extensions.md), pruebe cada punto de entrada, configuración de visualización y búsqueda del compositor seleccionados, y compare el resultado con el comportamiento esperado en esa guía. Si varios puntos de entrada utilizan el mismo widget, pruebe todas las formas seleccionadas de abrirlo, incluso sin un archivo para Global o Thread. La conexión de la aplicación o la invocación de una acción en una conversación no verifican estas funciones. Compruebe [primero los requisitos del cliente](/help/guides/chatgpt-extensions.md#before-you-begin): los puntos de entrada de archivos requieren escritorio y la extensión de OpenAI compatible con la web excluye el clásico ChatGPT.
 
 ## Actualizar después de cambios en la aplicación
 
