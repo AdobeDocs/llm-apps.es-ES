@@ -1,7 +1,7 @@
 ---
-source-git-commit: a48b4022979d9a13b4fc3aa870c4ee6375e8bc13
+source-git-commit: fa80b7b68e1b905eb22d4789a74b2f0de886d70c
 workflow-type: tm+mt
-source-wordcount: '1109'
+source-wordcount: '1179'
 ht-degree: 0%
 ---
 # Procedimiento de captura de pantalla impulsado por agente
@@ -106,6 +106,13 @@ docs-captures/<run-id>/
 Usar nombres de archivo descriptivos como `setup-choice.png`, `action-basic-info.png`,
 y `generated-action-review.png`. Conservar las capturas de origen sin cambios. Mantener sin procesar
 captura y revisa perfiles de explorador a partir de confirmaciones y archivos.
+
+Antes de editar las capturas de pantalla, pregunte al usuario qué detalles no confidenciales se deben desenfocar
+y si se agregan llamadas de contorno rojo alrededor de campos o controles relevantes.
+Reutilice las preferencias ya proporcionadas en lugar de volver a preguntar. Confirmar si
+para conservar la ventana completa o recortarla, conservando la navegación necesaria para la tarea.
+Mantenga las llamadas alejadas de las etiquetas y explique que son anotaciones, no de la interfaz de usuario
+errores. No almacene la conversación de edición ni el historial de iteraciones en la aptitud.
 
 Cree copias finales en los directorios de salida del manifiesto:
 

@@ -1,9 +1,9 @@
 ---
 title: Configuración de infraestructura
 description: Cree una aplicación LLM de Adobe con una infraestructura administrada de Adobe o proporcione dos repositorios vacíos de GitHub para que se inicialice la plataforma.
-source-git-commit: 14d94a68dabddd2f2ef2cef65c51d31645d4a958
+source-git-commit: 079eb2403f15a97842c5c336c03ec5bfe10de622
 workflow-type: tm+mt
-source-wordcount: '1337'
+source-wordcount: '1595'
 ht-degree: 0%
 ---
 
@@ -106,22 +106,51 @@ Si falta una organización o repositorio, use **[!UICONTROL Conectar otra organi
 
 Los widgets son respuestas visuales opcionales adjuntas a las acciones, como tarjetas de productos o formularios de reserva. El asistente conecta un repositorio de [!DNL Edge Delivery Services] (EDS) para hospedarlos.
 
+Utilice la misma cuenta de Adobe para [!DNL LLM Apps], el acceso al sitio de AEM y el acceso de escritura de DA.
+
+#### Conectar el repositorio de widgets {#connect-widget-repository}
+
 1. En **[!UICONTROL Origen del widget]**, seleccione **[!UICONTROL Seleccionar el repositorio del widget manualmente]**.
 2. En **[!UICONTROL Origen del código]**, seleccione **[!UICONTROL GitHub]**.
 3. Elija si ya tiene un repositorio. Si no es así, selecciona **[!UICONTROL Crear repositorios en GitHub]**, crea un repositorio de widgets vacío y vuelve al asistente.
 4. Instale o configure la aplicación LLM de Adobe [!DNL GitHub] para este repositorio, como hizo para el repositorio de acciones.
 5. Seleccione su **[!UICONTROL organización]** y su **[!UICONTROL repositorio]**. No seleccione el repositorio de acciones.
 6. Seleccione **[!UICONTROL Validar repositorio]**. La validación inicializa un repositorio vacío con la plantilla de AEM. Un repositorio existente debe ser un proyecto EDS compatible.
-7. Seleccione **[!UICONTROL Instalar sincronización de código de AEM]** y conceder acceso de sincronización de código de AEM al repositorio de widgets.
-8. En la página de confirmación de la instalación, utilice el asistente de instalación para agregarse como administrador del sitio de EDS.
-9. Vuelva a [!DNL LLM Apps] y seleccione **[!UICONTROL Validar la instalación de sincronización de código de AEM]**.
-10. Cuando aparezca **[!UICONTROL Sincronización de código de AEM instalada]**, seleccione **[!UICONTROL Siguiente paso]**.
+
+#### &#x200B;7. Configuración del acceso al sitio de AEM {#aem-site-access}
+
+**Nueva instalación:** Seleccione **[!UICONTROL Instalar sincronización de código de AEM]** y conceda acceso al repositorio de widgets. Complete el asistente de instalación en la página de confirmación de la instalación para agregarse como administrador del sitio.
+
+**Sitio EDS existente:** Mantenga su instalación de sincronización de código de AEM y confirme que cubre el repositorio de widgets seleccionado. Pida al administrador de un sitio existente que abra la Administración de usuarios de AEM en `https://tools.aem.live/tools/user-admin/index.html/?org=<org>&site=<site>` y agregue su cuenta de Adobe con el rol `admin`. No es necesario volver a instalar la sincronización de código.
+
+Reemplace `<org>` y `<site>` con los nombres de su organización y sitio de AEM. El administrador del sitio puede confirmar estos valores.
+
+#### &#x200B;8. Conceder acceso de escritura a DA {#da-write-access}
+
+Tanto para los sitios nuevos como para los existentes, pida a un administrador de la organización de DA que:
+
+1. Abra la configuración de DA en `https://da.live/config#/<org>/` y reemplace `<org>` por la organización de DA que almacena el contenido del sitio.
+2. Abra la hoja **permisos**. Si no existe, seleccione **[!UICONTROL Agregar hoja]**, asígnele el nombre `permissions` y agregue los encabezados de columna **ruta**, **grupos** y **acciones**. También puede agregar una columna **comments** para describir cada regla.
+3. Agregue una fila que conceda a su cuenta de Adobe acceso de escritura a todo el contenido del sitio: use la ruta de contenido del sitio en **ruta**, el correo electrónico de su cuenta de Adobe en **grupos** y `write` en **acciones**. Guarde la configuración.
+
+   ![Hoja de permisos de DA que muestra cuentas de ejemplo en la columna de grupos y acceso de escritura en la columna de acciones](/help/assets/guide-infrastructure/da-write-permissions.png)
+
+   La captura de pantalla utiliza cuentas ficticias. Reemplace `widget-author@example.com` por el correo electrónico de su cuenta de Adobe y utilice la ruta de contenido del sitio en lugar del ejemplo `/ + **` para toda la organización. La fila `CONFIG` es para administradores de configuración; no es necesario cambiarla para conceder acceso al contenido.
+
+Los roles del sitio de AEM no conceden acceso de escritura a DA. No necesita acceso de escritura en toda la organización.
+
+Para obtener más información sobre cómo configurar permisos de DA, consulte [Permisos y seguridad](https://www.aem.live/docs/ew/administering/permissions).
+
+#### &#x200B;9. Validación de la configuración de AEM {#validate-aem-setup}
+
+1. Vuelva a [!DNL LLM Apps] y seleccione **[!UICONTROL Validar configuración de AEM]**.
+2. Cuando aparezca **[!UICONTROL Configuración de AEM verificada]**, seleccione **[!UICONTROL Siguiente paso]**.
+
+Si la validación falla, sigue el mensaje para comprobar [acceso al sitio AEM](#aem-site-access) o [acceso de escritura DA](#da-write-access) y, a continuación, valida de nuevo.
 
 >[!NOTE]
 >
 >El asistente marca **[!UICONTROL Usar Cloud Manager Edge Delivery Services]** como **[!UICONTROL Próximamente]** y no permite la selección. Utilice la opción manual widget-repositorio.
-
-Si la validación no detecta la sincronización de código de AEM, confirme que la sincronización de código de AEM tiene acceso al repositorio de widgets seleccionado y que se ha añadido como administrador del sitio. A continuación, valide de nuevo.
 
 ## Introducir detalles de la aplicación {#app-details}
 

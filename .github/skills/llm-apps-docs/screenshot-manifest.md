@@ -1,7 +1,7 @@
 ---
-source-git-commit: 557173e8d95325b980efac4d72c06bb3d90dcd72
+source-git-commit: fa80b7b68e1b905eb22d4789a74b2f0de886d70c
 workflow-type: tm+mt
-source-wordcount: '1418'
+source-wordcount: '1963'
 ht-degree: 1%
 ---
 # Manifiesto de captura de pantalla
@@ -69,8 +69,10 @@ Directorio de salida: `help/assets/guide-create-action/`
 | `widget-permissions.png` | Permisos opcionales del explorador, con los permisos no utilizados desactivados | Crear nueva acción: permisos de explorador |
 | `widget-csp.png` | Controles de dominio de recurso, conexión, trama, redirección y URI base | Crear nueva acción: dominios de política de seguridad de contenido |
 
-El cuadro de diálogo de creación tiene las fichas **Acción** y **Metadatos de widget**. El editor guardado
-tiene **detalles del widget LLM**, **detalles de acción** y **fichas de Analytics**. Capturar el
+Las capturas existentes muestran **Acción** y **Metadatos de widget** en la creación
+y **detalles del widget LLM**, **detalles de acción** y **Analytics** en el
+editor guardado. La implementación actual también tiene **Extensiones ChatGPT** en ambos
+flujos; compruebe esa pestaña en la interfaz de usuario en ejecución al actualizar las imágenes. Capturar el
 diseño que utiliza realmente el procedimiento. Rellene campos de ejemplo sin guardar y, a continuación,
 descarte las ediciones.
 
@@ -113,6 +115,65 @@ valor de sustitución. Nunca capture un valor de configuración real.
 Abrir un cuadro de diálogo no autoriza a guardar o eliminar. Reutilizar una existente segura
 variable de sujeción o tarea antes de crear una. Conservar una imagen anterior solo después de
 comprobar que sus campos y controles siguen coincidiendo con la interfaz de usuario actual.
+
+## Extensiones de ChatGPT
+
+Artículo: `/help/guides/chatgpt-extensions.md`
+
+Directorio de salida: `help/assets/guide-chatgpt-extensions/`
+
+Capturas de pantalla de puntos de entrada globales y de subprocesos, configuración de visualización y mención de compositor
+las capturas de pantalla de configuración se proporcionaron el 10 de noviembre de 2026 y se publican como
+grabado a continuación. Otros puntos de comprobación siguen estando planificados, no los activos existentes. No hacer
+agregue vínculos de imagen de artículo hasta que las capturas reales se hayan saneado y visualizado
+revisado.
+
+| Nombre del archivo | Estado y contexto útil | Texto alternativo sugerido |
+|---|---|---|
+| `extensions-tab.png` | Acción guardada y respaldada por widgets con extensiones de ChatGPT seleccionadas | Extensiones de ChatGPT: puntos de entrada, modo de visualización y menciones del compositor |
+| `global-thread-entrypoints.png` | Global y Subproceso seleccionados juntos para el widget de inicio, con Archivo sin marcar | Extensiones de ChatGPT: global y subproceso seleccionados para la acción Inicio |
+| `global-entrypoint-menu.png` | Punto de entrada de Inicio en el menú de navegación del cliente | Menú de navegación de ChatGPT que muestra el punto de entrada global de Inicio |
+| `global-entrypoint-open.png` | Ventana de cliente completa con pantalla completa de inicio abierta y carril de navegación visible | Panel de inicio abierto desde el punto de entrada global |
+| `thread-entrypoint-menu.png` | Menú de conversación con complementos expandidos | Menú de conversación: elija el punto de entrada del subproceso Inicio |
+| `thread-entrypoint-open.png` | Panel de inicio junto a una conversación | Panel de inicio abierto junto a una conversación ChatGPT |
+| `file-entrypoint.png` | Punto de entrada de archivo no guardado con .csv | Punto de entrada de archivos: ofrecer un visor personalizado para los archivos CSV |
+| `entrypoint-icon.png` | URL de icono opcional no guardada compartida por los puntos de entrada seleccionados de la acción | Icono de punto de entrada: establezca un icono de acción compartida opcional |
+| `display-settings.png` | Preferencia de inicio del modelo, modos de recursos compatibles y visualización inicial en los valores predeterminados del host | Modo de visualización: preferencias de recurso y lanzamiento de modelo por defecto |
+| `composer-mentions.png` | Acción de solo texto de menciones de búsqueda con la opción de mención activada | Menciones de búsqueda: menciones de compositor habilitadas |
+| `composer-mentions-query.png` | Detalles de la acción Menciones de búsqueda con una entrada de consulta String opcional | Menciones de búsqueda: entrada de cadena opcional denominada query |
+| `composer-mentions-conflict.png` | Se desactivó la opción de mención y advertencia al nombrar el proveedor existente | Las menciones de composición no están disponibles porque las menciones de búsqueda ya son el proveedor |
+
+Utilice un accesorio de catálogo aprobado y no confidencial. Confirmar que los formularios no se guardan automáticamente
+antes de introducir valores de ejemplo; descarte los cambios no guardados posteriormente. No guardar,
+apruebe las acciones generadas o impleméntelas únicamente para completar esta lista de comprobación.
+Los resultados de terceros necesitan acceso autenticado a un cliente compatible. Archivo
+Los puntos de entrada requieren un escritorio; el explorador de trabajo no es un ChatGPT clásico.
+
+### Actualización de la documentación de Entrypoint, 11-2026-05
+
+- Source: componentes `llm-apps-ui` locales actuales y validación de entrada, no un
+Tutorial de la IU de producción.
+- Se han eliminado los controles de acción rápida. Uso global, de subprocesos y de archivos
+casillas de verificación que admiten varias selecciones para un widget. La URL del icono es un
+configuración opcional de nivel de acción compartida por los puntos de entrada.
+- Al seleccionar Archivo, se agrega una entrada de objeto opcional denominada `file` cuando está ausente.
+La combinación de Archivo con Global o Subproceso requiere que la entrada siga siendo opcional.
+- La inspección del explorador se bloqueó porque ambos perfiles de explorador de automatización estaban
+ya en uso. No se han capturado nuevas capturas de pantalla.
+
+### Borrador de texto de procedencia, 2026-11-03
+
+- Entorno de Source: implementación local de IU/API/tiempo de ejecución/SDK, no finalizada
+Tutorial del editor de acciones de producción.
+- La verificación del paquete publicado confirmó las API de extensión en tiempo de ejecución 1.3.0 y
+SDK 0.2.1. Estas son las versiones de línea de base documentadas, no una afirmación de que cada
+Esta función se introdujo en esas versiones exactas.
+- Se comprobó la especificación de extensión pública de OpenAI para ver si había restricciones de plataforma.
+- Inicio de sesión en producción correcto en un explorador independiente controlado por agente. Sin aplicación
+se guardó la configuración, no se seleccionó ninguna sujeción ni se inició ninguna implementación.
+- El usuario aplazó las capturas de pantalla. No se han capturado ni sustituido nuevas imágenes.
+Las etiquetas de control de producción exactas y el comportamiento del host de extremo a extremo siguen requiriendo un
+tutorial en directo antes de la publicación.
 
 ## Implementación y pruebas
 

@@ -1,9 +1,9 @@
 ---
 title: Personalización de un widget EDS generado
 description: Comprenda y personalice el widget de Edge Delivery Services creado automáticamente por las aplicaciones LLM de Adobe.
-source-git-commit: 0f9dd0a5b1008e183eb8ab5a4c2eae34a78923bb
+source-git-commit: 74769d0b2eb2d9323a39ae645dc5359404450164
 workflow-type: tm+mt
-source-wordcount: '1065'
+source-wordcount: '1148'
 ht-degree: 0%
 ---
 
@@ -71,6 +71,8 @@ La incrustación recupera el contenido `.plain.html` de la página del widget e 
 - Mantener su tamaño sincronizado con `bridge.autoResize()`.
 
 Esta guía describe los métodos comunes de puente. Consulte el paquete [`@adobe/llmapps-sdk`](https://www.npmjs.com/package/@adobe/llmapps-sdk) para obtener la API completa.
+
+Para permitir que las personas abran un widget preparado directamente, junto a una conversación o como visor de archivos en clientes OpenAI admitidos, consulte [Configurar extensiones de ChatGPT](/help/guides/chatgpt-extensions.md). Esa guía explica la configuración y los requisitos de la interfaz de usuario. La administración de archivos, el contexto de selección, los vínculos profundos y los controles de mensajes enriquecidos necesitan una implementación de widget; al habilitar una extensión, no se agrega ese comportamiento automáticamente. Compruebe las capacidades del host antes de utilizar API opcionales. La API de proveedor `bridge.chatgpt` independiente solo está disponible en ChatGPT y es `null` en cualquier otra parte; no es lo mismo que la API de puente estándar.
 
 ## Comprensión del contrato de datos
 

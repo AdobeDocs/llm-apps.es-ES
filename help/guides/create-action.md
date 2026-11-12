@@ -1,9 +1,9 @@
 ---
 title: Crear una acción desde cero
 description: Defina metadatos de acción, implemente su controlador, conecte un widget EDS, pruébelo e impleméntelo con aplicaciones LLM de Adobe.
-source-git-commit: 557173e8d95325b980efac4d72c06bb3d90dcd72
+source-git-commit: 74769d0b2eb2d9323a39ae645dc5359404450164
 workflow-type: tm+mt
-source-wordcount: '1476'
+source-wordcount: '1518'
 ht-degree: 0%
 ---
 
@@ -66,7 +66,9 @@ Mantenga las tareas relacionadas pero diferentes separadas. Utilice acciones ind
 
 Abra la aplicación, seleccione **[!UICONTROL Acciones]** y luego seleccione **[!UICONTROL Crear acción]**.
 
-El cuadro de diálogo de creación contiene las fichas **[!UICONTROL Acción]** y **[!UICONTROL Metadatos de widget]**. Expanda cada sección para configurar sus campos.
+El cuadro de diálogo de creación contiene las fichas **[!UICONTROL Acción]**, **[!UICONTROL Metadatos de widget]** y **[!UICONTROL Extensiones de ChatGPT]**. Expanda cada sección para configurar sus campos.
+
+La configuración opcional de **[!UICONTROL Extensiones ChatGPT]** permite a las personas abrir la aplicación directamente, usar un visor de archivos personalizado o buscar recursos en el compositor en clientes compatibles. Configure estos después de que la acción correspondiente y el comportamiento del widget estén listos. Consulte [Configurar extensiones de ChatGPT](/help/guides/chatgpt-extensions.md).
 
 ### Introducir información básica
 

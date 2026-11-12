@@ -1,9 +1,9 @@
 ---
 title: Campos de acción y widget
 description: Definiciones de los campos de metadatos de acción, parámetros, widgets, CSP y permisos en aplicaciones LLM de Adobe.
-source-git-commit: a48b4022979d9a13b4fc3aa870c4ee6375e8bc13
+source-git-commit: 2892acf4b3042c296203377a06bc3ff80fd375a5
 workflow-type: tm+mt
-source-wordcount: '890'
+source-wordcount: '1257'
 ht-degree: 3%
 ---
 
@@ -19,15 +19,16 @@ Utilice esta página para buscar campos en el editor de acciones. Para ver los p
 
 ## Buscar la configuración
 
-El cuadro de diálogo **[!UICONTROL Crear nueva acción]** tiene las fichas **[!UICONTROL Acción]** y **[!UICONTROL Metadatos de widget]**.
+El cuadro de diálogo **[!UICONTROL Crear nueva acción]** tiene las fichas **[!UICONTROL Acción]**, **[!UICONTROL Metadatos de widget]** y **[!UICONTROL Extensiones ChatGPT]**.
 
-Después de la creación, el editor de acciones guardadas utiliza tres pestañas:
+Después de la creación, el editor de acciones guardadas utiliza cuatro pestañas:
 
 | Pestaña | Configuración |
 |---|---|
 | **[!UICONTROL Detalles del widget LLM]** | Tipo de widget, dominio de zona protegida, descripción del widget, URL de plantilla y CSP |
 | **[!UICONTROL Detalles de la acción]** | Identificador de código, descripción, parámetros de entrada y **[!UICONTROL configuración de LLM]**, incluidas anotaciones, texto de estado de invocación y visibilidad |
 | **[!UICONTROL Análisis]** | Recopilación de intenciones del usuario e instrucciones |
+| **[!UICONTROL Extensiones de ChatGPT]** | Puntos de entrada de apertura directa, iconos de acción, preferencias de visualización y menciones de composición |
 
 Para guardar las ediciones, seleccione **[!UICONTROL Guardar cambios]**. Las acciones generadas que esperan revisión muestran **[!UICONTROL Marcar como revisado]**, que también administra las solicitudes de extracción generadas.
 
@@ -38,13 +39,15 @@ Los parámetros de entrada son los valores que la plataforma LLM envía al contr
 | Propiedad | Descripción |
 |----------|-------------|
 | **Nombre** | El identificador del parámetro (por ejemplo, `category`, `query`) |
-| **Tipo** | `String`, `Number`, `Integer` o `Boolean` |
+| **Tipo** | `String`, `Number`, `Integer`, `Boolean` o `Object`; el editor guardado también ofrece `File` para los parámetros de archivo cargados |
 | **Descripción** | Una explicación legible en lenguaje natural: la plataforma LLM utiliza la explicación para extraer el valor correcto |
 | **Requerido** | Si se selecciona, el modelo debe proporcionar este parámetro antes de invocar la acción |
 
 ### Parámetros de archivo
 
 Los parámetros de archivo son nombres de campos de entrada configurados en el editor de acciones. Cuando un usuario carga un archivo, el host proporciona un objeto de archivo para esos argumentos, que suelen incluir `download_url` y `file_id`.
+
+Los parámetros de archivo cargado son diferentes de [puntos de entrada de archivo](/help/guides/chatgpt-extensions.md#file-entrypoint). Un punto de entrada de archivo usa un parámetro de objeto denominado `file`, que contiene los `name` y `resourceUri` del archivo abierto.
 
 ## Campos de metadatos
 
@@ -126,6 +129,36 @@ La política de seguridad de contenido controla los dominios externos con los qu
 | **Dominios de trama** | Los orígenes se permiten para los iframes anidados; los déclencheur exigen una revisión más estricta de la aplicación |
 | **Dominios de redireccionamiento** | Destinos de confianza para vínculos de redireccionamiento de `openExternal` ([!DNL ChatGPT] específicos) |
 | **Dominios URI base** | La directiva CSP `base-uri` (solo aplicaciones MCP para SDK, no [!DNL ChatGPT]) |
+
+## Campos de extensión de ChatGPT {#chatgpt-extension-fields}
+
+Estos ajustes opcionales son solo ChatGPT; no configuran Claude u otras plataformas LLM. La disponibilidad varía según el cliente ChatGPT. Para ver los requisitos y pasos, consulte [Configurar extensiones de ChatGPT](/help/guides/chatgpt-extensions.md).
+
+### Puntos de entrada e iconos de acción
+
+Los puntos de entrada requieren un widget. Seleccione cualquier combinación de Global, Hilo y Archivo para el mismo widget o deje todo sin marcar. Global y Thread invocan la acción sin entradas; File proporciona solo el objeto `file`. Otras entradas necesarias impiden que funcione el punto de entrada correspondiente. Si el archivo se combina con global o subproceso, `file` debe ser opcional.
+
+| Campo | Descripción |
+|---|---|
+| **Donde los usuarios pueden abrir esta aplicación** | Casillas de verificación para Global (pantalla completa desde la navegación), Hilo (una pestaña de contenido del lado de la conversación) y Archivo (un visor personalizado para extensiones de archivo coincidentes). Se pueden seleccionar varios tipos |
+| **URL de icono** | Icono de acción opcional compartido por sus puntos de entrada. Acepta una URL HTTP(S) o un URI de datos; prefiera una URL de imagen HTTPS pública. Al cambiar o borrar la URL, se reemplazan las variantes de icono guardadas |
+| **Extensiones de archivo** | Al menos una extensión, como `.csv`, para un punto de entrada de archivo. El editor añade un punto inicial cuando se omite |
+
+Al seleccionar Archivo, se agrega una entrada de objeto opcional denominada `file` si falta. Las definiciones existentes se conservan y deben aceptar `name` y `resourceUri` del archivo abierto.
+
+### Mostrar preferencias
+
+Esta configuración de widget es independiente de los puntos de entrada. El host elige la presentación final.
+
+| Campo | Opciones y comportamiento predeterminado |
+|---|---|
+| **Pantalla cuando el modelo la inicia** | `inline`, `fullscreen` o **Sin preferencia** |
+| **Modos de visualización de recursos admitidos** | **En línea**, **Pantalla completa** o ambos. Ninguno de los dos seleccionados mantiene vigentes las opciones predeterminadas de host |
+| **Visualización inicial del recurso** | **Host predeterminado**, **En línea** o **Pantalla completa**. Cuando se seleccionan los modos admitidos, se debe incluir el modo inicial |
+
+### Menciones del compositor
+
+**Habilitar menciones del compositor** designa la acción de búsqueda de recursos de la aplicación. Solo una acción por aplicación puede proporcionar búsqueda de mención. La acción debe ser de solo lectura y visible para la aplicación, con un parámetro de cadena denominado `query` que acepte texto vacío y ninguna otra entrada requerida. Un proveedor puede ser de solo texto; para habilitar la visibilidad de la aplicación no es necesario configurar un widget para el proveedor de búsqueda.
 
 ## Permisos
 
