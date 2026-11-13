@@ -1,9 +1,9 @@
 ---
 title: Crear una acción desde cero
 description: Defina metadatos de acción, implemente su controlador, conecte un widget EDS, pruébelo e impleméntelo con aplicaciones LLM de Adobe.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
 workflow-type: tm+mt
-source-wordcount: '1532'
+source-wordcount: '1582'
 ht-degree: 0%
 ---
 
@@ -64,15 +64,15 @@ Mantenga las tareas relacionadas pero diferentes separadas. Utilice acciones ind
 
 Abra la aplicación, seleccione **[!UICONTROL Acciones]** y luego seleccione **[!UICONTROL Crear acción]**.
 
-El cuadro de diálogo de creación contiene las fichas **[!UICONTROL Acción]**, **[!UICONTROL Metadatos de widget]** y **[!UICONTROL Extensiones de ChatGPT]**. Expanda cada sección para configurar sus campos.
+El cuadro de diálogo **[!UICONTROL Crear nueva acción]** tiene cuatro fichas: **[!UICONTROL Detalles de la acción]**, **[!UICONTROL Detalles del widget LLM]**, **[!UICONTROL Información de la aplicación]** y **[!UICONTROL Extensiones ChatGPT]**. El cuadro de diálogo se abre en **[!UICONTROL Detalles de la acción]**. El editor de acciones guardadas utiliza las mismas pestañas.
 
 La configuración opcional de **[!UICONTROL Extensiones ChatGPT]** permite a las personas abrir la aplicación directamente, usar un visor de archivos personalizado o buscar recursos en el compositor en clientes compatibles. Configure estos después de que la acción correspondiente y el comportamiento del widget estén listos. Consulte [Configurar extensiones de ChatGPT](/help/guides/chatgpt-extensions.md).
 
-### Introducir información básica
+### Introduzca la información de acción y los parámetros de entrada
 
-![Crear acción — información básica](/help/assets/guide-create-action/action-basic-info.png)
+![Crear nueva acción — Detalles de la acción con el nombre de la acción, identificador de código, descripción y dos parámetros de entrada](/help/assets/guide-create-action/action-basic-info.png)
 
-Escriba
+En **[!UICONTROL Información de la acción]**, escriba:
 
 - **[!UICONTROL Nombre de acción]**: un nombre corto de tarea, como *Buscar productos*.
 - **[!UICONTROL Descripción]** — explica cuándo usar la acción y qué devuelve.
@@ -88,48 +88,12 @@ products with their names, prices, categories, and image URLs.
 
 Evite descripciones vagas como *Obtiene información del producto*. La plataforma LLM utiliza la descripción para elegir entre acciones.
 
-### Seleccionar anotaciones
+En **[!UICONTROL Parámetros de entrada]**, seleccione **[!UICONTROL Agregar parámetro]** una vez por cada valor que acepte el controlador. Para cada parámetro, introduzca:
 
-Las anotaciones describen el comportamiento de la acción:
-
-- **Sugerencia destructiva**: la acción puede eliminar o cambiar datos de forma permanente.
-- **Idempotente (los mismos argumentos = sin efecto adicional)** — repetir la misma solicitud tiene el mismo efecto.
-- **Open world hint**: la acción se comunica con sistemas externos.
-- **Sugerencia de solo lectura**: la acción no cambia los datos.
-
-Seleccione solo las anotaciones que sean verdaderas. Por ejemplo, la búsqueda de productos suele ser de solo lectura, idempotente y de mundo abierto.
-
-### Añadir metadatos de OpenAI
-
-Introduzca los mensajes cortos que se muestran mientras se ejecuta la acción y después de que se complete:
-
-```text
-Invoking: Searching products...
-Invoked: Products found
-```
-
-Para acciones con widgets, agregue **[!UICONTROL Descripción del widget]**. La descripción del widget difiere de la descripción de la acción:
-
-- **Descripción de la acción** ayuda al modelo a decidir cuándo invocar la acción.
-- **La descripción del widget** se asigna a `_meta["openai/widgetDescription"]` y resume lo que muestra el componente procesado, lo que reduce la narración repetida.
-
-[!DNL LLM Apps] aplica la descripción del widget como metadatos de componente. No devuelva la descripción desde el controlador.
-
-### Configuración de visibilidad
-
-- **[!UICONTROL Exponer al modelo de IA]** permite que el modelo seleccione la acción.
-- **[!UICONTROL Mostrar como widget en la superficie de la aplicación]** muestra el widget configurado.
-
-Para una acción de solo texto, también selecciona **[!UICONTROL Sin widget]** en **[!UICONTROL Metadatos de widget]** > **[!UICONTROL Tipo]**. Los controles de visibilidad no eligen el tipo de widget de la acción.
-
-### Añadir parámetros de entrada
-
-Agregue un parámetro para cada valor que acepte el controlador. Todos los parámetros necesitan:
-
-- **Nombre**: la clave que recibe el controlador.
-- **Tipo** — Cadena, Número, Entero o Booleano.
-- **Descripción**: cómo extraer el valor.
-- **Requerido**: si la acción requiere el valor.
+- **[!UICONTROL Nombre del parámetro]**: la clave que recibe el controlador.
+- **[!UICONTROL Tipo]** — Cadena, Número, Entero, Booleano, Objeto o Archivo.
+- **[!UICONTROL Requerido]**: si la acción requiere el valor.
+- **[!UICONTROL Descripción]**: cómo extraer el valor.
 
 Para **Buscar productos**:
 
@@ -147,38 +111,70 @@ query
 
 Utilice nombres de parámetros estables. Para cambiar un nombre también es necesario cambiar el controlador y sus pruebas.
 
-### Configurar Analytics {#configure-analytics}
+### Configuración de LLM
 
-Habilite **[!UICONTROL Recopilar la intención del usuario]** cuando quiera que Analytics incluya un resumen de la conversación que provocó la acción.
+Expandir **[!UICONTROL configuración de LLM]**. La sección está contraída de forma predeterminada.
+
+![Crear nueva acción: configuración de LLM con anotaciones, textos de estado de metadatos OpenAI y visibilidad](/help/assets/guide-create-action/action-llm-settings.png)
+
+En **[!UICONTROL Anotaciones]**, seleccione solo las sugerencias que sean verdaderas para la acción:
+
+- **[!UICONTROL Sugerencia destructiva]**: la acción puede eliminar o cambiar datos de forma permanente.
+- **[!UICONTROL Idempotente (los mismos argumentos = sin efecto adicional)]** — repetir la misma solicitud tiene el mismo efecto.
+- **[!UICONTROL Open world hint]**: la acción se comunica con sistemas externos.
+- **[!UICONTROL Sugerencia de solo lectura]**: la acción no cambia los datos.
+
+Por ejemplo, la búsqueda de productos suele ser de solo lectura, idempotente y de mundo abierto.
+
+En **[!UICONTROL Metadatos de OpenAI]**, escriba los mensajes cortos que se mostrarán mientras se ejecuta la acción y, una vez completada, con un máximo de 64 caracteres cada uno:
+
+```text
+Invoking status text: Searching products...
+Invoked status text: Products found
+```
+
+En **[!UICONTROL Visibilidad]**:
+
+- **[!UICONTROL Exponer al modelo de IA]** permite que el modelo seleccione la acción.
+- **[!UICONTROL Mostrar como widget en la superficie de la aplicación]** muestra el widget configurado.
+
+La visibilidad no elige el tipo de widget. Para una acción de solo texto, selecciona **[!UICONTROL Sin IU interactiva]** en **[!UICONTROL Detalles del widget LLM]** > **[!UICONTROL Tipo de widget]**.
+
+### Configurar perspectivas de aplicación {#configure-analytics}
+
+Abra **[!UICONTROL Información de la aplicación]**. **[!UICONTROL Recopilar intención del usuario]** está seleccionado de forma predeterminada: la plataforma LLM crea un breve resumen anónimo de lo que el usuario intentaba lograr cuando se ejecutó la acción.
 
 Si configura su propio [!DNL Adobe Analytics] o [!DNL Customer Journey Analytics], la intención del usuario también se enviará allí. Ver [Configurar Adobe Analytics y Customer Journey Analytics](/help/guides/analytics-setup.md).
 
-La recopilación de intención de usuario está habilitada de forma predeterminada. Revise **[!UICONTROL Descripción de la intención del usuario]**, que contiene las instrucciones para solicitar el resumen. Limite las instrucciones a intenciones no confidenciales y anónimas y describa la recopilación de datos en la política de privacidad. La descripción acepta hasta 2000 caracteres.
+Revise las instrucciones que aparecen debajo de la casilla de verificación y que guían el resumen. Limitarlos a intenciones no confidenciales y anónimas y describir la recopilación de datos en la política de privacidad. Las instrucciones aceptan hasta 2000 caracteres. Borrar **[!UICONTROL Recopilar la intención del usuario]** para no recopilar ningún resumen.
 
-![Crear acción — análisis por intención de usuario](/help/assets/guide-create-action/action-analytics-user-intent.png)
+![Crear nueva acción — Información de la aplicación con Recopilar la intención del usuario y las instrucciones predeterminadas](/help/assets/guide-create-action/action-analytics-user-intent.png)
 
 Para ver las definiciones de campo completas, consulte [Campos de acción y widget](/help/reference/reference-docs.md).
 
 ## Configuración del widget
 
-Para una acción de solo texto, abre **[!UICONTROL Metadatos de widget]** y establece **[!UICONTROL Type]** en **[!UICONTROL Ningún widget]**. A continuación, omita los ajustes de widget restantes.
+Abrir **[!UICONTROL detalles del widget LLM]**. Para una acción de solo texto, selecciona **[!UICONTROL Sin interfaz de usuario interactiva]** en **[!UICONTROL Tipo de widget]** y omite la configuración del widget restante.
 
-Abrir **[!UICONTROL metadatos de widget]**.
+![Crear nueva acción: detalles del widget LLM con el bloque de Edge Delivery Services seleccionado y las URL de plantillas de ejemplo](/help/assets/guide-create-action/widget-metadata.png)
 
-![Crear acción — metadatos de widget](/help/assets/guide-create-action/widget-metadata.png)
+En **[!UICONTROL Información de widget]**, configure:
 
-Configuración de:
-
-- **[!UICONTROL Tipo]** — selecciona **[!UICONTROL bloque Edge Delivery Services]** para un widget interactivo.
+- **[!UICONTROL Tipo de widget]**: seleccione **[!UICONTROL Bloque de Edge Delivery Services]** para un widget interactivo.
 - **[!UICONTROL Dominio de widget]**: el origen de la zona protegida del widget. La interfaz de usuario la identifica como necesaria para el envío de aplicaciones y única por aplicación; no es lo mismo que la URL de la página EDS.
-- **Prefiere borde** — solicita un contenedor con borde en el host.
+- **[!UICONTROL Descripción del widget]**: lo que dice el modelo después de que se procese el widget, hasta 512 caracteres.
+
+La descripción del widget difiere de la descripción de la acción:
+
+- **Descripción de la acción** ayuda al modelo a decidir cuándo invocar la acción.
+- **La descripción del widget** se asigna a `_meta["openai/widgetDescription"]` y resume lo que muestra el componente procesado, lo que reduce la narración repetida.
+
+[!DNL LLM Apps] aplica la descripción del widget como metadatos de componente. No devuelva la descripción desde el controlador.
 
 Expanda **[!UICONTROL URL de plantilla]** e introduzca:
 
 - **[!UICONTROL URL de script]**: el punto de entrada del widget EDS.
 - **[!UICONTROL URL del widget]**: la página EDS publicada para esta acción.
-
-![Crear nueva acción: URL de scripts y widgets para un widget EDS](/help/assets/guide-create-action/widget-template-urls.png)
 
 Las direcciones URL habituales son:
 
@@ -190,15 +186,9 @@ Widget URL:
 https://main--<repo>--<owner>.aem.live/<widget-page>
 ```
 
-Conceda solo los permisos de explorador y los dominios CSP necesarios.
+En **[!UICONTROL Configuración de CSP]**, agregue solo los orígenes que necesita el widget para los recursos y las solicitudes de red. Es posible que un widget que carga recursos externos no se represente si su CSP está incompleto.
 
-Expanda **[!UICONTROL Permisos (específicos de MCP)]** solo si el widget necesita funciones del explorador como la geolocalización. Deje los permisos sin utilizar desactivados.
-
-![Crear nueva acción: permisos opcionales del explorador](/help/assets/guide-create-action/widget-permissions.png)
-
-En **[!UICONTROL Configuración de CSP]**, agregue los orígenes necesarios para los recursos y las solicitudes de red. Es posible que un widget que carga recursos externos no se represente si su CSP está incompleto.
-
-![Crear nueva acción: listas de dominios de la directiva de seguridad de contenido](/help/assets/guide-create-action/widget-csp.png)
+![Crear nueva acción: configuración de CSP con listas de recursos, conexiones, tramas, redirecciones y dominios URI base](/help/assets/guide-create-action/widget-csp.png)
 
 Si el proyecto EDS o la página del widget aún no existen, complete [Traiga su propio proyecto EDS](/help/guides/bring-your-own-eds.md) y vuelva a la acción.
 
@@ -208,7 +198,7 @@ Seleccione **[!UICONTROL Crear nueva acción]**. La acción aparece en la págin
 
 Al guardar, se crean los metadatos, pero la acción sigue necesitando un controlador.
 
-Cuando vuelva a abrir la acción guardada, el editor tiene **[!UICONTROL Detalles del widget LLM]**, **[!UICONTROL Detalles de la acción]** y **[!UICONTROL Analytics]** fichas. Para guardar las ediciones posteriores, seleccione **[!UICONTROL Guardar cambios]**. El cuadro de diálogo de creación y el editor de acciones guardadas tienen diferentes diseños.
+Cuando vuelve a abrir la acción guardada, el editor muestra las mismas pestañas. Para guardar las ediciones posteriores, seleccione **[!UICONTROL Guardar cambios]**.
 
 ## Implementar el controlador
 
