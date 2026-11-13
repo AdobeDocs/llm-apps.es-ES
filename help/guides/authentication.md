@@ -1,9 +1,9 @@
 ---
 title: Autentique usuarios finales con su propio proveedor de identidad
 description: Active la autenticación de usuario final para su aplicación LLM de Adobe para que una plataforma LLM admitida firme el usuario con su proveedor de identidad antes de llamar a las acciones protegidas.
-source-git-commit: 0f9dd0a5b1008e183eb8ab5a4c2eae34a78923bb
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '2136'
+source-wordcount: '2150'
 ht-degree: 0%
 ---
 
@@ -11,9 +11,7 @@ ht-degree: 0%
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 De forma predeterminada, cada acción de la aplicación es pública. Cualquier plataforma LLM con la URL de su servidor MCP puede llamar a esas acciones, y su controlador no puede identificar al usuario final.
 

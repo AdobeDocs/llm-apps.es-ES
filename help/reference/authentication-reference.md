@@ -1,9 +1,9 @@
 ---
 title: Referencia de autenticación
 description: Definiciones de campos, requisitos de tokens, puntos finales de detección, API de controladores y comportamiento de la plataforma LLM para la autenticación de usuarios finales en aplicaciones LLM de Adobe.
-source-git-commit: 0f9dd0a5b1008e183eb8ab5a4c2eae34a78923bb
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '1428'
+source-wordcount: '1442'
 ht-degree: 2%
 ---
 
@@ -11,9 +11,7 @@ ht-degree: 2%
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 Utilice esta página para buscar campos de autenticación y contratos. Para obtener instrucciones de configuración, consulte [Autenticar usuarios finales con su propio proveedor de identidad](/help/guides/authentication.md).
 

@@ -1,9 +1,9 @@
 ---
 title: Solucionar problemas de aplicaciones LLM de Adobe
 description: Resuelva problemas comunes de infraestructura, generación de acciones, controlador, widget, implementación, autenticación y conexión a la plataforma LLM.
-source-git-commit: 2afae0696de15ec4d0a6596e413dd4851761439e
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '1503'
+source-wordcount: '1602'
 ht-degree: 0%
 ---
 
@@ -11,9 +11,7 @@ ht-degree: 0%
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 Comience con el síntoma observable. No comparta credenciales, tokens, direcciones URL de MCP privadas ni resultados de controladores confidenciales durante la solución de problemas.
 
@@ -21,16 +19,17 @@ Comience con el síntoma observable. No comparta credenciales, tokens, direccion
 
 | Síntoma | Qué debe probar |
 |---------|-------------|
-| La configuración de la infraestructura gestionada de Adobe falla | Lea el error en **Error en la instalación** y después seleccione **Reintentar**. Si la página no puede comprobar el progreso, seleccione **Comprobar de nuevo**; la instalación continúa en segundo plano |
+| Error en la configuración de la infraestructura administrada [!DNL LLM Apps] | Lea el error en **Error en la instalación** y después seleccione **Reintentar**. Si la página no puede comprobar el progreso, seleccione **Comprobar de nuevo**; la instalación continúa en segundo plano |
 | No hay ningún programa de AEM disponible | Solicite a su administrador acceso al programa. Si no se pudo cargar, seleccione **Reintentar cargar los programas** |
-| Los nuevos repositorios no aparecen | Use **Conectar otro repositorio** para conceder acceso a la aplicación GitHub de aplicaciones LLM de Adobe, volver al asistente y seleccionar **Actualizar organizaciones y repositorios** |
+| Los nuevos repositorios no aparecen | Agregue el repositorio al programa Cloud Manager como repositorio privado y espere a que su estado sea **Listo**. A continuación, vuelva a abrir la lista de repositorios. No se admiten repositorios alojados por Adobe en Cloud Manager |
+| No hay ningún sitio de Edge Delivery Services vinculado | Un repositorio de widgets que no esté en GitHub debe estar vinculado a un sitio EDS en Cloud Manager con Traer su propio Git. Vincúlelo y luego selecciona **Validar repositorio** de nuevo. Ver [Traer tu propio Git](https://www.aem.live/developer/byo-git) |
 | Error de validación del repositorio de acciones o widgets | Utilice un proyecto existente compatible o un repositorio vacío. Use repositorios separados para acciones y widgets, luego seleccione **Validar repositorio** nuevamente |
-| Error de configuración del sitio de AEM o validación de acceso | Seguir [Configurar el acceso al sitio de AEM](/help/guides/create-app.md#aem-site-access). Para una nueva instalación de sincronización de código, complete su asistente de página de confirmación. Para un sitio existente, mantenga la instalación y pídale al administrador del sitio que conceda a su cuenta de Adobe `admin` acceso a través de la administración de usuarios de AEM. Confirme que la sincronización de código cubre el repositorio de widgets y, a continuación, seleccione **Validar la configuración de AEM** |
+| Error en la configuración del sitio de AEM o la validación de acceso (repositorio de widgets de GitHub) | Seguir [Configurar el acceso al sitio de AEM](/help/guides/create-app.md#aem-site-access). Para una nueva instalación de sincronización de código, complete su asistente de página de confirmación. Para un sitio existente, mantenga la instalación y pídale al administrador del sitio que conceda a su cuenta de Adobe `admin` acceso a través de la administración de usuarios de AEM. Confirme que la sincronización de código cubre el repositorio de widgets y, a continuación, seleccione **Validar la configuración de AEM** |
 | Se requiere acceso de escritura DA | Pida a un administrador de organización de DA que conceda a la cuenta de Adobe utilizada en las aplicaciones LLM acceso de escritura a todo el contenido del sitio. Seguir [Conceder acceso de escritura de DA](/help/guides/create-app.md#da-write-access), iniciar sesión con esa cuenta y, a continuación, seleccionar **Validar la configuración de AEM**. Las funciones de sitio de AEM no conceden permisos de DA |
 | No se pudo comprobar el acceso de AEM o DA | Vuelve a **validar la configuración de AEM** por un error de verificación temporal. Si el mensaje informa de una denegación de acceso, corrija los permisos de AEM o DA siguiendo las instrucciones anteriores antes de volver a intentarlo |
 | La creación de la aplicación no generó acciones | La creación de aplicaciones solo configura la infraestructura. En la página de la aplicación, selecciona **Generar acciones automáticamente**, ingresa **Tu sitio web** y selecciona **Generar mis acciones**. Ver [Crear acciones](/help/guides/creating-actions.md) |
 | Las acciones siguen generándose | La interfaz de usuario calcula hasta 30 minutos para la generación. Siga el progreso en la página Acciones o abandone la página y vuelva más tarde |
-| Error en informes de generación de acciones | Confirme que el sitio web es público a través de HTTPS y que el acceso al repositorio sigue siendo válido para sus propios repositorios. Póngase en contacto con el equipo de Beta y envíele el mensaje de error visible si el problema persiste |
+| Error en informes de generación de acciones | Confirme que el sitio web es público a través de HTTPS y que el acceso al repositorio sigue siendo válido para sus propios repositorios. Póngase en contacto con el equipo de aplicaciones LLM con el mensaje de error visible si el problema persiste |
 
 ## Acciones y controladores
 
@@ -39,7 +38,7 @@ Comience con el síntoma observable. No comparta credenciales, tokens, direccion
 | No se invoca la acción | Habilite el complemento o conector de la aplicación en la conversación. Confirme **Exponer al modelo de IA** en la configuración de la acción y el conmutador **Visibilidad** de la acción en la página de la aplicación están activados. Mejore la descripción y vuelva a implementar los cambios de metadatos |
 | Respuesta vacía o de error | Ejecute `npm test` y, a continuación, llame al controlador con el Inspector de MCP o `curl`. Ver [desarrollo y prueba de controladores locales](/help/reference/development.md) |
 | El controlador funciona localmente, pero no después de la implementación | Compruebe la última confirmación insertada, confirme la configuración del tiempo de ejecución y verifique que el identificador del código de acción coincida con `actions/<code-identifier>/index.js` |
-| La acción generada no se puede marcar como revisada | Confirme la generación del controlador y el widget correctamente. Compruebe las solicitudes de extracción generadas en caso de conflictos de combinación, vuelva a cargar la acción y seleccione **Marcar como revisado** de nuevo |
+| La acción generada no se puede marcar como revisada | Confirme la generación del controlador y el widget correctamente. Compruebe las solicitudes de extracción o ramas generadas en busca de conflictos de combinación, vuelva a cargar la acción y seleccione **Marcar como revisado** de nuevo. Con sus propios repositorios, si la revisión le pide que combine una rama usted mismo, combínela primero con el proceso habitual |
 
 ## Widgets
 
@@ -100,4 +99,4 @@ No pegue tokens de acceso, conjuntos de reclamaciones o secretos de cliente del 
 | El complemento utiliza un entorno incorrecto | Edite o vuelva a crear el complemento con la URL del servidor MCP de fase o producción deseada |
 | El complemento sigue mostrando metadatos de acciones antiguas | Implemente los cambios, seleccione **Actualizar** en la conexión ChatGPT y, a continuación, inicie una nueva conversación |
 
-Si el problema persiste, registre el nombre de la aplicación, el entorno, el paso en el que se ha producido un error, la hora y el mensaje de error visible antes de ponerse en contacto con el equipo de Beta. No incluya secretos ni datos confidenciales de clientes.
+Si el problema persiste, registre el nombre de la aplicación, el entorno, el paso en el que se ha producido un error, la hora y el mensaje de error visible antes de ponerse en contacto con el equipo de aplicaciones LLM. No incluya secretos ni datos confidenciales de clientes.

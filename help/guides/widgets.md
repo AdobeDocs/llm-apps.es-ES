@@ -1,9 +1,9 @@
 ---
 title: Personalización de un widget EDS generado
 description: Comprenda y personalice el widget de Edge Delivery Services creado automáticamente por las aplicaciones LLM de Adobe.
-source-git-commit: 74769d0b2eb2d9323a39ae645dc5359404450164
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '1148'
+source-wordcount: '1163'
 ht-degree: 0%
 ---
 
@@ -11,9 +11,7 @@ ht-degree: 0%
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 >[!NOTE]
 >
@@ -27,7 +25,7 @@ Comience por probar el widget generado. A continuación, personalice su contrato
 
 ## Búsqueda del widget generado
 
-Abra el repositorio EDS conectado durante la [configuración de la infraestructura](/help/guides/create-app.md). Si utiliza una infraestructura administrada de Adobe, solicite acceso al código antes de continuar. Cada widget generado es un bloque EDS:
+Abra el repositorio EDS conectado durante la [configuración de la infraestructura](/help/guides/create-app.md). Si usa la infraestructura administrada de [!DNL LLM Apps], solicite acceso al código antes de continuar. Cada widget generado es un bloque EDS:
 
 ```text
 blocks/
@@ -38,7 +36,7 @@ blocks/
 
 - El archivo JavaScript lee el resultado de la acción y crea la interfaz.
 - El archivo CSS controla el diseño, el comportamiento interactivo y el diseño visual.
-- La solicitud de extracción generada muestra los archivos exactos creados para la acción.
+- La rama o solicitud de extracción generada muestra los archivos exactos creados para la acción.
 
 El slug usa guiones: una acción con el identificador de código `search_products` usa un bloque como `blocks/search-products/`. La página de widget generada suele ser `/eds-widgets/search-products-demo`; use la **[!UICONTROL URL de widget]** real en los metadatos de la acción.
 

@@ -1,9 +1,9 @@
 ---
 title: Personalizar un controlador de acciones generado
 description: Comprenda el contrato del controlador de aplicaciones LLM de Adobe, reemplace los datos de muestra generados y mantenga la salida del controlador alineada con su widget.
-source-git-commit: 0f9dd0a5b1008e183eb8ab5a4c2eae34a78923bb
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '880'
+source-wordcount: '895'
 ht-degree: 0%
 ---
 
@@ -11,9 +11,7 @@ ht-degree: 0%
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 La plataforma crea un controlador de trabajo para cada acción generada. El controlador devuelve inicialmente datos de ejemplo para probar la experiencia completa.
 
@@ -21,7 +19,7 @@ La plataforma crea un controlador de trabajo para cada acción generada. El cont
 
 ## Buscar el controlador generado
 
-Abra el repositorio de controladores conectado durante la [configuración de la infraestructura](/help/guides/create-app.md). Si utiliza una infraestructura administrada de Adobe, solicite acceso al código antes de continuar.
+Abra el repositorio de controladores conectado durante la [configuración de la infraestructura](/help/guides/create-app.md). Si usa la infraestructura administrada de [!DNL LLM Apps], solicite acceso al código antes de continuar.
 
 ```text
 actions/
@@ -38,7 +36,7 @@ test/
     └── <action-slug>.test.js
 ```
 
-Utilice la solicitud de extracción generada para localizar los archivos exactos. El slug de carpeta usa guiones: la plataforma genera una acción con el identificador de código `search_products` en `actions/search-products/`. El motor en tiempo de ejecución reconoce el formulario con guiones, así como una carpeta que coincide exactamente con el identificador.
+Utilice la solicitud de extracción o rama generada para localizar los archivos exactos. El slug de carpeta usa guiones: la plataforma genera una acción con el identificador de código `search_products` en `actions/search-products/`. El motor en tiempo de ejecución reconoce el formulario con guiones, así como una carpeta que coincide exactamente con el identificador.
 
 Edite el `index.js` generado y los datos de ejemplo asociados. No cambie archivos de tiempo de ejecución como `entry.js`.
 

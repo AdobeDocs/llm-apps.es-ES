@@ -1,7 +1,7 @@
 ---
-source-git-commit: fa80b7b68e1b905eb22d4789a74b2f0de886d70c
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '1963'
+source-wordcount: '2090'
 ht-degree: 1%
 ---
 # Manifiesto de captura de pantalla
@@ -23,10 +23,19 @@ Directorio de salida: `help/assets/guide-infrastructure/`
 
 | Nombre del archivo | Estado y contexto útil | Texto alternativo sugerido |
 |---|---|---|
-| `setup-choice.png` | Introducción a las dos opciones de infraestructura visibles | Cree su aplicación LLM: elija una infraestructura administrada de Adobe o sus propios repositorios |
-| `app-details.png` | Nombre de la aplicación, programa de AEM, región de Analytics y advertencia de configuración inmutable | Detalles de la aplicación: introduzca un nombre, seleccione un programa de AEM y elija una región de Analytics |
-| `action-repository.png` | Ruta del repositorio propio con GitHub seleccionado e instrucciones de conexión del repositorio | Configuración de la infraestructura de acciones: conectar un repositorio de acciones vacío o compatible |
-| `provisioning.png` | Configuración administrada de Adobe aprobada en curso | Configuración de la aplicación: Adobe está preparando la infraestructura |
+| `setup-choice.png` | Empiece con **Permítanos manejarlo** y **Use mi configuración de Cloud Manager**, llamada en la opción de repositorio propio | Cree su aplicación LLM: Introducción a Permítanos gestionarla y utilizar mi configuración de Cloud Manager |
+| `action-repository.png` | Programa Cloud Manager y repositorio seleccionados, **Repositorio validado** | Configuración de la infraestructura de acciones: programa y repositorio de Cloud Manager seleccionados |
+| `widget-source.png` | Origen del widget con **Seleccionar el repositorio de widgets manualmente** (Cloud Manager EDS marcado Próximamente) | Configuración de la infraestructura de widgets: fuente de widgets |
+| `widget-repository.png` | Se ha validado el repositorio de widgets que no son de GitHub, **sitio Edge Delivery Services** nota | Configuración de la infraestructura de widgets: repositorio de widgets validado y sitio EDS vinculado |
+| `app-details.png` | Nombre de la aplicación, conjunto de programas de AEM del repositorio, región de datos de Application Insights | Detalles de la aplicación: nombre, programa de AEM y región de datos de Application Insights |
+| `settings-repositories.png` | Configuración > Repositorio con las tarjetas del repositorio de Cloud Manager y el sitio vinculado | Configuración de aplicación: sección Repositorio |
+| `provisioning.png` | Configuración administrada de aplicaciones LLM aprobadas en curso | Configuración de la aplicación: Adobe está preparando la infraestructura |
+
+Última captura (todas menos `provisioning.png` y `da-write-permissions.png`): 13-11-2026, fase
+(`experience-stage.adobe.com/llm-apps`), repositorios de acciones y widgets de GitLab con Traer tu
+Propio Git. Los valores de programa, repositorio, sitio y origen están enmascarados; los contornos rojos son llamadas.
+No capturado: la ruta del widget de GitHub (instalar sincronización de código de AEM, validar la configuración de AEM). Todavía no
+verificado en Producción.
 
 Excluir detalles de cuenta, ID de organización, nombres de programas reales, repositorio
 identificadores e ID de aplicaciones. Utilice campos vacíos o un nombre de sujeción neutro donde

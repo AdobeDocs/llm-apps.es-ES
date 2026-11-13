@@ -1,7 +1,7 @@
 ---
-source-git-commit: fa80b7b68e1b905eb22d4789a74b2f0de886d70c
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '1179'
+source-wordcount: '1180'
 ht-degree: 0%
 ---
 # Procedimiento de captura de pantalla impulsado por agente
@@ -68,7 +68,7 @@ Capture estados accesibles e informe del estado que falta.
 
 Cuando se necesiten nuevos recursos, confirme la organización de destino, el sitio web o
 opción de infraestructura, programa de AEM y nombre de la sujeción antes de crearlos. Para
-Infraestructura gestionada por Adobe, permita que la plataforma cree los repositorios. Para el
+La infraestructura administrada de aplicaciones LLM permite que la plataforma cree los repositorios. Para el
 ruta del repositorio propio, utilice dos repositorios vacíos y obtenga la aprobación antes de
 la validación los inicializa.
 
