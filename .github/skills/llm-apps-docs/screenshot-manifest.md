@@ -1,7 +1,7 @@
 ---
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
 workflow-type: tm+mt
-source-wordcount: '2090'
+source-wordcount: '2314'
 ht-degree: 1%
 ---
 # Manifiesto de captura de pantalla
@@ -53,7 +53,7 @@ Directorio de salida: `help/assets/guide-creating-actions/`
 | `build-choice.png` | Acciones de compilación seleccionadas automáticamente, se ha introducido un sitio web público y un control de inicio estable si se incluyen | Acciones: elija la generación automática e introduzca un sitio web público |
 | `generating.png` | Generación en ejecución, tiempo estimado y Ir a acciones | Acciones: se está ejecutando la generación |
 | `actions-ready-for-review.png` | Fijar nombres de acciones, revisar distintivos y revisar controles | Acciones: las acciones generadas están listas para su revisión y no se implementan |
-| `generated-action-review.png` | Detalles del widget LLM, detalles de la acción, Analytics, un aviso de solicitud de extracción generado y Marcar como revisado | Acción generada: inspeccionar el widget y el controlador antes de la aprobación |
+| `generated-action-review.png` | Detalles de la acción, detalles del widget LLM, Application Insights, extensiones ChatGPT, el aviso **Rama insertada** (repositorios propios) y Marcar como revisado. Última captura: 13-11-2026, fase, aplicación GitLab; nombre de aplicación enmascarado | Revisión de la acción generada: rama insertada y marcar como revisada |
 
 Enmascarar vínculos de solicitud de extracción y repositorio privado. Recortar o eliminar contenido personal generado
 datos de contacto cuando el artículo solo necesite el estado de revisión. No seleccionar
@@ -71,19 +71,16 @@ Directorio de salida: `help/assets/guide-create-action/`
 
 | Nombre del archivo | Estado y contexto útil | Texto alternativo sugerido |
 |---|---|---|
-| `action-basic-info.png` | Buscar productos, su identificador derivado, una descripción útil y anotaciones de solo lectura | Crear nueva acción: información básica y anotaciones |
-| `action-analytics-user-intent.png` | Recopilar la intención del usuario y las instrucciones predeterminadas de resumen anónimo | Crear nueva acción: revisar la colección de intenciones del usuario |
-| `widget-metadata.png` | Tipo de bloque de Edge Delivery Services y un ejemplo de origen de zona protegida seguro | Crear nueva acción: tipo de widget y dominio de zona protegida |
-| `widget-template-urls.png` | Ejemplo de script y URL de widget | Crear nueva acción: URL de scripts y widgets |
-| `widget-permissions.png` | Permisos opcionales del explorador, con los permisos no utilizados desactivados | Crear nueva acción: permisos de explorador |
-| `widget-csp.png` | Controles de dominio de recurso, conexión, trama, redirección y URI base | Crear nueva acción: dominios de política de seguridad de contenido |
+| `action-basic-info.png` | Detalles de la acción: buscar productos, su identificador de código, descripción y los parámetros `category` y `query` | Crear nueva acción: detalles de la acción con información de la acción y parámetros de entrada |
+| `action-llm-settings.png` | Configuración de LLM expandida: solo lectura, idempotente, anotaciones de mundo abierto, textos de estado, visibilidad | Crear nueva acción: configuración de LLM |
+| `action-analytics-user-intent.png` | Application Insights: recopile la intención del usuario y las instrucciones predeterminadas | Crear nueva acción: perspectivas de aplicación |
+| `widget-metadata.png` | Detalles del widget LLM: bloque de Edge Delivery Services, dominio del widget de ejemplo, descripción del widget y direcciones URL de la plantilla | Crear nueva acción: Detalles del widget LLM |
+| `widget-csp.png` | URL de plantilla y listas de dominios de configuración de CSP | Crear nueva acción: Configuración de CSP |
 
-Las capturas existentes muestran **Acción** y **Metadatos de widget** en la creación
-y **detalles del widget LLM**, **detalles de acción** y **Analytics** en el
-editor guardado. La implementación actual también tiene **Extensiones ChatGPT** en ambos
-flujos; compruebe esa pestaña en la interfaz de usuario en ejecución al actualizar las imágenes. Capturar el
-diseño que utiliza realmente el procedimiento. Rellene campos de ejemplo sin guardar y, a continuación,
-descarte las ediciones.
+Última captura: 13-11-2026, fase, después del refactorizado del cuadro de diálogo (mismas pestañas que el editor de acciones):
+Detalles de la acción, detalles del widget LLM, perspectivas de aplicación, extensiones ChatGPT; permisos,
+Prefiere borde y la sección Parámetros de archivo (eliminada). Solo valores de ejemplo; el cuadro de diálogo
+se ha cancelado sin guardar. Los contornos rojos son rótulos.
 
 ## Autenticación
 
@@ -226,6 +223,28 @@ nombres, ID de grupos de informes, ID de flujos de datos, ID de conjuntos de dat
 con estos valores ficticios: `example-org`, `demo.<suffix>` grupos de informes,
 `00000000-0000-0000-0000-000000000000`, `0000…0001`, `user@example.com` y
 `Example User`.
+
+## Preparar para envío
+
+Artículo: `/help/guides/prepare-submission.md`
+
+Directorio de salida: `help/assets/guide-submission/`
+
+| Nombre del archivo | Estado y contexto útil | Texto alternativo sugerido |
+|---|---|---|
+| `submission-card.png` | Página de la aplicación después de una implementación de producción, Preparar para el envío de la tarjeta con Configurar | Preparación para el envío: el estado de preparación de la producción y configuración |
+| `submission-setup.png` | Cuadro de diálogo Preparar para envío, Configurar y preparar, ejemplo de detalles del editor y ambos iconos guardados | Configurar y preparar: editor y detalles legales, iconos aprobados y guardar cambios |
+| `submission-prepare.png` | El mismo cuadro de diálogo se desplazó a Preparar el paquete, la preparación se muestra Listo para prepararse, la casilla de verificación está desactivada | Preparar el paquete: Listo para preparar, la casilla de verificación de confirmación y Preparar paquete |
+| `submission-progress.png` | El mismo cuadro de diálogo mientras se ejecuta | Preparación en curso: barra de progreso y hora de inicio |
+| `submission-results.png` | Resultados después de una ejecución finalizada con vínculos legales de marcador de posición: la preparación necesita atención, Descargar paquete deshabilitado | Resultados: el resumen de la preparación, el informe de descarga, el paquete de descarga y la grabación de descarga |
+| `submission-test-cases.png` | Resultados, casos de prueba, primer caso descrito | Casos de prueba: un caso de revisión con su solicitud, el comportamiento esperado y el estado registrado |
+| `submission-before-submit.png` | Resultados, antes de enviar la lista y las comprobaciones PASS/WARN/FAIL; ID de ejecución debajo del recorte | Antes de enviar: detalles restantes, detalles de actualización y comprobaciones del paquete |
+
+Capturado en el escenario, 13-11-2026, desde una aplicación implementada en Producción. Usar solo
+ejemplo de valores de publicador (`Frescopa Coffee (example)`, `https://www.example.com/...`)
+y de marcador de posición. Cada ejecución de preparación llama a la aplicación implementada y realiza las siguientes acciones
+20 minutos; inicie uno solo cuando las pantallas de resultados necesiten una actualización. Enmascarar direcciones URL de MCP,
+ejecutar ID y nombres de aplicaciones en las capturas de resultados.
 
 ## Procedencia de captura existente
 

@@ -1,9 +1,9 @@
 ---
 title: Creación de acciones
 description: Genere acciones de aplicación LLM de Adobe desde un sitio web público, siga el progreso de generación, revise el trabajo generado o elija la creación manual de acciones.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
 workflow-type: tm+mt
-source-wordcount: '1039'
+source-wordcount: '1047'
 ht-degree: 0%
 ---
 
@@ -81,9 +81,9 @@ Revise cada acción sugerida antes de la implementación. Confirme que represent
 5. Cuando la acción esté lista, seleccione **[!UICONTROL Marcar como revisado]**.
 6. Vuelva a la lista de acciones y repita para las acciones restantes.
 
-El editor de acciones guardadas separa **[!UICONTROL LLM Widget details]**, **[!UICONTROL Action details]** y **[!UICONTROL Analytics]**. Revise los cambios de widget y controlador generados en sus respectivas pestañas.
+El editor de acciones guardadas separa **[!UICONTROL Detalles de la acción]**, **[!UICONTROL Detalles del widget LLM]**, **[!UICONTROL Información de la aplicación]** y **[!UICONTROL Extensiones ChatGPT]**. Revise los cambios de widget y controlador generados en sus respectivas pestañas.
 
-![Acción generada: fichas del editor actual y Marcar como revisada, con el vínculo del repositorio oculto](/help/assets/guide-creating-actions/generated-action-review.png)
+![Revisión de la acción generada: la rama insertada explica cómo se combina la rama, con las pestañas del editor y Marcar como revisado](/help/assets/guide-creating-actions/generated-action-review.png)
 
 Al seleccionar **[!UICONTROL Marcar como revisado]**, se combinan los cambios generados si no quedan bloqueadores de combinación: solicitudes de extracción con [!DNL LLM Apps] infraestructura administrada, ramas con sus propios repositorios. Si una solicitud de extracción abierta bloquea la revisión, resuelva el bloqueador y vuelva a intentarlo. No apruebe una implementación con errores no resueltos de combinación o generación de código.
 

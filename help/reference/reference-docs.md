@@ -1,9 +1,9 @@
 ---
 title: Campos de acción y widget
 description: Definiciones de los campos de metadatos de acción, parámetros, widgets, CSP y permisos en aplicaciones LLM de Adobe.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
 workflow-type: tm+mt
-source-wordcount: '1273'
+source-wordcount: '1173'
 ht-degree: 2%
 ---
 
@@ -17,15 +17,13 @@ Utilice esta página para buscar campos en el editor de acciones. Para ver los p
 
 ## Buscar la configuración
 
-El cuadro de diálogo **[!UICONTROL Crear nueva acción]** tiene las fichas **[!UICONTROL Acción]**, **[!UICONTROL Metadatos de widget]** y **[!UICONTROL Extensiones ChatGPT]**.
-
-Después de la creación, el editor de acciones guardadas utiliza cuatro pestañas:
+El cuadro de diálogo **[!UICONTROL Crear nueva acción]** y el editor de acciones guardadas usan las mismas cuatro pestañas:
 
 | Pestaña | Configuración |
 |---|---|
+| **[!UICONTROL Detalles de la acción]** | Nombre de acción, identificador de código, descripción, parámetros de entrada y **[!UICONTROL configuración de LLM]**, incluidas anotaciones, texto de estado de invocación y visibilidad |
 | **[!UICONTROL Detalles del widget LLM]** | Tipo de widget, dominio de zona protegida, descripción del widget, URL de plantilla y CSP |
-| **[!UICONTROL Detalles de la acción]** | Identificador de código, descripción, parámetros de entrada y **[!UICONTROL configuración de LLM]**, incluidas anotaciones, texto de estado de invocación y visibilidad |
-| **[!UICONTROL Análisis]** | Recopilación de intenciones del usuario e instrucciones |
+| **[!UICONTROL Datos de la aplicación]** | Recopilación de intenciones del usuario e instrucciones |
 | **[!UICONTROL Extensiones de ChatGPT]** | Puntos de entrada de apertura directa, iconos de acción, preferencias de visualización y menciones de composición |
 
 Para guardar las ediciones, seleccione **[!UICONTROL Guardar cambios]**. Las acciones generadas que esperan revisión muestran **[!UICONTROL Marcar como revisadas]**, que también combina las ramas o solicitudes de extracción generadas.
@@ -37,13 +35,13 @@ Los parámetros de entrada son los valores que la plataforma LLM envía al contr
 | Propiedad | Descripción |
 |----------|-------------|
 | **Nombre** | El identificador del parámetro (por ejemplo, `category`, `query`) |
-| **Tipo** | `String`, `Number`, `Integer`, `Boolean` o `Object`; el editor guardado también ofrece `File` para los parámetros de archivo cargados |
+| **Tipo** | `String`, `Number`, `Integer`, `Boolean`, `Object` o `File` para parámetros de archivo cargado |
 | **Descripción** | Una explicación legible en lenguaje natural: la plataforma LLM utiliza la explicación para extraer el valor correcto |
 | **Requerido** | Si se selecciona, el modelo debe proporcionar este parámetro antes de invocar la acción |
 
 ### Parámetros de archivo
 
-Los parámetros de archivo son nombres de campos de entrada configurados en el editor de acciones. Cuando un usuario carga un archivo, el host proporciona un objeto de archivo para esos argumentos, que suelen incluir `download_url` y `file_id`.
+Los parámetros de archivo son parámetros de entrada con el tipo `File`. Cuando un usuario carga un archivo, el host proporciona un objeto de archivo para esos argumentos, que suelen incluir `download_url` y `file_id`.
 
 Los parámetros de archivo cargado son diferentes de [puntos de entrada de archivo](/help/guides/chatgpt-extensions.md#file-entrypoint). Un punto de entrada de archivo usa un parámetro de objeto denominado `file`, que contiene los `name` y `resourceUri` del archivo abierto.
 
@@ -75,9 +73,6 @@ Sugerencias opcionales que describen el comportamiento de la acción:
 |-------|------------|-------------|
 | **Invocando texto de estado** | 64 caracteres | Mensaje mostrado en la plataforma LLM mientras se ejecuta la acción (por ejemplo, *Cargando productos...*) |
 | **Texto de estado invocado** | 64 caracteres | Mensaje mostrado tras completarse la acción (por ejemplo, *Productos cargados...*) |
-| **Descripción del widget** | 512 caracteres | Se asigna a `_meta["openai/widgetDescription"]`; resume el componente procesado para el modelo y reduce la narración repetida |
-
-La descripción de la acción controla cuándo el modelo selecciona la acción. La descripción del widget explica lo que muestra el componente después de que se procese.
 
 ### Visibilidad
 
@@ -105,9 +100,9 @@ La configuración de exposición del modelo y el widget no reemplaza la selecci�
 
 | Campo | Descripción |
 |-------|-------------|
-| **Tipo / Tipo de widget** | En el cuadro de diálogo de creación, seleccione **[!UICONTROL bloque de Edge Delivery Services]** o **[!UICONTROL Ningún widget]**. El editor guardado etiqueta la opción de solo texto **[!UICONTROL Sin IU interactiva]** |
+| **Tipo de widget** | **[!UICONTROL Bloque de Edge Delivery Services]** para un widget interactivo o **[!UICONTROL Sin interfaz de usuario interactiva]** para una acción de solo texto |
 | **Dominio de widget** | Origen de zona protegida utilizado por el host. La interfaz de usuario la identifica como necesaria para el envío de aplicaciones y única por aplicación. Esto es independiente de la **URL del widget** de la página EDS |
-| **Prefiere borde** | Solicita un contenedor con borde; el procesamiento depende del host. Disponible en el cuadro de diálogo de creación |
+| **Descripción del widget** | Hasta 512 caracteres. Se asigna a `_meta["openai/widgetDescription"]`; resume el componente procesado para el modelo y reduce la narración repetida. La descripción de la acción controla cuándo el modelo selecciona la acción; la descripción del widget explica qué muestra el componente después de que se procesa |
 
 ### URL de plantilla
 
@@ -157,16 +152,3 @@ Esta configuración de widget es independiente de los puntos de entrada. El host
 ### Menciones del compositor
 
 **Habilitar menciones del compositor** designa la acción de búsqueda de recursos de la aplicación. Solo una acción por aplicación puede proporcionar búsqueda de mención. La acción debe ser de solo lectura y visible para la aplicación, con un parámetro de cadena denominado `query` que acepte texto vacío y ninguna otra entrada requerida. Un proveedor puede ser de solo texto; para habilitar la visibilidad de la aplicación no es necesario configurar un widget para el proveedor de búsqueda.
-
-## Permisos
-
-Los permisos de widget rigen el acceso a las API de hardware y explorador. Los permisos se asignan a la directiva de permisos de iframe.
-
-Los controles de permisos aparecen en **[!UICONTROL Permisos (específicos de MCP)]** en el cuadro de diálogo de creación. Conceder solo las capacidades que requiere el widget; también se aplica la compatibilidad del host y el consentimiento del usuario.
-
-| Permiso | Descripción |
-|------------|-------------|
-| **Cámara** | Acceder a la cámara del dispositivo |
-| **Micrófono** | Acceder al micrófono del dispositivo |
-| **Geolocalización** | Acceso a la ubicación del usuario |
-| **Portapapeles** | Leer o escribir en el portapapeles |
