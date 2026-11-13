@@ -2,10 +2,10 @@
 user-guide-title: Guía de aplicaciones LLM
 breadcrumb-title: Aplicaciones LLM
 user-guide-description: Cree, personalice, implemente y pruebe experiencias interactivas en plataformas LLM compatibles, como ChatGPT con aplicaciones LLM de Adobe.
-source-git-commit: 74769d0b2eb2d9323a39ae645dc5359404450164
+source-git-commit: 34bcdff7db515bf74dae8243b084e439ea2f67a5
 workflow-type: tm+mt
-source-wordcount: '127'
-ht-degree: 6%
+source-wordcount: '136'
+ht-degree: 5%
 ---
 
 # Guía de [!DNL LLM Apps] {#using}
@@ -29,6 +29,8 @@ ht-degree: 6%
   + [Pruebe su aplicación LLM como complemento de ChatGPT](/help/guides/test-in-chatgpt.md)
   + [Pruebe su aplicación LLM como conector Claude](/help/guides/test-in-claude.md)
   + [Actualizar una aplicación existente](/help/guides/upgrade-existing-app.md)
++ Envíe su aplicación {#submit-your-app}
+  + [Prepare su aplicación para el envío de ChatGPT](/help/guides/prepare-submission.md)
 + Mida su aplicación {#measure-your-app}
   + [Configuración de Adobe Analytics y Customer Journey Analytics](/help/guides/analytics-setup.md)
 + Referencia {#reference}
