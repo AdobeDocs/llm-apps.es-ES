@@ -1,9 +1,9 @@
 ---
 title: Solucionar problemas de aplicaciones LLM de Adobe
 description: Resuelva problemas comunes de infraestructura, generación de acciones, controlador, widget, implementación, autenticación y conexión a la plataforma LLM.
-source-git-commit: a48b4022979d9a13b4fc3aa870c4ee6375e8bc13
+source-git-commit: 2afae0696de15ec4d0a6596e413dd4851761439e
 workflow-type: tm+mt
-source-wordcount: '1350'
+source-wordcount: '1503'
 ht-degree: 0%
 ---
 
@@ -25,7 +25,9 @@ Comience con el síntoma observable. No comparta credenciales, tokens, direccion
 | No hay ningún programa de AEM disponible | Solicite a su administrador acceso al programa. Si no se pudo cargar, seleccione **Reintentar cargar los programas** |
 | Los nuevos repositorios no aparecen | Use **Conectar otro repositorio** para conceder acceso a la aplicación GitHub de aplicaciones LLM de Adobe, volver al asistente y seleccionar **Actualizar organizaciones y repositorios** |
 | Error de validación del repositorio de acciones o widgets | Utilice un proyecto existente compatible o un repositorio vacío. Use repositorios separados para acciones y widgets, luego seleccione **Validar repositorio** nuevamente |
-| No se ha detectado la sincronización de código AEM | Instale AEM Code Sync para el repositorio de widgets, añádase como administrador del sitio en su página de confirmación, vuelva al asistente y seleccione **Validar la instalación de AEM Code Sync** |
+| Error de configuración del sitio de AEM o validación de acceso | Seguir [Configurar el acceso al sitio de AEM](/help/guides/create-app.md#aem-site-access). Para una nueva instalación de sincronización de código, complete su asistente de página de confirmación. Para un sitio existente, mantenga la instalación y pídale al administrador del sitio que conceda a su cuenta de Adobe `admin` acceso a través de la administración de usuarios de AEM. Confirme que la sincronización de código cubre el repositorio de widgets y, a continuación, seleccione **Validar la configuración de AEM** |
+| Se requiere acceso de escritura DA | Pida a un administrador de organización de DA que conceda a la cuenta de Adobe utilizada en las aplicaciones LLM acceso de escritura a todo el contenido del sitio. Seguir [Conceder acceso de escritura de DA](/help/guides/create-app.md#da-write-access), iniciar sesión con esa cuenta y, a continuación, seleccionar **Validar la configuración de AEM**. Las funciones de sitio de AEM no conceden permisos de DA |
+| No se pudo comprobar el acceso de AEM o DA | Vuelve a **validar la configuración de AEM** por un error de verificación temporal. Si el mensaje informa de una denegación de acceso, corrija los permisos de AEM o DA siguiendo las instrucciones anteriores antes de volver a intentarlo |
 | La creación de la aplicación no generó acciones | La creación de aplicaciones solo configura la infraestructura. En la página de la aplicación, selecciona **Generar acciones automáticamente**, ingresa **Tu sitio web** y selecciona **Generar mis acciones**. Ver [Crear acciones](/help/guides/creating-actions.md) |
 | Las acciones siguen generándose | La interfaz de usuario calcula hasta 30 minutos para la generación. Siga el progreso en la página Acciones o abandone la página y vuelva más tarde |
 | Error en informes de generación de acciones | Confirme que el sitio web es público a través de HTTPS y que el acceso al repositorio sigue siendo válido para sus propios repositorios. Póngase en contacto con el equipo de Beta y envíele el mensaje de error visible si el problema persiste |
@@ -50,6 +52,10 @@ Comience con el síntoma observable. No comparta credenciales, tokens, direccion
 | El Editor de encabezados HTTP no puede guardar la configuración | Use el [Servicio de configuración de AEM](https://aem.live/docs/config-service-setup) o pídale al administrador de EDS que inicialice la configuración de los encabezados del sitio |
 
 No registre valores `bridge.toolResult` completos cuando puedan contener datos personales o confidenciales.
+
+## Extensiones de ChatGPT
+
+Para ver los puntos de entrada que faltan, los problemas con el visor de archivos, las direcciones URL de iconos no válidas, la configuración de visualización o los errores de mención del compositor, consulte [Solución de problemas de extensiones ChatGPT](/help/guides/chatgpt-extensions.md#troubleshooting). Compruebe la compatibilidad del cliente antes de cambiar la aplicación: una conexión en funcionamiento no significa que se admitan todas las extensiones en ese cliente.
 
 ## Implementación
 
