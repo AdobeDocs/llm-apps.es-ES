@@ -1,9 +1,9 @@
 ---
 title: Actualizar una aplicación existente
 description: Actualice el tiempo de ejecución de una aplicación LLM de Adobe anterior y EDS SDK antes de habilitar Adobe Analytics o Customer Journey Analytics.
-source-git-commit: 557173e8d95325b980efac4d72c06bb3d90dcd72
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '793'
+source-wordcount: '803'
 ht-degree: 0%
 ---
 
@@ -11,9 +11,7 @@ ht-degree: 0%
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 Utilice esta guía solo si su aplicación utiliza `@adobe/llm-apps-runtime` anterior a la versión 1.2.0 o si sus widgets EDS utilizan la SDK de aplicaciones LLM anterior a la versión 0.1.13. Las aplicaciones que ya cumplan ambos requisitos pueden continuar directamente a [Configurar Adobe Analytics y Customer Journey Analytics](/help/guides/analytics-setup.md).
 
@@ -21,7 +19,7 @@ Utilice esta guía solo si su aplicación utiliza `@adobe/llm-apps-runtime` ante
 
 ## Antes de empezar {#before-you-begin}
 
-Necesita acceso al repositorio de controladores y, en el caso de las aplicaciones con widgets EDS, al repositorio EDS vinculado a su aplicación. Si su aplicación utiliza una infraestructura administrada de Adobe, solicite acceso al código antes de realizar las actualizaciones. Consulte [Usar la infraestructura administrada de Adobe](/help/guides/create-app.md#adobe-managed-infrastructure).
+Necesita acceso al repositorio de controladores y, en el caso de las aplicaciones con widgets EDS, al repositorio EDS vinculado a su aplicación. Si su aplicación utiliza la infraestructura administrada de [!DNL LLM Apps], solicite acceso al código antes de realizar las actualizaciones. Consulte [Usar [!DNL LLM Apps] infraestructura administrada](/help/guides/create-app.md#adobe-managed-infrastructure).
 
 No es necesario crear otra aplicación. Actualice solo los componentes que estén por debajo de las versiones compatibles. Puede reutilizar la configuración existente de Adobe que cumpla los [requisitos de instalación de Analytics](/help/guides/analytics-setup.md#setup-checklist).
 
@@ -63,7 +61,7 @@ En el caso de las aplicaciones con widgets EDS, publique y compruebe primero la 
 
 1. Confirme la actualización de dependencia y su archivo de bloqueo y, a continuación, inserte y combine la actualización en la rama predeterminada del repositorio del controlador, normalmente `main`. La implementación clona esa rama. Una actualización que solo existe localmente o en una rama de características sin combinar no se incluye en la implementación.
 
-   Cuando existe un archivo de bloqueo, la implementación instala las dependencias con `npm ci`, que utiliza las versiones registradas. La reimplementación no actualiza el tiempo de ejecución automáticamente. Antes de volver a implementar, confirme la dependencia actualizada y la versión resuelta en la rama predeterminada en GitHub.
+   Cuando existe un archivo de bloqueo, la implementación instala las dependencias con `npm ci`, que utiliza las versiones registradas. La reimplementación no actualiza el tiempo de ejecución automáticamente. Antes de volver a implementar, confirme la dependencia actualizada y la versión resuelta en la rama predeterminada del repositorio.
 
 ## Compruebe y actualice el repositorio del widget de aplicaciones LLM {#upgrade-sdk}
 

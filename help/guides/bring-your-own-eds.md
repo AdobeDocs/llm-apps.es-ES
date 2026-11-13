@@ -2,19 +2,17 @@
 title: Traer su propio proyecto de Edge Delivery Services
 description: Conecte un proyecto de servicios de entrega perimetral de Adobe existente a una acción de aplicaciones LLM de Adobe.
 hidefromtoc: true
-source-git-commit: 557173e8d95325b980efac4d72c06bb3d90dcd72
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '866'
-ht-degree: 1%
+source-wordcount: '900'
+ht-degree: 2%
 ---
 
 # Trae tu propio proyecto EDS {#bring-your-own-eds}
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 Utilice esta guía para conectar un proyecto de Edge Delivery Services (EDS) existente compatible o para agregar un widget a una acción que haya creado usted mismo. Un proyecto existente es opcional. Si configura su propia infraestructura, la ruta predeterminada comienza con dos repositorios vacíos que la plataforma inicializa durante la [configuración de la infraestructura](/help/guides/create-app.md).
 
@@ -26,7 +24,7 @@ Si la plataforma creó el widget automáticamente, sigue [Personalizar un widget
 
 Necesita:
 
-- Un repositorio EDS compatible con plantillas de AEM con [AEM Code Sync](https://github.com/apps/aem-code-sync) instalado y un origen de contenido configurado.
+- Un repositorio EDS compatible con plantillas de AEM con una fuente de contenido configurada, cuyo código llega al sitio a través de [AEM Code Sync](https://github.com/apps/aem-code-sync) (GitHub) o a través de [!DNL Cloud Manager] con [Trae tu propio Git](https://www.aem.live/developer/byo-git) (otros proveedores de Git).
 - Permiso para agregar dependencias y crear bloques en ese repositorio.
 - Permiso para configurar encabezados de respuesta para el sitio EDS.
 - Una acción en [!DNL LLM Apps] con un controlador que devuelve `structuredContent`.

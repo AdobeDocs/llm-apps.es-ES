@@ -1,19 +1,17 @@
 ---
 title: Campos de acción y widget
 description: Definiciones de los campos de metadatos de acción, parámetros, widgets, CSP y permisos en aplicaciones LLM de Adobe.
-source-git-commit: 2892acf4b3042c296203377a06bc3ff80fd375a5
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '1257'
-ht-degree: 3%
+source-wordcount: '1273'
+ht-degree: 2%
 ---
 
 # Campos de acción y widget {#action-widget-configuration}
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 Utilice esta página para buscar campos en el editor de acciones. Para ver los pasos de creación, consulte [Crear una acción desde cero](/help/guides/create-action.md).
 
@@ -30,7 +28,7 @@ Después de la creación, el editor de acciones guardadas utiliza cuatro pestañ
 | **[!UICONTROL Análisis]** | Recopilación de intenciones del usuario e instrucciones |
 | **[!UICONTROL Extensiones de ChatGPT]** | Puntos de entrada de apertura directa, iconos de acción, preferencias de visualización y menciones de composición |
 
-Para guardar las ediciones, seleccione **[!UICONTROL Guardar cambios]**. Las acciones generadas que esperan revisión muestran **[!UICONTROL Marcar como revisado]**, que también administra las solicitudes de extracción generadas.
+Para guardar las ediciones, seleccione **[!UICONTROL Guardar cambios]**. Las acciones generadas que esperan revisión muestran **[!UICONTROL Marcar como revisadas]**, que también combina las ramas o solicitudes de extracción generadas.
 
 ## Parámetros de acción
 

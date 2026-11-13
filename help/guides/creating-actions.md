@@ -1,9 +1,9 @@
 ---
 title: Creación de acciones
 description: Genere acciones de aplicación LLM de Adobe desde un sitio web público, siga el progreso de generación, revise el trabajo generado o elija la creación manual de acciones.
-source-git-commit: 0f9dd0a5b1008e183eb8ab5a4c2eae34a78923bb
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '938'
+source-wordcount: '1039'
 ht-degree: 0%
 ---
 
@@ -11,13 +11,11 @@ ht-degree: 0%
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 Las acciones son las capacidades que ofrece la aplicación dentro de una conversación LLM, como encontrar productos, comprobar la disponibilidad o reservar un servicio. El controlador de cada acción realiza la tarea y un widget opcional presenta el resultado.
 
-Después de [configurar la infraestructura](/help/guides/create-app.md), elija cómo crear acciones desde la página de la aplicación. La generación automática está disponible tanto con la infraestructura administrada de Adobe como con sus propios repositorios.
+Después de [configurar la infraestructura](/help/guides/create-app.md), elija cómo crear acciones desde la página de la aplicación. La generación automática está disponible tanto con la infraestructura administrada de [!DNL LLM Apps] como con sus propios repositorios.
 
 **En esta guía:** Aprenda a generar acciones a partir del sitio web o a crearlas usted mismo. Para la generación automática, inicie el proceso y revise los resultados antes de implementar y probar la aplicación.
 
@@ -79,15 +77,17 @@ Revise cada acción sugerida antes de la implementación. Confirme que represent
 1. En la página **[!UICONTROL Acciones]**, seleccione **[!UICONTROL Revisar]** para una acción que esté lista.
 2. Revise la descripción de la acción, los parámetros de entrada, las anotaciones, la visibilidad y el controlador generado.
 3. Revise la configuración y previsualización del widget, si la acción tiene un widget.
-4. Inspeccione el código y las pruebas generados, incluidas las solicitudes de extracción vinculadas. Compruebe qué es el comportamiento de muestra y qué debe reemplazarse con integraciones reales.
+4. Inspeccione el código generado y las pruebas. Con la infraestructura administrada de [!DNL LLM Apps], la plataforma abre solicitudes de extracción; con sus propios repositorios, inserta una rama en cada repositorio. Compruebe qué es el comportamiento de muestra y qué debe reemplazarse con integraciones reales.
 5. Cuando la acción esté lista, seleccione **[!UICONTROL Marcar como revisado]**.
 6. Vuelva a la lista de acciones y repita para las acciones restantes.
 
-El editor de acciones guardadas separa **[!UICONTROL LLM Widget details]**, **[!UICONTROL Action details]** y **[!UICONTROL Analytics]**. Revise las solicitudes de extracción de widget y controlador en sus respectivas pestañas.
+El editor de acciones guardadas separa **[!UICONTROL LLM Widget details]**, **[!UICONTROL Action details]** y **[!UICONTROL Analytics]**. Revise los cambios de widget y controlador generados en sus respectivas pestañas.
 
 ![Acción generada: fichas del editor actual y Marcar como revisada, con el vínculo del repositorio oculto](/help/assets/guide-creating-actions/generated-action-review.png)
 
-Al seleccionar **[!UICONTROL Marcar como revisado]**, se combinan las solicitudes de extracción generadas por la acción si no quedan bloqueadores de combinación. Si una solicitud de extracción abierta bloquea la revisión, resuelva el bloqueador y vuelva a intentarlo. No apruebe una implementación con errores no resueltos de combinación o generación de código.
+Al seleccionar **[!UICONTROL Marcar como revisado]**, se combinan los cambios generados si no quedan bloqueadores de combinación: solicitudes de extracción con [!DNL LLM Apps] infraestructura administrada, ramas con sus propios repositorios. Si una solicitud de extracción abierta bloquea la revisión, resuelva el bloqueador y vuelva a intentarlo. No apruebe una implementación con errores no resueltos de combinación o generación de código.
+
+Con sus propios repositorios, su equipo también puede combinar la rama con su propio proceso, como una solicitud de extracción o combinación, antes de seleccionar **[!UICONTROL Marcar como revisado]**. Si la plataforma no puede combinar la rama en sí, por ejemplo porque la rama de destino está protegida o porque la rama tiene conflictos, la revisión muestra qué rama combinar en qué base. Combínelo y luego selecciona **[!UICONTROL Marcar como revisado]** nuevamente.
 
 Después de revisar todas las acciones generadas, la página Acciones muestra **[!UICONTROL Todas las acciones son revisadas!]**. Para volver a la aplicación, seleccione **[!UICONTROL Ir a la página de la aplicación]**.
 

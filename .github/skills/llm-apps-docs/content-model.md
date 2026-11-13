@@ -1,7 +1,7 @@
 ---
-source-git-commit: 14d94a68dabddd2f2ef2cef65c51d31645d4a958
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '715'
+source-wordcount: '717'
 ht-degree: 0%
 ---
 # Modelo de contenido y terminología
@@ -61,7 +61,7 @@ Comienza por un síntoma observable.
 
 - **Aplicaciones LLM de Adobe**: nombre completo del producto en la primera mención.
 - **Aplicación LLM**: una aplicación administrada por el producto.
-- **Infraestructura administrada de Adobe**: infraestructura creada y administrada por Adobe; seleccione **Manejémosla** en el asistente para crear aplicaciones. No describa esta opción como de solo prueba ni realice reclamaciones no confirmadas sobre la idoneidad de la producción.
+- **Infraestructura administrada de aplicaciones LLM**: infraestructura creada y administrada por Adobe; seleccione **Permítanos manejarla** en el asistente para crear aplicaciones. No describa esta opción como de solo prueba ni realice reclamaciones no confirmadas sobre la idoneidad de la producción.
 - **Lo configuraré yo mismo**: opción de asistente para conectar sus propios repositorios, no es un requisito para escribir acciones manualmente. La ruta predeterminada comienza con dos repositorios vacíos que la plataforma inicializa; los proyectos existentes compatibles son opcionales.
 - **Generar acciones automáticamente**: opción de creación de acciones recomendada en la página de la aplicación después de configurar la infraestructura.
 - **Generar mis acciones**: botón que inicia la generación de acciones basadas en el sitio web.
@@ -85,7 +85,7 @@ El producto no depende de la plataforma: su servidor MCP funciona con cualquier 
 ## Secuencia de lector recomendada
 
 1. Información general.
-2. Cree una aplicación con una infraestructura administrada de Adobe o sus propios repositorios.
+2. Cree una aplicación con la infraestructura administrada de aplicaciones LLM o con sus propios repositorios.
 3. Inicie la generación de acciones basadas en sitios web desde la página de la aplicación y revise las acciones generadas.
 4. Implementar en fase y probar en una plataforma LLM compatible.
 5. Personalice los controladores y widgets generados.

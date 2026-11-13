@@ -1,34 +1,33 @@
 ---
 title: Configuración de infraestructura
-description: Cree una aplicación LLM de Adobe con una infraestructura administrada de Adobe o proporcione dos repositorios vacíos de GitHub para que se inicialice la plataforma.
-source-git-commit: 079eb2403f15a97842c5c336c03ec5bfe10de622
+description: Cree una aplicación LLM de Adobe con una infraestructura administrada de aplicaciones LLM o sus propios repositorios añadidos a Cloud Manager.
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '1595'
-ht-degree: 0%
+source-wordcount: '1947'
+ht-degree: 1%
 ---
 
 # Configuración de infraestructura {#create-first-app}
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 La infraestructura es la base técnica de su aplicación: los repositorios que almacenan su código y los servicios que ejecutan sus controladores de acciones y entregan sus widgets a los usuarios.
 
 Como se explica en la [descripción general](/help/overview/overview.md#key-concepts), un **controlador de acciones** realiza una tarea, como encontrar productos, mientras que un **widget** presenta el resultado como una experiencia interactiva en la conversación.
 
-[!DNL LLM Apps] almacena el código fuente del controlador y el widget en dos repositorios de [!DNL GitHub] independientes:
+[!DNL LLM Apps] almacena el código fuente del controlador y el widget en dos repositorios independientes:
 
 - **Repositorio de acciones**: contiene los controladores del lado del servidor y sus pruebas.
 - **Repositorio de widgets**: contiene el código y los estilos para los widgets interactivos.
 
 Por ejemplo, un controlador de búsqueda de productos recupera los productos coincidentes y su widget los muestra como tarjetas de producto. Los repositorios almacenan ese código; Adobe I/O Runtime ejecuta los controladores implementados y Edge Delivery Services sirve los widgets.
 
-El asistente de configuración prepara estos repositorios y conecta los servicios que necesita su aplicación. Recomendamos comenzar con **infraestructura administrada de Adobe**, la forma más rápida de empezar. Adobe crea y aloja los repositorios para los controladores de acciones y widgets. No es necesario que configure los repositorios usted mismo.
+El asistente de configuración prepara estos repositorios y conecta los servicios que necesita su aplicación. Elija una de estas dos opciones:
 
-También puede proporcionar dos repositorios [!DNL GitHub] vacíos en su propia cuenta u organización. La plataforma los inicializa con los archivos de proyecto necesarios; no es necesario preparar previamente la acción o el código del widget.
+- **[!DNL LLM Apps]infraestructura administrada** es la forma más rápida de empezar. Adobe crea y aloja los repositorios para los controladores de acciones y widgets, por lo que no es necesario que configure los repositorios usted mismo.
+- **Sus propios repositorios** guardan el código de su aplicación en los repositorios que posee, agregados a [!DNL Cloud Manager]. Pueden alojarse en [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] o [!DNL Azure DevOps]. La plataforma inicializa los repositorios vacíos con los archivos de proyecto necesarios, por lo que no es necesario preparar previamente la acción o el código del widget.
 
 **En esta guía:** Aprenda a elegir una opción de infraestructura y a crear su aplicación con el asistente de configuración. Después de la configuración, continúa [Creando acciones](/help/guides/creating-actions.md).
 
@@ -40,16 +39,16 @@ Abra [Aplicaciones LLM de Adobe](https://experience.adobe.com/llm-apps). En la p
 
 El asistente de **[!UICONTROL Crear tu aplicación LLM]** comienza con **[!UICONTROL Introducción]**. Elija cómo configurar el entorno técnico.
 
-![Cree su aplicación LLM; elija entre una infraestructura administrada por Adobe y conectar sus propios repositorios](/help/assets/guide-infrastructure/setup-choice.png)
+![Cree su aplicación LLM — Empiece con Permítanos manejarla y use mi configuración de Cloud Manager; el contorno rojo marca la opción de repositorio propio](/help/assets/guide-infrastructure/setup-choice.png)
 
 | Opción de infraestructura | Seleccione en el asistente | Lo que significa |
 |---|---|---|
-| **Infraestructura administrada de Adobe** | **[!UICONTROL Permítanos manejarlo]** | Adobe crea y administra los repositorios y los servicios conectados para la aplicación. El acceso al código está disponible bajo petición. |
-| **Sus propios repositorios** | **[!UICONTROL Lo configuraré yo mismo]** | Proporcione dos repositorios de GitHub vacíos y conceda acceso a través del asistente. La plataforma inicializa una para los controladores de acciones y otra para los widgets. |
+| **[!DNL LLM Apps]infraestructura administrada** | **[!UICONTROL Permítanos manejarlo]** | Adobe crea y administra los repositorios y los servicios conectados para la aplicación. El acceso al código está disponible bajo petición. |
+| **Sus propios repositorios** | **[!UICONTROL Usar mi configuración de Cloud Manager]** | Selecciona dos repositorios agregados a [!DNL Cloud Manager]: uno para controladores de acciones y otro para widgets. La plataforma los inicializa si están vacíos. |
 
 Ambas opciones admiten la generación automática de acciones más adelante. Ninguna de las opciones requiere que escriba las acciones manualmente.
 
-## Uso de la infraestructura gestionada por Adobe {#adobe-managed-infrastructure}
+## Usar la infraestructura administrada de [!DNL LLM Apps] {#adobe-managed-infrastructure}
 
 Utilice esta opción para permitir que Adobe configure y administre los repositorios y los servicios conectados de su aplicación. No necesita crear repositorios ni instalar aplicaciones de [!DNL GitHub] usted mismo.
 
@@ -66,17 +65,34 @@ Si la instalación falla, lea el error y seleccione **[!UICONTROL Reintentar]**.
 
 Cuando finalice la instalación, continúa con [Crear acciones](/help/guides/creating-actions.md).
 
-## Conectar sus propios repositorios {#your-own-repositories}
+## Uso de sus propios repositorios {#your-own-repositories}
 
-Seleccione **[!UICONTROL Lo configuraré yo mismo]** y luego **[!UICONTROL Siguiente paso]**. Esta ruta tiene cuatro pasos de asistente:
+Seleccione **[!UICONTROL Usar mi configuración de Cloud Manager]** y luego **[!UICONTROL Siguiente paso]**. Esta ruta tiene cuatro pasos de asistente:
 
 **Introducción a → configuración de la infraestructura de acción → a la configuración de la infraestructura de widget → detalles de la aplicación.**
 
-Necesita acceso a los repositorios seleccionados y permiso para instalar o configurar las aplicaciones de [!DNL GitHub] necesarias. Para los repositorios de propiedad de la organización, es posible que un administrador tenga que aprobar el acceso.
+[!DNL LLM Apps] llega a sus repositorios a través de [!DNL Cloud Manager], usando su cuenta de Adobe. No instala una aplicación de [!DNL GitHub].
 
-Cree dos repositorios vacíos: uno para los controladores de acciones y otro para los widgets. No se inicialice con README, licencia o `.gitignore`. La plataforma agrega la estructura de proyecto necesaria al validar cada repositorio en el asistente.
+### Antes de empezar {#own-repositories-prerequisites}
 
-Si ya tiene proyectos EDS y de acción compatibles, puede conectarlos en su lugar, pero no se requiere el código existente.
+- Acceso al programa [!DNL Cloud Manager] al que pertenecerá la aplicación.
+- Dos repositorios, uno para controladores de acciones y otro para widgets. Los repositorios vacíos están bien, incluido un repositorio que contiene solo el archivo LÉAME que su host de Git creó.
+- Ambos repositorios [se agregaron a Cloud Manager](https://experienceleague.adobe.com/es/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositorios privados, con la propiedad validada y el estado **Listo**. [!DNL Cloud Manager] debe poder escribirles; un token de acceso de solo lectura no es suficiente.
+
+Solo aparecen en la lista los repositorios que aloje usted mismo. No se admiten los repositorios hospedados por Adobe en [!DNL Cloud Manager].
+
+#### El repositorio de widgets es un sitio de Edge Delivery Services. {#widget-repository-is-an-eds-site}
+
+Los widgets se proporcionan desde un sitio [!DNL Edge Delivery Services] (EDS), y el repositorio de widgets contiene el código de ese sitio. Asegúrese de que el repositorio de widgets pertenece a un sitio EDS o lo hará. Existen dos formas de configurar una:
+
+- **Cualquier proveedor de Git, con Traer su propio Git.** Cree el sitio EDS en [!DNL Cloud Manager] y vincúlelo a su repositorio con **Traer su propio Git**. [!DNL Cloud Manager] entonces sincroniza el código del repositorio con el sitio. Haga esto antes de iniciar el asistente. Ver [Trae tu propio Git](https://www.aem.live/developer/byo-git).
+- **Repositorio de [!DNL GitHub], con sincronización de código de AEM.** Configure usted mismo el sitio EDS, como en el [tutorial de Edge Delivery Services](https://www.aem.live/developer/tutorial). El asistente le guiará a través de la instalación de AEM Code Sync y la comprobación de acceso después de validar el repositorio.
+
+El paso del widget detecta qué caso se aplica. Consulte [Configurar la infraestructura de widgets](#set-up-the-widget-infrastructure).
+
+>[!TIP]
+>
+>Incluso si su empresa ya tiene un sitio EDS, cree un sitio EDS independiente para los widgets de [!DNL LLM Apps].
 
 >[!NOTE]
 >
@@ -86,38 +102,44 @@ Si ya tiene proyectos EDS y de acción compatibles, puede conectarlos en su luga
 
 El repositorio de acciones contiene los controladores del lado del servidor y las pruebas que se ejecutan cuando una plataforma LLM invoca una acción.
 
-1. En **[!UICONTROL Origen de acciones]**, seleccione **[!UICONTROL GitHub]**. Las otras fuentes de código no están disponibles actualmente.
-2. Respuesta **[!UICONTROL ¿Ya tiene un repositorio de GitHub creado?]**:
-   - Seleccione **[!UICONTROL Sí, usaré un repositorio ya creado]** para conectar un proyecto existente compatible o un repositorio vacío.
-   - Seleccione **[!UICONTROL Aún no tengo un repositorio]** y luego **[!UICONTROL Crear repositorios en GitHub]** para crear un repositorio de acciones vacío. Vuelva al asistente más tarde.
-3. Conecte el repositorio a la aplicación LLM de Adobe [!DNL GitHub]:
-   - Si no hay ninguna organización conectada, seleccione **[!UICONTROL Instalar en GitHub]**.
-   - Si una organización ya está conectada, seleccione **[!UICONTROL Conectar repositorio]** y agregue el repositorio a esa instalación.
-4. El [!DNL GitHub], elija **[!UICONTROL Seleccionar solo repositorios]** y conceder acceso solo a los repositorios que usa esta aplicación.
-5. Vuelva al asistente. En **[!UICONTROL Seleccionar repositorio]**, elija la **[!UICONTROL Organización]** y el **[!UICONTROL Repositorio]**.
-6. Seleccione **[!UICONTROL Validar repositorio]**. La validación inicializa un repositorio vacío con la plantilla de aplicaciones LLM de Adobe. Un repositorio existente debe contener un proyecto de acciones compatible.
-7. Una vez completada la validación, seleccione **[!UICONTROL Siguiente paso]**.
+1. En **[!UICONTROL programa de Cloud Manager]**, seleccione el programa que contiene el repositorio de acciones.
+2. En **[!UICONTROL repositorio de Cloud Manager]**, seleccione el repositorio de acciones. Si falta, agréguelo en [!DNL Cloud Manager] con **[!UICONTROL Ir a Cloud Manager]** y, a continuación, actualice la lista.
+3. Seleccione **[!UICONTROL Validar repositorio]**. La validación inicializa un repositorio vacío con la plantilla de aplicaciones LLM de Adobe. Un repositorio existente debe contener un proyecto de acciones compatible.
+4. Cuando aparezca **[!UICONTROL Repositorio validado]**, seleccione **[!UICONTROL Siguiente paso]**.
 
-![Configuración de la infraestructura de acción: elija GitHub y conecte un repositorio de acción](/help/assets/guide-infrastructure/action-repository.png)
+![Configuración de la infraestructura de acción: programa y repositorio de Cloud Manager seleccionados, con repositorio validado](/help/assets/guide-infrastructure/action-repository.png)
 
-Si falta una organización o repositorio, use **[!UICONTROL Conectar otra organización]** o **[!UICONTROL Conectar otro repositorio]** en su selector. Después de cambiar el acceso en [!DNL GitHub], seleccione **[!UICONTROL Actualizar organizaciones y repositorios]**.
+La plataforma inserta el código de acción generado en una rama de este repositorio. Si se selecciona **[!UICONTROL Marcar como revisado]**, se combinará la rama. Ver [Crear acciones](/help/guides/creating-actions.md).
 
-### Configuración de la infraestructura de widgets
+### Configuración de la infraestructura de widgets {#set-up-the-widget-infrastructure}
 
-Los widgets son respuestas visuales opcionales adjuntas a las acciones, como tarjetas de productos o formularios de reserva. El asistente conecta un repositorio de [!DNL Edge Delivery Services] (EDS) para hospedarlos.
-
-Utilice la misma cuenta de Adobe para [!DNL LLM Apps], el acceso al sitio de AEM y el acceso de escritura de DA.
-
-#### Conectar el repositorio de widgets {#connect-widget-repository}
+Los widgets son respuestas visuales opcionales adjuntas a las acciones, como tarjetas de productos o formularios de reserva. Edge Delivery Services (EDS) les sirve desde un sitio que utiliza su repositorio de widgets.
 
 1. En **[!UICONTROL Origen del widget]**, seleccione **[!UICONTROL Seleccionar el repositorio del widget manualmente]**.
-2. En **[!UICONTROL Origen del código]**, seleccione **[!UICONTROL GitHub]**.
-3. Elija si ya tiene un repositorio. Si no es así, selecciona **[!UICONTROL Crear repositorios en GitHub]**, crea un repositorio de widgets vacío y vuelve al asistente.
-4. Instale o configure la aplicación LLM de Adobe [!DNL GitHub] para este repositorio, como hizo para el repositorio de acciones.
-5. Seleccione su **[!UICONTROL organización]** y su **[!UICONTROL repositorio]**. No seleccione el repositorio de acciones.
-6. Seleccione **[!UICONTROL Validar repositorio]**. La validación inicializa un repositorio vacío con la plantilla de AEM. Un repositorio existente debe ser un proyecto EDS compatible.
 
-#### &#x200B;7. Configuración del acceso al sitio de AEM {#aem-site-access}
+   ![Configuración de la infraestructura de widgets — Origen del widget con Seleccionar repositorio de widgets manualmente](/help/assets/guide-infrastructure/widget-source.png)
+
+2. En **[!UICONTROL programa de Cloud Manager]**, seleccione el programa que contiene el repositorio de widgets. Puede diferir del programa del repositorio de acciones.
+3. En **[!UICONTROL repositorio de Edge Delivery Services]**, seleccione el repositorio de widgets. No seleccione el repositorio de acciones.
+4. Seleccione **[!UICONTROL Validar repositorio]**. La validación inicializa un repositorio vacío con la plantilla de AEM. Un repositorio existente debe ser un proyecto EDS compatible.
+
+Lo que sucede a continuación depende de dónde se aloje el repositorio de widgets.
+
+#### Repositorio de widgets en otro proveedor (traiga su propio Git) {#widget-repository-byog}
+
+Para un repositorio en [!DNL GitLab], [!DNL Bitbucket], [!DNL Azure DevOps] o [!DNL GitHub Enterprise], la validación encuentra el sitio EDS que [!DNL Cloud Manager] vincula al repositorio. El asistente muestra el sitio en **[!UICONTROL sitio Edge Delivery Services]**.
+
+![Configuración de la infraestructura de widgets: se ha validado el repositorio de widgets y el sitio de Edge Delivery Services al que Cloud Manager lo sincroniza](/help/assets/guide-infrastructure/widget-repository.png)
+
+[!DNL Cloud Manager] sincroniza el código del repositorio con ese sitio, por lo que no necesita Sincronización de código de AEM. Seleccione **[!UICONTROL Siguiente paso]**.
+
+Si la validación informa de que no hay ningún sitio vinculado, vincule el repositorio a un sitio EDS en [!DNL Cloud Manager] con **Traer su propio Git** y vuelva a validar. Ver [Trae tu propio Git](https://www.aem.live/developer/byo-git).
+
+#### Repositorio de widgets en GitHub {#widget-repository-github}
+
+Un repositorio de [!DNL GitHub] utiliza la sincronización de código de AEM para publicar su código. Después de la validación, el asistente muestra **[!UICONTROL Instalar sincronización de código de AEM]**. Utilice la misma cuenta de Adobe para [!DNL LLM Apps], el acceso al sitio de AEM y el acceso de escritura de DA.
+
+##### Configuración del acceso al sitio de AEM {#aem-site-access}
 
 **Nueva instalación:** Seleccione **[!UICONTROL Instalar sincronización de código de AEM]** y conceda acceso al repositorio de widgets. Complete el asistente de instalación en la página de confirmación de la instalación para agregarse como administrador del sitio.
 
@@ -125,7 +147,7 @@ Utilice la misma cuenta de Adobe para [!DNL LLM Apps], el acceso al sitio de AEM
 
 Reemplace `<org>` y `<site>` con los nombres de su organización y sitio de AEM. El administrador del sitio puede confirmar estos valores.
 
-#### &#x200B;8. Conceder acceso de escritura a DA {#da-write-access}
+##### Conceder acceso de escritura a DA {#da-write-access}
 
 Tanto para los sitios nuevos como para los existentes, pida a un administrador de la organización de DA que:
 
@@ -141,7 +163,7 @@ Los roles del sitio de AEM no conceden acceso de escritura a DA. No necesita acc
 
 Para obtener más información sobre cómo configurar permisos de DA, consulte [Permisos y seguridad](https://www.aem.live/docs/ew/administering/permissions).
 
-#### &#x200B;9. Validación de la configuración de AEM {#validate-aem-setup}
+##### Validación de la configuración de AEM {#validate-aem-setup}
 
 1. Vuelva a [!DNL LLM Apps] y seleccione **[!UICONTROL Validar configuración de AEM]**.
 2. Cuando aparezca **[!UICONTROL Configuración de AEM verificada]**, seleccione **[!UICONTROL Siguiente paso]**.
@@ -156,20 +178,26 @@ Si la validación falla, sigue el mensaje para comprobar [acceso al sitio AEM](#
 
 Ambas opciones de infraestructura finalizan con **[!UICONTROL detalles de la aplicación]**.
 
-![Detalles de la aplicación: escriba un nombre de aplicación, seleccione un programa de AEM y elija la región de datos de Analytics](/help/assets/guide-infrastructure/app-details.png)
+![Detalles de la aplicación: se ha introducido el nombre de la aplicación LLM, el conjunto de programas de AEM del repositorio de Cloud Manager y la región de datos de Application Insights](/help/assets/guide-infrastructure/app-details.png)
 
 1. Escriba **[!UICONTROL LLM App Name]**. Use un nombre que identifique la marca o experiencia, como *Frescopa Coffee*.
-2. Seleccione el **[!UICONTROL programa de AEM]** al que pertenece la aplicación. Si sólo tiene acceso a un programa, el asistente lo selecciona automáticamente.
-3. En **[!UICONTROL Región de datos de Analytics]**, elija **[!UICONTROL Estados Unidos (EE.UU.)]** o **[!UICONTROL Europa (UE)]**.
+2. Seleccione el **[!UICONTROL programa de AEM]** al que pertenece la aplicación. Si sólo tiene acceso a un programa, el asistente lo selecciona automáticamente. Con sus propios repositorios, el programa es el programa del repositorio de acciones y no se puede cambiar aquí.
+3. En la **[!UICONTROL región de datos de Application Insights]**, elija **[!UICONTROL Estados Unidos (EE.UU.)]** o **[!UICONTROL Europa (UE)]**.
 4. Seleccione **[!UICONTROL Crear aplicación]**.
 
 >[!IMPORTANT]
 >
->La región de datos de AEM program and analytics no se puede cambiar una vez creada la aplicación. La región de análisis determina dónde se almacenan los datos de análisis de la aplicación.
+>La región de datos del programa AEM y Application Insights no se puede cambiar una vez creada la aplicación. La región determina dónde se almacenan los datos de Application Insights de la aplicación.
 
 Si no hay ningún programa de AEM disponible, solicite a su administrador acceso. Si la carga de los programas falla, seleccione **[!UICONTROL Reintentar cargar los programas]**.
 
-El asistente abre la página de la aplicación después de crearla. Con la infraestructura gestionada por Adobe, espere a que finalice la configuración de la infraestructura antes de continuar.
+El asistente abre la página de la aplicación después de crearla. Con la infraestructura administrada de [!DNL LLM Apps], espere a que finalice la configuración de la infraestructura antes de continuar.
+
+Para comprobar los repositorios más adelante, abra **[!UICONTROL Configuración]** de la aplicación. La sección **[!UICONTROL Repositorio]** muestra el programa y el nombre de cada repositorio y, para un repositorio de widgets que usa Traer su propio Git, su sitio EDS y su origen. Los repositorios no se pueden cambiar una vez creada la aplicación.
+
+![Configuración de la aplicación: sección del repositorio con la plantilla y los repositorios de Edge Delivery Services, incluidos el sitio vinculado y el origen](/help/assets/guide-infrastructure/settings-repositories.png)
+
+Las aplicaciones creadas anteriormente con la aplicación de aplicaciones LLM de Adobe [!DNL GitHub] siguen trabajando con sus repositorios existentes.
 
 ## Siguiente: crear las acciones
 

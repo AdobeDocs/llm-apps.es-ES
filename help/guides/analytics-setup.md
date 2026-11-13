@@ -1,9 +1,9 @@
 ---
 title: Configuración de Adobe Analytics y Customer Journey Analytics
 description: Reenvíe eventos de aplicaciones LLM de Adobe a su propio grupo de informes de Adobe Analytics y a la vista de datos de Customer Journey Analytics a través de un flujo de datos de Adobe Experience Platform.
-source-git-commit: 557173e8d95325b980efac4d72c06bb3d90dcd72
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '2962'
+source-wordcount: '2976'
 ht-degree: 2%
 ---
 
@@ -11,9 +11,7 @@ ht-degree: 2%
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 Envíe los eventos de su aplicación a [!DNL Adobe Analytics], [!DNL Customer Journey Analytics] o ambos. [!DNL LLM Apps] reenvía los eventos al Edge Network [!DNL Adobe Experience Platform] a través de un conjunto de datos de su propiedad. La secuencia de datos enruta los eventos a cada servicio que agrega a ella.
 

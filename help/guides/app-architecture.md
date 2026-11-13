@@ -1,9 +1,9 @@
 ---
 title: Cómo se conecta una aplicación
 description: Comprenda las tres partes de una aplicación LLM, cómo funcionan en una conversación y dónde realizar cambios.
-source-git-commit: af83670aebde1e6f73585c89a891bc7f5e92fb3a
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '573'
+source-wordcount: '587'
 ht-degree: 0%
 ---
 
@@ -11,9 +11,7 @@ ht-degree: 0%
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 Una **aplicación LLM** incorpora los servicios de tu marca en una conversación de IA. Por ejemplo, un cliente solicita recomendaciones de café, la aplicación encuentra productos coincidentes y el asistente muestra los resultados.
 
@@ -23,7 +21,7 @@ Una **aplicación LLM** incorpora los servicios de tu marca en una conversación
 
 Una aplicación puede agrupar varias acciones relacionadas, como *Examinar productos*, *Comparar productos* y *Buscar una tienda*. Cada acción tiene su propia configuración, controlador y widget opcional. Para agregar una acción no es necesario otro par de repositorios.
 
-Una aplicación con widgets interactivos consta de tres partes: configuración de acciones, código de controlador y código de widget. Usted administra la configuración en [!DNL LLM Apps]. El controlador y el código del widget se encuentran en dos repositorios [!DNL GitHub] independientes.
+Una aplicación con widgets interactivos consta de tres partes: configuración de acciones, código de controlador y código de widget. Usted administra la configuración en [!DNL LLM Apps]. El controlador y el código del widget se encuentran en dos repositorios independientes.
 
 ```text
 ┌───────────────────────┐   ┌───────────────────────┐   ┌───────────────────────┐

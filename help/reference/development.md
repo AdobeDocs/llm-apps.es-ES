@@ -1,9 +1,9 @@
 ---
 title: Desarrollo y prueba de controladores locales
 description: Estructura del proyecto del controlador, comandos del servidor local, pruebas de MCP y pruebas de unidad para aplicaciones LLM de Adobe.
-source-git-commit: 0f9dd0a5b1008e183eb8ab5a4c2eae34a78923bb
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '664'
+source-wordcount: '677'
 ht-degree: 0%
 ---
 
@@ -11,9 +11,7 @@ ht-degree: 0%
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 Utilice esta referencia al desarrollar controladores localmente. Para el contrato de resultados del controlador, vea [Personalizar un controlador generado](/help/guides/customize-handler.md).
 
@@ -23,7 +21,7 @@ Utilice esta referencia al desarrollar controladores localmente. Para el contrat
 - npm.
 - Un clon local del repositorio del controlador vinculado.
 
-Para infraestructuras gestionadas por Adobe, solicite acceso al repositorio antes de seguir esta referencia. La ejecución de controladores locales no requiere credenciales de Adobe, pero los servicios ascendentes protegidos siguen precisando su propio acceso autorizado.
+Para la infraestructura administrada de [!DNL LLM Apps], solicite acceso al repositorio antes de seguir esta referencia. La ejecución de controladores locales no requiere credenciales de Adobe, pero los servicios ascendentes protegidos siguen precisando su propio acceso autorizado.
 
 ## Estructura del proyecto
 

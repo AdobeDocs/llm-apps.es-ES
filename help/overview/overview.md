@@ -1,9 +1,9 @@
 ---
 title: Información general sobre las aplicaciones LLM de Adobe
 description: Descubra qué son las aplicaciones LLM de Adobe, cómo funcionan y cómo empezar a crear su aplicación.
-source-git-commit: d37cb1f4e199d77c94def7a034a55598bd3d8d83
+source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
 workflow-type: tm+mt
-source-wordcount: '624'
+source-wordcount: '642'
 ht-degree: 1%
 ---
 
@@ -11,9 +11,7 @@ ht-degree: 1%
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] se encuentra actualmente en Beta.
->
->Las funciones, los flujos de trabajo y la interfaz de usuario que se muestran aquí no representan necesariamente el estado final del producto. Para unirse a Beta, envíe un correo electrónico a llm-apps-beta@adobe.com.
+>LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
 ## ¿Qué es [!DNL Adobe LLM Apps]?
 
@@ -27,7 +25,7 @@ ht-degree: 1%
 ## Qué puede hacer con [!DNL LLM Apps]
 
 - **Crear acciones LLM de propiedad de la marca**: defina los flujos comerciales específicos que desea activar dentro de los asistentes de IA (por ejemplo, *Programar una prueba*, *Comparar productos*, *Reservar un servicio*).
-- **Crear widgets LLM interactivos**: cree componentes de la interfaz de usuario visual (tarjetas de producto, formularios de reserva, localizadores de tiendas) administrados como componentes de AEM en su repositorio [!DNL GitHub].
+- **Crear widgets LLM interactivos**: cree componentes de la interfaz de usuario visual (tarjetas de producto, formularios de reserva, localizadores de tiendas) administrados como componentes de AEM en su repositorio de Git, en cualquier plataforma de Git compatible.
 - **Mantener el control centralizado de la marca**: los autores y desarrolladores conservan el control total sobre todo el contenido, las copias y los elementos visuales expuestos dentro de la plataforma LLM, con aprobaciones administradas a través de AEM.
 - **Implementar en ensayo y producción**: Una canalización de implementación controlada le permite probar la experiencia en un entorno de ensayo antes de pasar a producción.
 - **Controlar la visibilidad en el nivel de acción**: habilite o deshabilite acciones individuales y, a continuación, implemente la aplicación para aplicar el cambio.
@@ -53,7 +51,7 @@ Función del lado del servidor que se ejecuta cuando la plataforma LLM invoca un
 
 ### Widget {#widgets-eds}
 
-La respuesta visual que se muestra con la respuesta de LLM, como una tarjeta, un carrusel o una tabla. Los widgets generados son bloques de un repositorio [!DNL Edge Delivery Services] (EDS). Con la infraestructura gestionada por Adobe, Adobe prepara y aloja el repositorio por usted. También puede conectar su propio repositorio.
+La respuesta visual que se muestra con la respuesta de LLM, como una tarjeta, un carrusel o una tabla. Los widgets generados son bloques de un repositorio [!DNL Edge Delivery Services] (EDS). Con la infraestructura administrada de [!DNL LLM Apps], Adobe prepara y aloja el repositorio automáticamente. También puede conectar su propio repositorio.
 
 ### servidor MCP
 
@@ -79,7 +77,7 @@ Para obtener detalles técnicos sobre qué generar y cómo funcionan juntos los 
 
 La creación de una aplicación y sus acciones son pasos independientes:
 
-1. [Configurar la infraestructura](/help/guides/create-app.md). Use la infraestructura administrada de Adobe para realizar una configuración rápida o use sus propios repositorios de [!DNL GitHub].
+1. [Configurar la infraestructura](/help/guides/create-app.md). Use la infraestructura administrada de [!DNL LLM Apps] para realizar una configuración rápida o use sus propios repositorios agregados a [!DNL Cloud Manager].
 2. [Cree sus acciones](/help/guides/creating-actions.md). Pida a la plataforma que analice su sitio web y genere acciones, o que las cree usted mismo.
 3. [Implementar y probar la aplicación](/help/guides/deploy-your-app.md). Revise el trabajo generado, impleméntelo en Fase y pruébelo en una plataforma LLM compatible.
 
