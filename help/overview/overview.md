@@ -1,9 +1,9 @@
 ---
 title: Información general sobre las aplicaciones LLM de Adobe
 description: Descubra qué son las aplicaciones LLM de Adobe, cómo funcionan y cómo empezar a crear su aplicación.
-source-git-commit: 07bcd58b3aab70b03f62523b5b25f30f4b6d7004
+source-git-commit: 5a0959012e11cc46850cb5efd6e48e5258e54b0f
 workflow-type: tm+mt
-source-wordcount: '596'
+source-wordcount: '604'
 ht-degree: 1%
 ---
 
@@ -13,9 +13,9 @@ ht-degree: 1%
 
 [!DNL Adobe LLM Apps] permite que su marca ofrezca acciones útiles (como la detección de productos, las comprobaciones de disponibilidad o las reservas de servicios) en asistentes de IA admitidos, como [!DNL ChatGPT] y [!DNL Claude].
 
->[!VIDEO](https://video.tv.adobe.com/v/3504878/?captions=spa&learn=on&enablevpops)
+>[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
-[!DNL LLM Apps] está disponible en [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
+Puede abrir [!DNL LLM Apps] desde [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/) o ir directamente a [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
 
 ## Qué puede hacer con [!DNL LLM Apps]
