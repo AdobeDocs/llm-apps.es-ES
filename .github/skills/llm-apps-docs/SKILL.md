@@ -1,9 +1,9 @@
 ---
 name: llm-apps-docs
 description: Cree, revise y valide documentación de aplicaciones LLM de Adobe, aplique sus estándares editoriales y capture capturas de pantalla de la interfaz de usuario actuales mediante la automatización del explorador. Artículos, navegación, capturas de pantalla y paquetes de revisión sin conexión de llm-apps.en.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1382'
+source-wordcount: '1464'
 ht-degree: 0%
 ---
 
@@ -40,8 +40,9 @@ solo el comportamiento que respaldan las pruebas disponibles.
 
 ## Creación de reglas
 
-- Dirija a los usuarios por primera vez a través de **Configuración de infraestructura**, luego **Crear acciones**. El asistente para crear aplicaciones configura solo la infraestructura; **[!UICONTROL Generar acciones automáticamente]** y **[!UICONTROL Generar mis acciones]** iniciará la generación de acciones basada en el sitio web más tarde, desde la página de la aplicación. Use la **infraestructura administrada de aplicaciones LLM** para la opción con la etiqueta **[!UICONTROL Manejémosla]** en la interfaz de usuario.
-- Describa la infraestructura administrada de las aplicaciones LLM de forma neutral a medida que Adobe crea y gestiona la infraestructura. No lo etiquete como una opción de prueba, de configuración temporal o que no sea solo de producción, y no haga declaraciones no confirmadas sobre la idoneidad de la producción.
+- Usuarios novatos con **Crear tu aplicación**. La página de bienvenida ofrece **[!UICONTROL Try in Playground]** (una aplicación de Playground: Adobe aloja los repositorios, genera acciones a partir de un sitio web, las revisa y se implementa en Stage automáticamente) y **[!UICONTROL Create LLM App]** (un asistente de tres pasos con los repositorios propios del usuario agregados a Cloud Manager). En el caso de las aplicaciones con sus propios repositorios, **[!UICONTROL Generar acciones automáticamente]** y **[!UICONTROL Generar mis acciones]** iniciarán la generación de acciones basada en el sitio web posteriormente, desde la página de la aplicación; continuar con **Crear acciones**.
+- Llame a la opción alojada en Adobe **Playground** (anteriormente &quot;infraestructura administrada de aplicaciones LLM&quot; / **Déjenos manejarla**, que ya no existe en la interfaz de usuario). Descríbalo con las propias afirmaciones de la interfaz de usuario: una aplicación lista para probar en un entorno de zona protegida que no cambie el sitio web de producción, las aplicaciones o las configuraciones y que la migración de una aplicación de Playground a sus propios repositorios aún no esté disponible. No realice otras afirmaciones sobre la idoneidad de la producción.
+- Los usuarios de Playground obtienen acceso al repositorio en **[!UICONTROL Configuración]** > **[!UICONTROL General]** > **[!UICONTROL Acceso al repositorio]** (colaboradores de GitHub). No les diga que soliciten acceso al código.
 - Organizar la navegación alrededor de los recorridos y resultados del usuario, no de los temas de implementación.
 - Cerca del principio de cada guía, use **En esta guía:** seguido de una o dos frases en lenguaje sencillo que expliquen la tarea y el paso siguiente. Preferir &quot;Aprenda a...&quot; por encima de las promesas en el futuro. No utilice **Recorrido:** etiquetas o listas de pasos separadas por flechas.
 - No utilice nombres de código internos (por ejemplo, &quot;Agente de incorporación&quot;) en documentos de cliente; esa capacidad nunca se expone en la interfaz de usuario del producto. Descríbalo genéricamente (por ejemplo, &quot;la plataforma&quot;) y usa la copia exacta de la interfaz de usuario actual, como **[!UICONTROL Generar mis acciones]** para los controles.

@@ -1,7 +1,7 @@
 ---
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2314'
+source-wordcount: '2435'
 ht-degree: 1%
 ---
 # Manifiesto de captura de pantalla
@@ -15,7 +15,7 @@ Las capturas sin procesar permanecen en `docs-captures/<run-id>/`. Publicar solo
 PNG saneados bajo `help/assets/`. Mantenga los nombres de archivo por debajo de estables cuando
 actualizando imágenes.
 
-## Configuración de infraestructura
+## Cree su aplicación
 
 Artículo: `/help/guides/create-app.md`
 
@@ -23,15 +23,24 @@ Directorio de salida: `help/assets/guide-infrastructure/`
 
 | Nombre del archivo | Estado y contexto útil | Texto alternativo sugerido |
 |---|---|---|
-| `setup-choice.png` | Empiece con **Permítanos manejarlo** y **Use mi configuración de Cloud Manager**, llamada en la opción de repositorio propio | Cree su aplicación LLM: Introducción a Permítanos gestionarla y utilizar mi configuración de Cloud Manager |
-| `action-repository.png` | Programa Cloud Manager y repositorio seleccionados, **Repositorio validado** | Configuración de la infraestructura de acciones: programa y repositorio de Cloud Manager seleccionados |
-| `widget-source.png` | Origen del widget con **Seleccionar el repositorio de widgets manualmente** (Cloud Manager EDS marcado Próximamente) | Configuración de la infraestructura de widgets: fuente de widgets |
+| `create-options.png` | Encabezado de la página de bienvenida con **Crear aplicación LLM** y **Probar en el patio** y sus subtítulos; saludo enmascarado; llamadas en ambos botones | Página de bienvenida - Crear aplicación LLM y probar en el patio |
+| `playground-app-details.png` | Cuadro de diálogo **Detalles de la aplicación** del patio de recreo: nombre del elemento fijo, sitio web público **Hemos llegado a su sitio web**, no se ha seleccionado ningún programa; llame a la dirección URL del sitio web y compruebe el sitio web. Descartar después | Cree su aplicación LLM - Detalles de la aplicación del patio con una URL del sitio web verificada |
+| `playground-home.png` | Página de la aplicación del patio después de la configuración: su ruta para el inicio, el entorno de prueba, las tarjetas de acción generadas, la implementación. Prueba de URL de entorno enmascarada; llamadas en Copiar URL, Administrar acciones, Implementar | Página de la aplicación Playground: vínculo de prueba, acciones generadas e implementación |
+| `playground-repository-access.png` | Configuración > General: Repositorio (nombres enmascarados) y acceso al Repositorio con la fila de invitación esquematizada; sin invitación enviada | Configuración de aplicación: acceso al repositorio |
+| `action-repository.png` | Programa Cloud Manager y repositorio seleccionados, **Repositorio validado** (encabezado de asistente recortado) | Configuración de la infraestructura de acciones: programa y repositorio de Cloud Manager seleccionados |
+| `widget-source.png` | Origen del widget con **Seleccionar el repositorio de widgets manualmente** (Cloud Manager EDS marcado Próximamente; encabezado del asistente recortado) | Configuración de la infraestructura de widgets: fuente de widgets |
 | `widget-repository.png` | Se ha validado el repositorio de widgets que no son de GitHub, **sitio Edge Delivery Services** nota | Configuración de la infraestructura de widgets: repositorio de widgets validado y sitio EDS vinculado |
-| `app-details.png` | Nombre de la aplicación, conjunto de programas de AEM del repositorio, región de datos de Application Insights | Detalles de la aplicación: nombre, programa de AEM y región de datos de Application Insights |
 | `settings-repositories.png` | Configuración > Repositorio con las tarjetas del repositorio de Cloud Manager y el sitio vinculado | Configuración de aplicación: sección Repositorio |
-| `provisioning.png` | Configuración administrada de aplicaciones LLM aprobadas en curso | Configuración de la aplicación: Adobe está preparando la infraestructura |
 
-Última captura (todas menos `provisioning.png` y `da-write-permissions.png`): 13-11-2026, fase
+Última captura de `create-options.png`, `playground-app-details.png`, `playground-home.png` y
+`playground-repository-access.png`: 26-11-2026, IU local (`main` en cd2e7ba) dentro del escenario unificado
+Shell (`experience-stage.adobe.com`), aplicación de accesorio para juegos de Frescopa. Aún no se ha verificado en Producción.
+No capturado: la página de progreso de la configuración del patio de recreo (requiere la creación de una aplicación) y el repositorio propio
+**Detalles de la aplicación** paso (requiere validación del repositorio).
+
+Capturas anteriores, con el encabezado antiguo del asistente de cuatro pasos recortado de `action-repository.png` y
+`widget-source.png` el 26 de noviembre de 2026:
+13-11-2026, Fase
 (`experience-stage.adobe.com/llm-apps`), repositorios de acciones y widgets de GitLab con Traer tu
 Propio Git. Los valores de programa, repositorio, sitio y origen están enmascarados; los contornos rojos son llamadas.
 No capturado: la ruta del widget de GitHub (instalar sincronización de código de AEM, validar la configuración de AEM). Todavía no

@@ -1,9 +1,9 @@
 ---
 title: Desarrollo y prueba de controladores locales
 description: Estructura del proyecto del controlador, comandos del servidor local, pruebas de MCP y pruebas de unidad para aplicaciones LLM de Adobe.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '677'
+source-wordcount: '680'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,7 @@ Utilice esta referencia al desarrollar controladores localmente. Para el contrat
 - npm.
 - Un clon local del repositorio del controlador vinculado.
 
-Para la infraestructura administrada de [!DNL LLM Apps], solicite acceso al repositorio antes de seguir esta referencia. La ejecución de controladores locales no requiere credenciales de Adobe, pero los servicios ascendentes protegidos siguen precisando su propio acceso autorizado.
+Para una aplicación de Playground, [invítate a ti mismo como colaborador](/help/guides/create-app.md#playground-repository-access) antes de seguir esta referencia. La ejecución de controladores locales no requiere credenciales de Adobe, pero los servicios ascendentes protegidos siguen precisando su propio acceso autorizado.
 
 ## Estructura del proyecto
 

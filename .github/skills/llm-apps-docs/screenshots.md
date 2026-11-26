@@ -1,7 +1,7 @@
 ---
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1180'
+source-wordcount: '1179'
 ht-degree: 0%
 ---
 # Procedimiento de captura de pantalla impulsado por agente
@@ -68,7 +68,7 @@ Capture estados accesibles e informe del estado que falta.
 
 Cuando se necesiten nuevos recursos, confirme la organización de destino, el sitio web o
 opción de infraestructura, programa de AEM y nombre de la sujeción antes de crearlos. Para
-La infraestructura administrada de aplicaciones LLM permite que la plataforma cree los repositorios. Para el
+En la aplicación Playground, deje que la plataforma cree los repositorios. Para el
 ruta del repositorio propio, utilice dos repositorios vacíos y obtenga la aprobación antes de
 la validación los inicializa.
 

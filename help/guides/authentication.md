@@ -1,9 +1,9 @@
 ---
 title: Autentique usuarios finales con su propio proveedor de identidad
 description: Active la autenticación de usuario final para su aplicación LLM de Adobe para que una plataforma LLM admitida firme el usuario con su proveedor de identidad antes de llamar a las acciones protegidas.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2150'
+source-wordcount: '2151'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ Active la autenticación cuando una acción necesite saber qué usuario final so
 
 **En esta guía:** Aprenda a conectar a su proveedor de identidad y a elegir qué acciones requieren el inicio de sesión. Utilice la identidad verificada en sus controladores, implemente la aplicación y pruebe las acciones de inicio de sesión y protegidas.
 
-La configuración de la autenticación es una tarea avanzada. Complete primero [Configuración de infraestructura](/help/guides/create-app.md), [Crear acciones](/help/guides/creating-actions.md) y [Implementar su aplicación](/help/guides/deploy-your-app.md).
+La configuración de la autenticación es una tarea avanzada. Complete [Crear tu aplicación](/help/guides/create-app.md), [Crear acciones](/help/guides/creating-actions.md) y [Implementar tu aplicación](/help/guides/deploy-your-app.md) primero.
 
 ## Funcionamiento
 

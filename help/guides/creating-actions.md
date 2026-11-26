@@ -1,9 +1,9 @@
 ---
 title: Creación de acciones
 description: Genere acciones de aplicación LLM de Adobe desde un sitio web público, siga el progreso de generación, revise el trabajo generado o elija la creación manual de acciones.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1047'
+source-wordcount: '1074'
 ht-degree: 0%
 ---
 
@@ -15,13 +15,16 @@ ht-degree: 0%
 
 Las acciones son las capacidades que ofrece la aplicación dentro de una conversación LLM, como encontrar productos, comprobar la disponibilidad o reservar un servicio. El controlador de cada acción realiza la tarea y un widget opcional presenta el resultado.
 
-Después de [configurar la infraestructura](/help/guides/create-app.md), elija cómo crear acciones desde la página de la aplicación. La generación automática está disponible tanto con la infraestructura administrada de [!DNL LLM Apps] como con sus propios repositorios.
+La forma en que obtengas las acciones depende de cómo [hayas creado la aplicación](/help/guides/create-app.md):
 
-**En esta guía:** Aprenda a generar acciones a partir del sitio web o a crearlas usted mismo. Para la generación automática, inicie el proceso y revise los resultados antes de implementar y probar la aplicación.
+- **Aplicación Playground:** la plataforma genera las acciones del sitio web que ingresaste, las revisa e implementa la aplicación en Stage automáticamente. Pasar a [Revisar las acciones generadas](#review-generated-actions) para comprobarlas o cambiarlas.
+- **Aplicación con sus propios repositorios:** elija cómo crear acciones desde la página de la aplicación, como se describe a continuación.
+
+**En esta guía:** Aprenda a generar acciones a partir del sitio web o a crearlas usted mismo, y a revisar las acciones generadas antes de implementar y probar la aplicación.
 
 ## Elija cómo generar acciones
 
-Abra la aplicación. Si Adobe sigue preparando su infraestructura, espere a que finalice la instalación.
+Esta opción se aplica a las aplicaciones con sus propios repositorios. Abra la página de la aplicación.
 
 En la sección **[!UICONTROL Acciones]**, **[!UICONTROL ¿Cómo desea que se generen las acciones?]** ofrece dos opciones:
 
@@ -30,7 +33,7 @@ En la sección **[!UICONTROL Acciones]**, **[!UICONTROL ¿Cómo desea que se gen
 | **[!UICONTROL Generar acciones automáticamente]** | Desea que la plataforma analice el sitio web y genere acciones sugeridas, código de controlador, pruebas y widgets. Este es el punto de partida recomendado. |
 | **[!UICONTROL Yo mismo crearé acciones]** | Desea definir cada acción y proporcionar su implementación usted mismo. |
 
-Al elegir la infraestructura en el asistente para crear aplicaciones no se selecciona ninguna de estas opciones.
+Al crear la aplicación no se selecciona ninguna de estas opciones.
 
 ## Generación de acciones desde un sitio web {#generate-from-website}
 
@@ -77,7 +80,7 @@ Revise cada acción sugerida antes de la implementación. Confirme que represent
 1. En la página **[!UICONTROL Acciones]**, seleccione **[!UICONTROL Revisar]** para una acción que esté lista.
 2. Revise la descripción de la acción, los parámetros de entrada, las anotaciones, la visibilidad y el controlador generado.
 3. Revise la configuración y previsualización del widget, si la acción tiene un widget.
-4. Inspeccione el código generado y las pruebas. Con la infraestructura administrada de [!DNL LLM Apps], la plataforma abre solicitudes de extracción; con sus propios repositorios, inserta una rama en cada repositorio. Compruebe qué es el comportamiento de muestra y qué debe reemplazarse con integraciones reales.
+4. Inspeccione el código generado y las pruebas. En una aplicación de Playground, la plataforma abre solicitudes de extracción; con sus propios repositorios, inserta una rama en cada repositorio. Compruebe qué es el comportamiento de muestra y qué debe reemplazarse con integraciones reales.
 5. Cuando la acción esté lista, seleccione **[!UICONTROL Marcar como revisado]**.
 6. Vuelva a la lista de acciones y repita para las acciones restantes.
 
@@ -85,7 +88,7 @@ El editor de acciones guardadas separa **[!UICONTROL Detalles de la acción]**, 
 
 ![Revisión de la acción generada: la rama insertada explica cómo se combina la rama, con las pestañas del editor y Marcar como revisado](/help/assets/guide-creating-actions/generated-action-review.png)
 
-Al seleccionar **[!UICONTROL Marcar como revisado]**, se combinan los cambios generados si no quedan bloqueadores de combinación: solicitudes de extracción con [!DNL LLM Apps] infraestructura administrada, ramas con sus propios repositorios. Si una solicitud de extracción abierta bloquea la revisión, resuelva el bloqueador y vuelva a intentarlo. No apruebe una implementación con errores no resueltos de combinación o generación de código.
+Al seleccionar **[!UICONTROL Marcar como revisado]**, se combinan los cambios generados si no quedan bloqueadores de combinación: solicitudes de extracción en una aplicación de Playground, ramas con sus propios repositorios. Si una solicitud de extracción abierta bloquea la revisión, resuelva el bloqueador y vuelva a intentarlo. No apruebe una implementación con errores no resueltos de combinación o generación de código.
 
 Con sus propios repositorios, su equipo también puede combinar la rama con su propio proceso, como una solicitud de extracción o combinación, antes de seleccionar **[!UICONTROL Marcar como revisado]**. Si la plataforma no puede combinar la rama en sí, por ejemplo porque la rama de destino está protegida o porque la rama tiene conflictos, la revisión muestra qué rama combinar en qué base. Combínelo y luego selecciona **[!UICONTROL Marcar como revisado]** nuevamente.
 
