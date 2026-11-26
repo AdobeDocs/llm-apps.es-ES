@@ -1,9 +1,9 @@
 ---
 title: Cree su aplicación
 description: Cree una aplicación LLM de Adobe en el patio de recreo desde su sitio web o con sus propios repositorios añadidos a Cloud Manager.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
 workflow-type: tm+mt
-source-wordcount: '2462'
+source-wordcount: '2451'
 ht-degree: 1%
 ---
 
@@ -29,7 +29,6 @@ Abra [Aplicaciones LLM de Adobe](https://experience.adobe.com/llm-apps). La pág
 | Usted proporciona | Un nombre de aplicación, la dirección URL de su sitio web, un programa de AEM y una región de datos. | Se agregaron dos repositorios a [!DNL Cloud Manager], un nombre de aplicación y una región de datos. |
 | Repositorios | Adobe los crea y aloja en [!DNL GitHub]. Puede invitar a colaboradores para que trabajen en ellos. | Sus repositorios, en [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] o [!DNL Azure DevOps]. |
 | Acciones | Adobe analiza el sitio web, genera las acciones, las revisa e implementa la aplicación en Fase automáticamente, normalmente en 30-40 minutos. | Puede iniciar la generación de acciones desde la página de la aplicación o crear acciones usted mismo y, a continuación, revisarlas e implementarlas. |
-| Siguiente paso | [Probar la aplicación](#use-the-playground) con el vínculo de prueba. | [Crear acciones](/help/guides/creating-actions.md). |
 
 La IU describe el patio como un entorno de zona protegida: el sitio web de producción, las aplicaciones y las configuraciones existentes no se cambian. Mover una aplicación de Playground a sus propios repositorios aún no está disponible. Ver [Mover a sus propios repositorios](#move-to-your-own-repositories).
 
@@ -106,7 +105,7 @@ En la página de bienvenida, seleccione **[!UICONTROL Crear aplicación LLM]**. 
 
 - Acceso al programa [!DNL Cloud Manager] al que pertenecerá la aplicación.
 - Dos repositorios, uno para controladores de acciones y otro para widgets. Los repositorios vacíos están bien, incluido un repositorio que contiene solo el archivo LÉAME que su host de Git creó.
-- Ambos repositorios [se agregaron a Cloud Manager](https://experienceleague.adobe.com/es/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositorios privados, con la propiedad validada y el estado **Listo**. [!DNL Cloud Manager] debe poder escribirles; un token de acceso de solo lectura no es suficiente.
+- Ambos repositorios [se agregaron a Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositorios privados, con la propiedad validada y el estado **Listo**. [!DNL Cloud Manager] debe poder escribirles; un token de acceso de solo lectura no es suficiente.
 
 Solo aparecen en la lista los repositorios que aloje usted mismo. No se admiten los repositorios hospedados por Adobe en [!DNL Cloud Manager].
 
