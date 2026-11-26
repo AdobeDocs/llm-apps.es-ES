@@ -105,7 +105,7 @@ En la página de bienvenida, seleccione **[!UICONTROL Crear aplicación LLM]**. 
 
 - Acceso al programa [!DNL Cloud Manager] al que pertenecerá la aplicación.
 - Dos repositorios, uno para controladores de acciones y otro para widgets. Los repositorios vacíos están bien, incluido un repositorio que contiene solo el archivo LÉAME que su host de Git creó.
-- Ambos repositorios [se agregaron a Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositorios privados, con la propiedad validada y el estado **Listo**. [!DNL Cloud Manager] debe poder escribirles; un token de acceso de solo lectura no es suficiente.
+- Ambos repositorios [se agregaron a Cloud Manager](https://experienceleague.adobe.com/es/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositorios privados, con la propiedad validada y el estado **Listo**. [!DNL Cloud Manager] debe poder escribirles; un token de acceso de solo lectura no es suficiente.
 
 Solo aparecen en la lista los repositorios que aloje usted mismo. No se admiten los repositorios hospedados por Adobe en [!DNL Cloud Manager].
 
