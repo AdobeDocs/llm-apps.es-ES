@@ -1,9 +1,9 @@
 ---
 title: Personalizar un controlador de acciones generado
 description: Comprenda el contrato del controlador de aplicaciones LLM de Adobe, reemplace los datos de muestra generados y mantenga la salida del controlador alineada con su widget.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '895'
+source-wordcount: '897'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ La plataforma crea un controlador de trabajo para cada acción generada. El cont
 
 ## Buscar el controlador generado
 
-Abra el repositorio de controladores conectado durante la [configuración de la infraestructura](/help/guides/create-app.md). Si usa la infraestructura administrada de [!DNL LLM Apps], solicite acceso al código antes de continuar.
+Abra el repositorio de controladores conectado cuando [creó la aplicación](/help/guides/create-app.md). Para una aplicación de Playground, [primero preséntese como colaborador](/help/guides/create-app.md#playground-repository-access).
 
 ```text
 actions/

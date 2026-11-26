@@ -1,9 +1,9 @@
 ---
 title: Solucionar problemas de aplicaciones LLM de Adobe
 description: Resuelva problemas comunes de infraestructura, generación de acciones, controlador, widget, implementación, autenticación y conexión a la plataforma LLM.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1602'
+source-wordcount: '1674'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,8 @@ Comience con el síntoma observable. No comparta credenciales, tokens, direccion
 
 | Síntoma | Qué debe probar |
 |---------|-------------|
-| Error en la configuración de la infraestructura administrada [!DNL LLM Apps] | Lea el error en **Error en la instalación** y después seleccione **Reintentar**. Si la página no puede comprobar el progreso, seleccione **Comprobar de nuevo**; la instalación continúa en segundo plano |
+| Error al configurar la aplicación Playground | Lea el error en **[!UICONTROL El programa de instalación no finalizó]** y después seleccione **[!UICONTROL Reintentar]**. Si la página no puede comprobar el progreso, seleccione **[!UICONTROL Comprobar de nuevo]**; la instalación continúa en segundo plano. Si aparece **[!UICONTROL Su aplicación no se implementó en Stage]**, revise las acciones e implemente la aplicación usted mismo. Ver [Crear una aplicación de patio](/help/guides/create-app.md#playground-setup) |
+| **[!UICONTROL Comprobar que el sitio web]** no puede llegar al sitio web | Confirme que la dirección es un sitio web HTTPS público que se carga sin iniciar sesión y vuelva a comprobarlo. La comprobación abre el sitio del mismo modo que la generación de acciones. Ver [Crear una aplicación de patio](/help/guides/create-app.md#playground) |
 | No hay ningún programa de AEM disponible | Solicite a su administrador acceso al programa. Si no se pudo cargar, seleccione **Reintentar cargar los programas** |
 | Los nuevos repositorios no aparecen | Agregue el repositorio al programa Cloud Manager como repositorio privado y espere a que su estado sea **Listo**. A continuación, vuelva a abrir la lista de repositorios. No se admiten repositorios alojados por Adobe en Cloud Manager |
 | No hay ningún sitio de Edge Delivery Services vinculado | Un repositorio de widgets que no esté en GitHub debe estar vinculado a un sitio EDS en Cloud Manager con Traer su propio Git. Vincúlelo y luego selecciona **Validar repositorio** de nuevo. Ver [Traer tu propio Git](https://www.aem.live/developer/byo-git) |
@@ -27,7 +28,7 @@ Comience con el síntoma observable. No comparta credenciales, tokens, direccion
 | Error en la configuración del sitio de AEM o la validación de acceso (repositorio de widgets de GitHub) | Seguir [Configurar el acceso al sitio de AEM](/help/guides/create-app.md#aem-site-access). Para una nueva instalación de sincronización de código, complete su asistente de página de confirmación. Para un sitio existente, mantenga la instalación y pídale al administrador del sitio que conceda a su cuenta de Adobe `admin` acceso a través de la administración de usuarios de AEM. Confirme que la sincronización de código cubre el repositorio de widgets y, a continuación, seleccione **Validar la configuración de AEM** |
 | Se requiere acceso de escritura DA | Pida a un administrador de organización de DA que conceda a la cuenta de Adobe utilizada en las aplicaciones LLM acceso de escritura a todo el contenido del sitio. Seguir [Conceder acceso de escritura de DA](/help/guides/create-app.md#da-write-access), iniciar sesión con esa cuenta y, a continuación, seleccionar **Validar la configuración de AEM**. Las funciones de sitio de AEM no conceden permisos de DA |
 | No se pudo comprobar el acceso de AEM o DA | Vuelve a **validar la configuración de AEM** por un error de verificación temporal. Si el mensaje informa de una denegación de acceso, corrija los permisos de AEM o DA siguiendo las instrucciones anteriores antes de volver a intentarlo |
-| La creación de la aplicación no generó acciones | La creación de aplicaciones solo configura la infraestructura. En la página de la aplicación, selecciona **Generar acciones automáticamente**, ingresa **Tu sitio web** y selecciona **Generar mis acciones**. Ver [Crear acciones](/help/guides/creating-actions.md) |
+| La creación de una aplicación con sus propios repositorios no generó acciones | La creación de la aplicación solo configura sus repositorios. En la página de la aplicación, selecciona **[!UICONTROL Generar acciones automáticamente]**, ingresa **[!UICONTROL Tu sitio web]** y selecciona **[!UICONTROL Generar mis acciones]**. Ver [Crear acciones](/help/guides/creating-actions.md). Las aplicaciones de Playground generan acciones automáticamente |
 | Las acciones siguen generándose | La interfaz de usuario calcula hasta 30 minutos para la generación. Siga el progreso en la página Acciones o abandone la página y vuelva más tarde |
 | Error en informes de generación de acciones | Confirme que el sitio web es público a través de HTTPS y que el acceso al repositorio sigue siendo válido para sus propios repositorios. Póngase en contacto con el equipo de aplicaciones LLM con el mensaje de error visible si el problema persiste |
 

@@ -2,9 +2,9 @@
 user-guide-title: Guía de aplicaciones LLM
 breadcrumb-title: Aplicaciones LLM
 user-guide-description: Cree, personalice, implemente y pruebe experiencias interactivas en plataformas LLM compatibles, como ChatGPT con aplicaciones LLM de Adobe.
-source-git-commit: 34bcdff7db515bf74dae8243b084e439ea2f67a5
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '136'
+source-wordcount: '137'
 ht-degree: 5%
 ---
 
@@ -12,7 +12,7 @@ ht-degree: 5%
 
 + [Información general](/help/overview/overview.md)
 + Introducción {#build-first-app}
-  + [Configuración de infraestructura](/help/guides/create-app.md)
+  + [Cree su aplicación](/help/guides/create-app.md)
   + [Creación de acciones](/help/guides/creating-actions.md)
   + [Cómo se conecta una aplicación](/help/guides/app-architecture.md)
 + Personalizar la aplicación generada {#customize-generated-app}
