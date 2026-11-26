@@ -1,9 +1,9 @@
 ---
 title: Campos de acción y widget
 description: Definiciones de los campos de metadatos de acción, parámetros, widgets, CSP y permisos en aplicaciones LLM de Adobe.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1173'
+source-wordcount: '1197'
 ht-degree: 2%
 ---
 
@@ -125,7 +125,7 @@ La política de seguridad de contenido controla los dominios externos con los qu
 
 ## Campos de extensión de ChatGPT {#chatgpt-extension-fields}
 
-Estos ajustes opcionales son solo ChatGPT; no configuran Claude u otras plataformas LLM. La disponibilidad varía según el cliente ChatGPT. Para ver los requisitos y pasos, consulte [Configurar extensiones de ChatGPT](/help/guides/chatgpt-extensions.md).
+Esta configuración opcional utiliza metadatos de la extensión OpenAI. Los puntos de entrada globales también funcionan en [!DNL Claude] con los mismos metadatos y la misma configuración de `openai/`; esta compatibilidad no se extiende a las demás opciones de esta sección. La disponibilidad varía según el host y el cliente. Para ver los requisitos y pasos, consulte [Configurar extensiones de ChatGPT](/help/guides/chatgpt-extensions.md).
 
 ### Puntos de entrada e iconos de acción
 
@@ -133,7 +133,7 @@ Los puntos de entrada requieren un widget. Seleccione cualquier combinación de 
 
 | Campo | Descripción |
 |---|---|
-| **Donde los usuarios pueden abrir esta aplicación** | Casillas de verificación para Global (pantalla completa desde la navegación), Hilo (una pestaña de contenido del lado de la conversación) y Archivo (un visor personalizado para extensiones de archivo coincidentes). Se pueden seleccionar varios tipos |
+| **Donde los usuarios pueden abrir esta aplicación** | Casillas de verificación para Global (apertura directa desde la navegación de ChatGPT o Artefactos de Claude), Hilo (una pestaña de contenido del lado de la conversación de ChatGPT) y Archivo (un visor personalizado para extensiones de archivo coincidentes en ChatGPT). Se pueden seleccionar varios tipos |
 | **URL de icono** | Icono de acción opcional compartido por sus puntos de entrada. Acepta una URL HTTP(S) o un URI de datos; prefiera una URL de imagen HTTPS pública. Al cambiar o borrar la URL, se reemplazan las variantes de icono guardadas |
 | **Extensiones de archivo** | Al menos una extensión, como `.csv`, para un punto de entrada de archivo. El editor añade un punto inicial cuando se omite |
 

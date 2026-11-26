@@ -1,9 +1,9 @@
 ---
 title: Configuración de extensiones de ChatGPT
-description: Configure los puntos de entrada, los iconos de acción, las preferencias de visualización y las menciones del compositor solo de ChatGPT, con los requisitos y la resolución de problemas.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+description: Configure las extensiones de ChatGPT, incluidos los puntos de entrada globales también admitidos en Claude, con requisitos y solución de problemas.
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1724'
+source-wordcount: '1891'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 >
 >LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
-**Estas son extensiones solo de ChatGPT.** No configuran características en [!DNL Claude] u otras plataformas LLM. La aplicación aún puede funcionar en esas plataformas a través de sus acciones y widgets estándar.
+Estas opciones utilizan metadatos de extensión OpenAI y se configuran en **[!UICONTROL Extensiones ChatGPT]**. **Los puntos de entrada globales también funcionan en[!DNL Claude]** con los mismos metadatos de `openai/`; no se necesita ninguna configuración por separado. Esta compatibilidad se aplica solamente a los puntos de entrada globales, no a los puntos de entrada de subprocesos o archivos, preferencias de visualización, menciones del compositor o las funciones adicionales del widget ChatGPT en esta guía.
 
 Use **[!UICONTROL Extensiones de ChatGPT]** para permitir que las personas abran su aplicación directamente, la mantengan al lado de una conversación, vean los archivos compatibles o busquen elementos mientras redactan un mensaje.
 
@@ -28,11 +28,7 @@ Necesita:
 - Una aplicación LLM existente, permiso para editar sus acciones y una acción de trabajo para la tarea.
 - Un widget publicado para la apertura directa o la visualización de archivos. Las acciones de solo texto pueden proporcionar una búsqueda de mención, pero no puntos de entrada.
 - `@adobe/llm-apps-runtime` 1.3.0 y, para las características del widget, `@adobe/llmapps-sdk` 0.2.1 o versiones compatibles posteriores. Solicite al mantenedor de la aplicación que confirme ambas versiones y actualice los scripts de los widgets servidos si es necesario.
-- Una aplicación conectada y un cliente que admita la extensión seleccionada.
-
->[!IMPORTANT]
->
->La disponibilidad varía según el cliente. Los puntos de entrada de archivos son **solo escritorio**; las menciones del compositor requieren **escritorio o el explorador de trabajo**. La columna de soporte web de OpenAI excluye [!DNL ChatGPT] clásico. Compruebe [compatibilidad con la plataforma](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support) antes de realizar la prueba.
+- Aplicación conectada y cliente compatible. Para [!DNL ChatGPT], marque [compatibilidad con la plataforma](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support).
 
 >[!IMPORTANT]
 >
@@ -46,7 +42,7 @@ Necesita:
 
 La pestaña también está disponible durante la creación de la acción. Esta guía utiliza una acción existente y revisada.
 
-Seleccione **[!UICONTROL Guardar cambios]** después de editar. Para publicar la configuración, sigue [Implementa tu aplicación](/help/guides/deploy-your-app.md) y [actualiza la conexión de ChatGPT](/help/guides/test-in-chatgpt.md#refresh-after-app-changes).
+Seleccione **[!UICONTROL Guardar cambios]** después de editar. Para publicar la configuración, sigue [Implementa tu aplicación](/help/guides/deploy-your-app.md), luego [actualiza la conexión de ChatGPT](/help/guides/test-in-chatgpt.md#refresh-after-app-changes) o sigue las [instrucciones de prueba del conector Claude](/help/guides/test-in-claude.md).
 
 ## Elija dónde abrirán la aplicación los usuarios {#configure-entrypoints}
 
@@ -61,7 +57,7 @@ Un **punto de entrada** es un lugar donde las personas abren la aplicación sin 
 
    | Tipo | Resultado |
    |---|---|
-   | **[!UICONTROL Global]** | Abra la pantalla completa del catálogo desde la navegación |
+   | **[!UICONTROL Global]** | Abra el catálogo directamente desde la navegación de ChatGPT o Claude Artefactos |
    | **[!UICONTROL Hilo]** | Abra el catálogo como una pestaña junto a una conversación |
    | **[!UICONTROL Archivo]** | Abrir los archivos coincidentes en el visor personalizado |
 
@@ -72,13 +68,13 @@ Por ejemplo, seleccione Global y Subproceso para abrir el mismo widget de catál
 
 ![Extensiones ChatGPT - Global y Subproceso seleccionado para la acción Inicio, con Archivo desmarcado y un icono opcional compartido URL](/help/assets/guide-chatgpt-extensions/global-thread-entrypoints.png)
 
-**Resultado esperado:** Abra el catálogo desde la navegación para Global o como una pestaña del lado de la conversación para Hilo.
+**Resultado esperado:** Abra el catálogo directamente para Global en [!DNL ChatGPT] o [!DNL Claude], o como una pestaña del lado de la conversación para Thread en [!DNL ChatGPT].
 
 ### Abrir desde la navegación o una conversación {#test-global-thread}
 
 Las siguientes capturas de pantalla proporcionadas por el usuario ilustran el tablero **Home**, en lugar del ejemplo del catálogo. La navegación y la ubicación de los menús pueden variar según el cliente.
 
-Para **Global**, abra el menú de navegación y seleccione el punto de entrada de su aplicación. En este ejemplo, el punto de entrada es **Home**.
+En **[!DNL ChatGPT]**, para **Global**, abra el menú de navegación y seleccione el punto de entrada de su aplicación. En este ejemplo, el punto de entrada es **Home**.
 
 ![Ventana ChatGPT completa con el menú de navegación abierto y la página de inicio resaltada como punto de entrada global](/help/assets/guide-chatgpt-extensions/global-entrypoint-menu.png)
 
@@ -90,7 +86,27 @@ Para **Thread**, abre el menú de conversación, selecciona **[!UICONTROL Plugin
 
 ![Ventana de ChatGPT completa con la barra lateral, conversación borrosa y el panel de Inicio abierto al lado](/help/assets/guide-chatgpt-extensions/thread-entrypoint-open.png)
 
+>[!IMPORTANT]
+>
+>[!DNL Claude] también admite **puntos de entrada globales** que usan los mismos metadatos de `openai/`. No se necesita una configuración por separado.
+
+Requiere **Claude Pro, Max, Ultra, Team o Enterprise** con la [nueva experiencia Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude); no disponible de forma gratuita.
+
+Para abrir un punto de entrada global en **[!DNL Claude]**:
+
+1. [Conecta tu aplicación a Claude](/help/guides/test-in-claude.md#add-the-custom-connector).
+1. Seleccione **[!UICONTROL artefactos]** en la barra lateral. En **[!UICONTROL Crear algo nuevo]**, seleccione el punto de entrada de su aplicación. Desplácese por la fila si es necesario.
+1. También puede seleccionar **+** junto a **[!UICONTROL Artefactos]** en la barra lateral y elegir el punto de entrada en el menú. En este ejemplo, seleccione **Hogar** en la aplicación conectada **probar aplicaciones de línea**.
+
+![Menú de artefactos Claude que muestra el punto de entrada Global de inicio para el conector de aplicaciones de prueba conectado](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-menu.png)
+
+**Resultado esperado:** El widget de inicio se abre directamente en [!DNL Claude] sin una solicitud ni parámetros de entrada.
+
+![Claude muestra el panel Inicio abierto desde un punto de entrada global, con Claude host y modo de pantalla completa](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-open.png)
+
 ### Abra un archivo compatible en la aplicación. {#file-entrypoint}
+
+Los puntos de entrada de archivos requieren el escritorio [!DNL ChatGPT].
 
 Para un visor de catálogos CSV preparado:
 
@@ -121,6 +137,8 @@ Compruebe que el widget se puede utilizar en cada modo que anuncie.
 ## Permitir que las personas encuentren recursos en el compositor {#composer-mentions}
 
 Las menciones del Compositor permiten a las personas buscar y seleccionar elementos del catálogo mientras escriben un mensaje. Utilice una acción que ya devuelva resultados de búsqueda seleccionables.
+
+Use el escritorio [!DNL ChatGPT] o el explorador de trabajo, no el sitio web [!DNL ChatGPT] clásico.
 
 1. Abra la acción de búsqueda y seleccione **[!UICONTROL Detalles de la acción]**.
 1. Confirme una entrada **String** denominada `query` que acepte texto vacío sin ninguna otra entrada requerida.
@@ -166,7 +184,7 @@ Al eliminar un punto de entrada no se eliminan los archivos de acción o de usua
 
 | Lo que ve | Qué hacer |
 |---|---|
-| Faltan la función o los controles | Comprobar [compatibilidad con clientes](#before-you-begin). Para los puntos de entrada, confirme que hay un widget configurado. Estas extensiones no se aplican a Claude ni a otros hosts |
+| Faltan la función o los controles | Comprobar [compatibilidad con clientes](#before-you-begin). Para los puntos de entrada, confirme que hay un widget configurado. La compatibilidad de Claude solo se aplica a los puntos de entrada globales; conecte la aplicación y busque en los artefactos |
 | Guardar informes como una entrada requerida incompatible | Global/Thread no proporciona ninguna entrada, File suministra `file` y menciona el suministro `query`. Pida al mantenedor que resuelva la discrepancia; no elimine ninguna entrada que necesite la acción |
 | Error al configurar o ver el archivo | Agregue una extensión compatible, confirme la entrada del objeto `file` y utilice un cliente de escritorio compatible. El widget debe implementar ese formato de archivo |
 | Error al guardar el archivo | Confirme la compatibilidad de edición y el permiso de escritura. Reconciliar conflictos en lugar de sobrescribir contenido más reciente; reducir el contenido sobredimensionado |

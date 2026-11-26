@@ -1,9 +1,9 @@
 ---
 title: Pruebe su aplicación LLM como conector Claude
 description: Cree un conector Claude desde la URL de su servidor MCP de aplicaciones LLM de Adobe y pruébelo en una conversación.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '690'
+source-wordcount: '754'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,9 @@ Para una aplicación con acciones públicas y protegidas, [!DNL Claude] admite e
 
 ## Requisitos del plan
 
-Los conectores personalizados que utilizan MCP remoto están disponibles para los planes Free, Pro, Max, Team y Enterprise. Las cuentas gratuitas admiten un conector personalizado. En Equipo y Empresa, un propietario autorizado agrega el conector para la organización antes de que los miembros se conecten a ella. Los roles personalizados de empresa también pueden conceder ese permiso.
+Los conectores personalizados que utilizan MCP remoto están disponibles para los planes Free, Pro, Max, Ultra, Team y Enterprise. Las cuentas gratuitas admiten un conector personalizado. En Equipo y Empresa, un propietario autorizado agrega el conector para la organización antes de que los miembros se conecten a ella. Los roles personalizados de empresa también pueden conceder ese permiso.
+
+Los **puntos de entrada globales** requieren **Pro, Max, Ultra, Team o Enterprise** con la [nueva experiencia Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude); no disponible de forma gratuita.
 
 Consulte las [instrucciones actuales del conector personalizado de Claude](https://claude.com/docs/connectors/custom/add-unlisted) para obtener los controles del plan y la organización. El punto final MCP remoto debe ser accesible desde la infraestructura de Claude, no solo desde su navegador local.
 
@@ -71,6 +73,8 @@ Compruebe que:
 - Los controles de widget funcionan según lo esperado.
 
 Para la autenticación mixta, llame primero a una acción pública sin iniciar sesión. A continuación, llame a una acción protegida, complete la solicitud de inicio de sesión y confirme que la misma solicitud se realiza correctamente posteriormente. Pruebe también los permisos que faltan y la entrada no válida.
+
+Si configuró un punto de entrada **Global** en **[!UICONTROL ChatGPT Extensions]**, pruebe también la apertura directa desde **[!UICONTROL Artefactos]** después de conectar la aplicación. Claude reconoce los mismos metadatos de `openai/` solo para los puntos de entrada globales. Ver [configuración y pruebas de punto de entrada](/help/guides/chatgpt-extensions.md#test-global-thread).
 
 Después de cambiar la aplicación, vuelva a implementarla y repita las pruebas afectadas. Si necesita cambiar la configuración de autenticación guardada de un conector, [!DNL Claude] puede requerir que quite y vuelva a agregar el conector.
 
