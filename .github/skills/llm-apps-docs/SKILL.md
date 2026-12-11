@@ -61,7 +61,7 @@ solo el comportamiento que respaldan las pruebas disponibles.
 
 ## Estándares editoriales
 
-- Dirigirse al lector directamente y usar instrucciones imperativas: &quot;Seleccionar Guardar&quot;, no &quot;Puede seleccionar Guardar&quot;.
+- Diríjase directamente al lector y siga las instrucciones imperativas: &quot;Guardar Select&quot;, no &quot;Puede seleccionar Guardar&quot;.
 - Coloque el objetivo antes de la acción cuando el propósito necesite explicación: &quot;Para agregar un parámetro, seleccione Agregar&quot;. Evite las cláusulas de propósito redundantes.
 - Prefiere la voz activa y el tiempo presente. Asigne un nombre al actor cuando esto sea importante: &quot;La plataforma genera el controlador&quot;.
 - Reemplace referencias ambiguas como &quot;this&quot;, &quot;these&quot; o &quot;it&quot; por un sustantivo específico cuando la referencia no sea clara.

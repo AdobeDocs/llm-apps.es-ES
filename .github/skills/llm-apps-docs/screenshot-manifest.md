@@ -2,12 +2,12 @@
 source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
 source-wordcount: '2435'
-ht-degree: 1%
+ht-degree: 2%
 ---
 # Manifiesto de captura de pantalla
 
 Capture estos estados con la automatización del explorador mediante
-[screenshots.md](screenshots.md). Seleccionar los puntos de comprobación relevantes para el artículo;
+[screenshots.md](screenshots.md). Select los puntos de comprobación relevantes para el artículo;
 este manifiesto no autoriza la creación, generación, aprobación o
 implementación.
 
@@ -28,7 +28,7 @@ Directorio de salida: `help/assets/guide-infrastructure/`
 | `playground-home.png` | Página de la aplicación del patio después de la configuración: su ruta para el inicio, el entorno de prueba, las tarjetas de acción generadas, la implementación. Prueba de URL de entorno enmascarada; llamadas en Copiar URL, Administrar acciones, Implementar | Página de la aplicación Playground: vínculo de prueba, acciones generadas e implementación |
 | `playground-repository-access.png` | Configuración > General: Repositorio (nombres enmascarados) y acceso al Repositorio con la fila de invitación esquematizada; sin invitación enviada | Configuración de aplicación: acceso al repositorio |
 | `action-repository.png` | Programa Cloud Manager y repositorio seleccionados, **Repositorio validado** (encabezado de asistente recortado) | Configuración de la infraestructura de acciones: programa y repositorio de Cloud Manager seleccionados |
-| `widget-source.png` | Origen del widget con **Seleccionar el repositorio de widgets manualmente** (Cloud Manager EDS marcado Próximamente; encabezado del asistente recortado) | Configuración de la infraestructura de widgets: fuente de widgets |
+| `widget-source.png` | Origen del widget con **Repositorio de widgets de Select manualmente** (Cloud Manager EDS marcado como Próximamente; encabezado del asistente recortado) | Configuración de la infraestructura de widgets: fuente de widgets |
 | `widget-repository.png` | Se ha validado el repositorio de widgets que no son de GitHub, **sitio Edge Delivery Services** nota | Configuración de la infraestructura de widgets: repositorio de widgets validado y sitio EDS vinculado |
 | `settings-repositories.png` | Configuración > Repositorio con las tarjetas del repositorio de Cloud Manager y el sitio vinculado | Configuración de aplicación: sección Repositorio |
 
