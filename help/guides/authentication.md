@@ -119,7 +119,7 @@ Para una acción **[!UICONTROL Requerida]** o **[!UICONTROL Opcional]**, agregue
 
 Si se selecciona **[!UICONTROL Requerir autenticación en todas las acciones]**, se cambian **[!UICONTROL Ninguna]** acciones a **[!UICONTROL Requerido]**, pero se conservan las acciones ya establecidas en **[!UICONTROL Opcional]**. Para requerir el inicio de sesión en cada acción, cambie las **[!UICONTROL filas opcionales]** restantes a **[!UICONTROL Requeridas]** de forma individual. Al desactivar la casilla de verificación, todas las acciones se devuelven a **[!UICONTROL None]**.
 
-Seleccione **[!UICONTROL Guardar]** cuando haya terminado. Los cambios de modo y ámbito de autenticación se guardan junto con la configuración de nivel de aplicación.
+Select **[!UICONTROL Guardar]** cuando haya terminado. Los cambios de modo y ámbito de autenticación se guardan junto con la configuración de nivel de aplicación.
 
 >[!IMPORTANT]
 >
