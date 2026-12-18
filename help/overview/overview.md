@@ -15,7 +15,7 @@ ht-degree: 1%
 
 **En esta guía:** Aprenda qué hace [!DNL LLM Apps], los conceptos clave detrás de una aplicación y cómo empezar a crear su primera aplicación.
 
->[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
+>[!VIDEO](https://video.tv.adobe.com/v/3504878/?captions=spa&learn=on&enablevpops)
 
 Puede abrir [!DNL LLM Apps] desde [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/) o ir directamente a [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
