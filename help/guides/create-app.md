@@ -104,7 +104,7 @@ En la página de bienvenida, seleccione **[!UICONTROL Crear aplicación LLM]**. 
 
 - Los permisos para administrar aplicaciones en el entorno de AEM a los que pertenecerá la aplicación: acceso a su programa [!DNL Cloud Manager], la función **Desarrollador**, un derecho de [!DNL App Builder] y la pertenencia de **Administradores de AEM** al entorno. Ver [Permisos para crear y administrar aplicaciones](/help/guides/permissions.md).
 - Dos repositorios en el mismo programa [!DNL Cloud Manager], uno para controladores de acciones y otro para widgets. Los repositorios vacíos están bien, incluido un repositorio que contiene solo el archivo LÉAME que su host de Git creó.
-- Ambos repositorios [se agregaron a Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositorios privados, con la propiedad validada y el estado **Listo**. [!DNL Cloud Manager] debe poder escribirles; un token de acceso de solo lectura no es suficiente.
+- Ambos repositorios [se agregaron a Cloud Manager](https://experienceleague.adobe.com/es/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositorios privados, con la propiedad validada y el estado **Listo**. [!DNL Cloud Manager] debe poder escribirles; un token de acceso de solo lectura no es suficiente.
 
 Solo aparecen en la lista los repositorios que aloje usted mismo. No se admiten los repositorios hospedados por Adobe en [!DNL Cloud Manager].
 
