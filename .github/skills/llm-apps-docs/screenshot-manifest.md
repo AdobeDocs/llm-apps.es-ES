@@ -1,7 +1,7 @@
 ---
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2435'
+source-wordcount: '2517'
 ht-degree: 2%
 ---
 # Manifiesto de captura de pantalla
@@ -24,7 +24,7 @@ Directorio de salida: `help/assets/guide-infrastructure/`
 | Nombre del archivo | Estado y contexto útil | Texto alternativo sugerido |
 |---|---|---|
 | `create-options.png` | Encabezado de la página de bienvenida con **Crear aplicación LLM** y **Probar en el patio** y sus subtítulos; saludo enmascarado; llamadas en ambos botones | Página de bienvenida - Crear aplicación LLM y probar en el patio |
-| `playground-app-details.png` | Cuadro de diálogo **Detalles de la aplicación** del patio de recreo: nombre del elemento fijo, sitio web público **Hemos llegado a su sitio web**, no se ha seleccionado ningún programa; llame a la dirección URL del sitio web y compruebe el sitio web. Descartar después | Cree su aplicación LLM - Detalles de la aplicación del patio con una URL del sitio web verificada |
+| `playground-app-details.png` | Cuadro de diálogo **Detalles de la aplicación** del área de reproducción: nombre del elemento fijo, sitio web público, programa de AEM y entorno de AEM seleccionado (valores enmascarados) y nota del administrador; llamada en **¿Quién puede administrar esta aplicación?**. Descartar después | Cree su aplicación LLM: Detalles de la aplicación Playground con el programa y el entorno de AEM |
 | `playground-home.png` | Página de la aplicación del patio después de la configuración: su ruta para el inicio, el entorno de prueba, las tarjetas de acción generadas, la implementación. Prueba de URL de entorno enmascarada; llamadas en Copiar URL, Administrar acciones, Implementar | Página de la aplicación Playground: vínculo de prueba, acciones generadas e implementación |
 | `playground-repository-access.png` | Configuración > General: Repositorio (nombres enmascarados) y acceso al Repositorio con la fila de invitación esquematizada; sin invitación enviada | Configuración de aplicación: acceso al repositorio |
 | `action-repository.png` | Programa Cloud Manager y repositorio seleccionados, **Repositorio validado** (encabezado de asistente recortado) | Configuración de la infraestructura de acciones: programa y repositorio de Cloud Manager seleccionados |
@@ -32,7 +32,12 @@ Directorio de salida: `help/assets/guide-infrastructure/`
 | `widget-repository.png` | Se ha validado el repositorio de widgets que no son de GitHub, **sitio Edge Delivery Services** nota | Configuración de la infraestructura de widgets: repositorio de widgets validado y sitio EDS vinculado |
 | `settings-repositories.png` | Configuración > Repositorio con las tarjetas del repositorio de Cloud Manager y el sitio vinculado | Configuración de aplicación: sección Repositorio |
 
-Última captura de `create-options.png`, `playground-app-details.png`, `playground-home.png` y
+Última captura de `playground-app-details.png`: 18-12-2026, IU local (`main` en 9c1ccb1) dentro del escenario unificado
+Shell, valores de fijación Frescopa en un asistente sin guardar que se descartó. También lo utiliza
+`/help/guides/permissions.md`. Aún no se ha verificado en Producción. Se quitó el control **Comprobar sitio web**
+de la interfaz de usuario (b3c3251) y ya no está documentado.
+
+Última captura de `create-options.png`, `playground-home.png` y
 `playground-repository-access.png`: 26-11-2026, IU local (`main` en cd2e7ba) dentro del escenario unificado
 Shell (`experience-stage.adobe.com`), aplicación de accesorio para juegos de Frescopa. Aún no se ha verificado en Producción.
 No capturado: la página de progreso de la configuración del patio de recreo (requiere la creación de una aplicación) y el repositorio propio
@@ -153,7 +158,7 @@ revisado.
 | `thread-entrypoint-open.png` | Panel de inicio junto a una conversación | Panel de inicio abierto junto a una conversación ChatGPT |
 | `file-entrypoint.png` | Punto de entrada de archivo no guardado con .csv | Punto de entrada de archivos: ofrecer un visor personalizado para los archivos CSV |
 | `entrypoint-icon.png` | URL de icono opcional no guardada compartida por los puntos de entrada seleccionados de la acción | Icono de punto de entrada: establezca un icono de acción compartida opcional |
-| `display-settings.png` | Preferencia de inicio del modelo, modos de recursos compatibles y visualización inicial en los valores predeterminados del host | Modo de visualización: preferencias de recurso y lanzamiento de modelo por defecto |
+| `display-settings.png` | Modos de visualización de recursos admitidos (en línea, pantalla completa) y **Visualización inicial** en los valores predeterminados de host; llamadas en ambos. Última captura el 18-12-2026 de un cuadro de diálogo **Crear nueva acción** sin guardar (IU local `main` en 9c1ccb1, Shell unificado de fase), cancelada posteriormente | Modo de visualización: modos compatibles y visualización inicial en los valores predeterminados |
 | `composer-mentions.png` | Acción de solo texto de menciones de búsqueda con la opción de mención activada | Menciones de búsqueda: menciones de compositor habilitadas |
 | `composer-mentions-query.png` | Detalles de la acción Menciones de búsqueda con una entrada de consulta String opcional | Menciones de búsqueda: entrada de cadena opcional denominada query |
 | `composer-mentions-conflict.png` | Se desactivó la opción de mención y advertencia al nombrar el proveedor existente | Las menciones de composición no están disponibles porque las menciones de búsqueda ya son el proveedor |

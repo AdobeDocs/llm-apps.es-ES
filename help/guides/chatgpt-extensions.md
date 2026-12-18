@@ -1,9 +1,9 @@
 ---
 title: Configuración de extensiones de ChatGPT
 description: Configure las extensiones de ChatGPT, incluidos los puntos de entrada globales también admitidos en Claude, con requisitos y solución de problemas.
-source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1891'
+source-wordcount: '1906'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 >
 >LLM Apps está disponible para todos los clientes de AEM Sites Cloud Service para desarrollar y administrar sus propias aplicaciones. Una vez que comience la medición, cada invocación de la aplicación se contará en las solicitudes de contenido de AEM Sites del cliente. Adobe anunciará la tasa de medición y la fecha de inicio antes de que la medición entre en vigor.
 
-Estas opciones utilizan metadatos de extensión OpenAI y se configuran en **[!UICONTROL Extensiones ChatGPT]**. **Los puntos de entrada globales también funcionan en[!DNL Claude]** con los mismos metadatos de `openai/`; no se necesita ninguna configuración por separado. Esta compatibilidad se aplica solamente a los puntos de entrada globales, no a los puntos de entrada de subprocesos o archivos, preferencias de visualización, menciones del compositor o las funciones adicionales del widget ChatGPT en esta guía.
+Estas opciones utilizan metadatos de extensión OpenAI y se configuran en **[!UICONTROL Extensiones ChatGPT]**. **Los puntos de entrada globales también funcionan en[!DNL Claude]** con los mismos metadatos de `openai/`; no se necesita ninguna configuración por separado. La preferencia **[!UICONTROL Pantalla inicial]** también se aplica a [!DNL Claude]. Los puntos de entrada de hilos y archivos, los modos de visualización admitidos, las menciones del compositor y las funciones adicionales del widget ChatGPT en esta guía se aplican solo a [!DNL ChatGPT].
 
 Use **[!UICONTROL Extensiones de ChatGPT]** para permitir que las personas abran su aplicación directamente, la mantengan al lado de una conversación, vean los archivos compatibles o busquen elementos mientras redactan un mensaje.
 
@@ -25,7 +25,7 @@ Los contornos rojos de las capturas de pantalla resaltan los controles utilizado
 
 Necesita:
 
-- Una aplicación LLM existente, permiso para editar sus acciones y una acción de trabajo para la tarea.
+- Una aplicación LLM existente, permiso para cambiarla y una acción de trabajo para la tarea. Si la aplicación muestra **[!UICONTROL Solo lectura]**, consulte [Aplicaciones de solo lectura](/help/guides/permissions.md#read-only).
 - Un widget publicado para la apertura directa o la visualización de archivos. Las acciones de solo texto pueden proporcionar una búsqueda de mención, pero no puntos de entrada.
 - `@adobe/llm-apps-runtime` 1.3.0 y, para las características del widget, `@adobe/llmapps-sdk` 0.2.1 o versiones compatibles posteriores. Solicite al mantenedor de la aplicación que confirme ambas versiones y actualice los scripts de los widgets servidos si es necesario.
 - Aplicación conectada y cliente compatible. Para [!DNL ChatGPT], marque [compatibilidad con la plataforma](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support).
@@ -38,11 +38,11 @@ Necesita:
 
 1. Abra la aplicación y seleccione **[!UICONTROL Acciones]**.
 1. Abra la acción que desee configurar.
-1. Seleccione la ficha **[!UICONTROL Extensiones ChatGPT]**.
+1. Select usa la ficha **[!UICONTROL Extensiones de ChatGPT]**.
 
 La pestaña también está disponible durante la creación de la acción. Esta guía utiliza una acción existente y revisada.
 
-Seleccione **[!UICONTROL Guardar cambios]** después de editar. Para publicar la configuración, sigue [Implementa tu aplicación](/help/guides/deploy-your-app.md), luego [actualiza la conexión de ChatGPT](/help/guides/test-in-chatgpt.md#refresh-after-app-changes) o sigue las [instrucciones de prueba del conector Claude](/help/guides/test-in-claude.md).
+Select **[!UICONTROL Guardar cambios]** después de editarlos. Para publicar la configuración, sigue [Implementa tu aplicación](/help/guides/deploy-your-app.md), luego [actualiza la conexión de ChatGPT](/help/guides/test-in-chatgpt.md#refresh-after-app-changes) o sigue las [instrucciones de prueba del conector Claude](/help/guides/test-in-claude.md).
 
 ## Elija dónde abrirán la aplicación los usuarios {#configure-entrypoints}
 
@@ -95,7 +95,7 @@ Requiere **Claude Pro, Max, Ultra, Team o Enterprise** con la [nueva experiencia
 Para abrir un punto de entrada global en **[!DNL Claude]**:
 
 1. [Conecta tu aplicación a Claude](/help/guides/test-in-claude.md#add-the-custom-connector).
-1. Seleccione **[!UICONTROL artefactos]** en la barra lateral. En **[!UICONTROL Crear algo nuevo]**, seleccione el punto de entrada de su aplicación. Desplácese por la fila si es necesario.
+1. **[!UICONTROL Artefactos]** de Select en la barra lateral. En **[!UICONTROL Crear algo nuevo]**, seleccione el punto de entrada de su aplicación. Desplácese por la fila si es necesario.
 1. También puede seleccionar **+** junto a **[!UICONTROL Artefactos]** en la barra lateral y elegir el punto de entrada en el menú. En este ejemplo, seleccione **Hogar** en la aplicación conectada **probar aplicaciones de línea**.
 
 ![Menú de artefactos Claude que muestra el punto de entrada Global de inicio para el conector de aplicaciones de prueba conectado](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-menu.png)
@@ -110,7 +110,7 @@ Los puntos de entrada de archivos requieren el escritorio [!DNL ChatGPT].
 
 Para un visor de catálogos CSV preparado:
 
-1. Seleccione la casilla de verificación **[!UICONTROL Archivo]**, seleccione **[!UICONTROL Agregar extensión]** e introduzca `.csv`. Añada cada extensión admitida en su propio campo.
+1. Marque la casilla de verificación **[!UICONTROL Archivo]** en Select, seleccione **[!UICONTROL Agregar extensión]** e introduzca `.csv`. Añada cada extensión admitida en su propio campo.
 1. En **[!UICONTROL Detalles de la acción]** > **[!UICONTROL Parámetros de entrada]**, confirme un parámetro de **Objeto** denominado `file` que acepte `name` y `resourceUri`. Al seleccionar Archivo, se agrega una entrada Object opcional si no existe ningún parámetro `file`; compruebe cualquier definición existente. No se pueden requerir otras entradas. Mantenga `file` como opcional si también se selecciona Global o Hilo.
 1. En un cliente de escritorio admitido, abra un archivo `.csv` no confidencial con la aplicación.
 
@@ -124,13 +124,12 @@ Para un visor de catálogos CSV preparado:
 
 En **[!UICONTROL modo de visualización]**:
 
-1. Definir **[!UICONTROL pantalla cuando el modelo]** la inicia en `inline`, `fullscreen` o **[!UICONTROL Sin preferencia]**.
-1. Seleccione los **[!UICONTROL modos de visualización de recursos compatibles]** del widget: en línea, a pantalla completa o ambos. Deje ambas casillas sin seleccionar para utilizar los valores predeterminados de host.
-1. Elija **[!UICONTROL Visualización inicial del recurso]**. Si ha seleccionado modos compatibles, se debe incluir el modo inicial.
+1. Select usa los **[!UICONTROL modos de visualización de recursos compatibles]** del widget: **[!UICONTROL En línea]**, **[!UICONTROL Pantalla completa]** o ambos. Deje ambas casillas sin seleccionar para utilizar los valores predeterminados de host.
+1. Establezca **[!UICONTROL Initial display]** en **[!UICONTROL Host default]**, **[!UICONTROL Inline]** o **[!UICONTROL Fullscreen]**. Si ha seleccionado modos compatibles, se debe incluir el modo inicial. La misma preferencia se aplica cuando el modelo inicia el widget y en [!DNL Claude].
 
-Son preferencias; [!DNL ChatGPT] elige la presentación final. La pantalla completa no crea una pestaña del panel lateral: para ello, utilice un punto de entrada de subproceso.
+Son preferencias; el host elige la presentación final. La pantalla completa no crea una pestaña del panel lateral: para ello, utilice un punto de entrada de subproceso.
 
-![Modo de visualización: en línea y a pantalla completa desmarcada, la visualización del recurso inicial establecida en Host predeterminado y el lanzamiento del modelo establecido en Sin preferencia](/help/assets/guide-chatgpt-extensions/display-settings.png)
+![Modo de visualización: pantalla completa y en línea desactivada y la pantalla inicial establecida en el host predeterminado; los contornos rojos marcan ambos ajustes](/help/assets/guide-chatgpt-extensions/display-settings.png)
 
 Compruebe que el widget se puede utilizar en cada modo que anuncie.
 
@@ -169,14 +168,14 @@ SDK también admite vínculos profundos específicos de ChatGPT, contexto de sel
 | Si el widget proporciona | Probar |
 |---|---|
 | Un vínculo a un elemento | Abra el vínculo y confirme que aparece el producto deseado |
-| Contexto de selección | Seleccione un producto no confidencial y haga una pregunta al respecto |
+| Contexto de selección | Select es un producto no confidencial y haga una pregunta al respecto |
 | Un control de borrador o de nueva conversación | Confirme que el mensaje se abre donde se espera y que no se envía automáticamente un borrador |
 
 La mensajería básica de widgets y otras API estándar de SDK no son solo de ChatGPT. Pregunte al mantenedor qué extensiones implementa el widget; consulte la [documentación de SDK](https://www.npmjs.com/package/@adobe/llmapps-sdk).
 
 ## Cambiar o quitar una extensión {#change-or-remove}
 
-En la misma ficha, borre la casilla de verificación del punto de entrada o desactive **[!UICONTROL Habilitar menciones de composición]**. Borrar archivo si no quedan extensiones. Para quitar el icono compartido, seleccione **[!UICONTROL Borrar icono]**. Para restaurar los valores predeterminados de pantalla, seleccione **[!UICONTROL Sin preferencia]**, borre los modos admitidos y seleccione **[!UICONTROL Host predeterminado]**.
+En la misma ficha, borre la casilla de verificación del punto de entrada o desactive **[!UICONTROL Habilitar menciones de composición]**. Borrar archivo si no quedan extensiones. Para quitar el icono compartido, seleccione **[!UICONTROL Borrar icono]**. Para restaurar los valores predeterminados de pantalla, borre los modos admitidos y establezca **[!UICONTROL Initial display]** en **[!UICONTROL Host default]**.
 
 Al eliminar un punto de entrada no se eliminan los archivos de acción o de usuario. Ver [definiciones y reglas de campo](/help/reference/reference-docs.md#chatgpt-extension-fields).
 
@@ -189,13 +188,13 @@ Al eliminar un punto de entrada no se eliminan los archivos de acción o de usua
 | Error al configurar o ver el archivo | Agregue una extensión compatible, confirme la entrada del objeto `file` y utilice un cliente de escritorio compatible. El widget debe implementar ese formato de archivo |
 | Error al guardar el archivo | Confirme la compatibilidad de edición y el permiso de escritura. Reconciliar conflictos en lugar de sobrescribir contenido más reciente; reducir el contenido sobredimensionado |
 | La URL del icono no se puede guardar | Introduzca una URL de imagen o un URI de datos válidos, o borre el icono opcional. Prefiera una URL de imagen HTTPS pública |
-| La configuración de visualización se rechaza o ignora | Incluya el modo inicial entre los modos compatibles. ChatGPT controla la presentación final |
+| La configuración de visualización se rechaza o ignora | Incluya el modo inicial entre los modos compatibles. El host controla la presentación final |
 | Las menciones no pueden activarse | Compruebe el comportamiento de solo lectura, la visibilidad de la aplicación y la entrada `query`. Guarde la eliminación del proveedor antiguo antes de habilitar su reemplazo. |
 | La búsqueda no devuelve ningún elemento o un error | Pruebe con un elemento conocido. Los resultados vacíos pueden ser válidos; informe de los elementos conocidos que faltan o de los errores al mantenedor de la búsqueda |
-| No se pueden cargar las acciones | Use **[!UICONTROL Reintentar cargar acciones de aplicación]** o **[!UICONTROL Actualizar acciones de aplicación]** cuando se le ofrezcan |
+| No se pueden cargar las acciones | Use **[!UICONTROL Reintentar cargar acciones de aplicación]** cuando se le ofrezcan |
 | Error al crear el borrador | Compruebe la compatibilidad del cliente. No enviar automáticamente un mensaje destinado a ser un borrador |
 | Faltan los cambios guardados | Implemente en el entorno probado, actualice la conexión y confirme que se han publicado los cambios del widget |
-| Bloqueos de punto de entrada de configuración no admitidos guardar | Seleccione las casillas de verificación Global, Hilo o Archivo admitidas, o deje todas sin marcar |
+| Bloqueos de punto de entrada de configuración no admitidos guardar | Select usa las casillas de verificación Global, Hilo o Archivo admitidas, o bien deja todas sin marcar |
 
 Para obtener asistencia, registre la aplicación, el entorno, el cliente, el paso con errores y el error visible. No incluya tokens, direcciones URL privadas ni datos confidenciales.
 

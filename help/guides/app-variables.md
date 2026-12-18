@@ -1,9 +1,9 @@
 ---
 title: Configuración de variables y secretos de aplicaciones
 description: Añada variables específicas del entorno a la aplicación de aplicaciones LLM de Adobe, léalas en un controlador de acciones, implemente y solucione problemas comunes.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1184'
+source-wordcount: '1216'
 ht-degree: 1%
 ---
 
@@ -27,6 +27,7 @@ Las variables contienen configuraciones no confidenciales. Los secretos están d
 
 Necesita:
 
+- **Permiso para cambiar la aplicación.** En el caso de una aplicación con sus propios repositorios, si la aplicación muestra **[!UICONTROL Solo lectura]**, no podrá agregar, actualizar ni eliminar variables. Ver [Permisos para crear y administrar aplicaciones](/help/guides/permissions.md#read-only).
 - **Acceso al repositorio de controladores de su aplicación** para actualizar los controladores que necesitan leer variables.
 - **`@adobe/llm-apps-runtime`1.1.0 o posterior** en ese repositorio. Compruebe la versión antes de utilizar el asistente que aparece a continuación.
 
@@ -122,7 +123,7 @@ Para configurar el otro entorno, selecciónelo en **[!UICONTROL Workspace]**, re
 
 ### Actualización de una variable {#update-or-delete}
 
-1. Seleccione el control de edición en la fila de la variable.
+1. Select utiliza el control de edición en la fila de la variable.
 2. Revise el **[!UICONTROL valor actual]** de la variable e introduzca un **[!UICONTROL valor nuevo]**.
 
    ![Actualizar GREETING_PREFIX — cambiar el valor de Good day a Howdy](/help/assets/guide-app-variables/update-variable-dialog.png)
@@ -135,7 +136,7 @@ Al actualizar una variable, solo se cambia su valor. Usted **no puede** cambiar 
 ### Eliminar una variable {#delete-a-variable}
 
 1. Compruebe si alguna acción sigue requiriendo la variable. Si es necesario, actualice e inserte el controlador **first**.
-2. Seleccione el control de eliminación en la fila de la variable. Para eliminar varias entradas, selecciona sus casillas y elige **[!UICONTROL Eliminar]**.
+2. Select el control de eliminación en la fila de la variable. Para eliminar varias entradas, selecciona sus casillas y elige **[!UICONTROL Eliminar]**.
 3. Revise los nombres en el cuadro de diálogo de confirmación y, a continuación, seleccione **[!UICONTROL Eliminar]**.
 
    ![Eliminar GREETING_PREFIX — confirmar eliminación permanente](/help/assets/guide-app-variables/delete-variable-dialog.png)

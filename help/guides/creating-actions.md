@@ -1,9 +1,9 @@
 ---
 title: Creación de acciones
 description: Genere acciones de aplicación LLM de Adobe desde un sitio web público, siga el progreso de generación, revise el trabajo generado o elija la creación manual de acciones.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1074'
+source-wordcount: '1104'
 ht-degree: 0%
 ---
 
@@ -26,6 +26,8 @@ La forma en que obtengas las acciones depende de cómo [hayas creado la aplicaci
 
 Esta opción se aplica a las aplicaciones con sus propios repositorios. Abra la página de la aplicación.
 
+Para crear o revisar acciones, necesita permiso para cambiar la aplicación. Si la página de la aplicación muestra **[!UICONTROL Solo lectura]**, estos controles no están disponibles; consulte [Permisos para crear y administrar aplicaciones](/help/guides/permissions.md#own-repositories).
+
 En la sección **[!UICONTROL Acciones]**, **[!UICONTROL ¿Cómo desea que se generen las acciones?]** ofrece dos opciones:
 
 | Opción | Úselo cuando |
@@ -37,9 +39,9 @@ Al crear la aplicación no se selecciona ninguna de estas opciones.
 
 ## Generación de acciones desde un sitio web {#generate-from-website}
 
-1. Seleccionar **[!UICONTROL acciones de compilación automáticamente]**.
+1. Select **[!UICONTROL Generar acciones automáticamente]**.
 2. En **[!UICONTROL Su sitio web]**, escriba un sitio web HTTPS público que represente los productos, servicios o tareas de los clientes de su marca. Este ejemplo utiliza `https://frescopa.coffee/`.
-3. Seleccione **[!UICONTROL Generar mis acciones]**.
+3. Select **[!UICONTROL Generar mis acciones]**.
 
 ![Acciones: generación automática seleccionada con el sitio web público introducido antes de iniciar](/help/assets/guide-creating-actions/build-choice.png)
 
@@ -49,7 +51,7 @@ Al seleccionar **[!UICONTROL Generar mis acciones]** se inicia la generación; a
 
 ### Seguir progreso de generación
 
-La página de la aplicación muestra **[!UICONTROL Se están generando acciones]**. Seleccione **[!UICONTROL Ir a acciones]** o abrir **[!UICONTROL acciones]** desde la navegación para seguir el progreso.
+La página de la aplicación muestra **[!UICONTROL Se están generando acciones]**. Select **[!UICONTROL Vaya a las acciones]** o abra **[!UICONTROL acciones]** desde la navegación para seguir el progreso.
 
 La interfaz de usuario calcula hasta 30 minutos para la generación. Salga de la página y vuelva más tarde si es necesario.
 
@@ -101,7 +103,7 @@ La revisión no es una implementación. Las acciones no estarán disponibles a t
 Si prefiere no generar acciones desde un sitio web:
 
 1. En la opción de creación de acciones de la página de la aplicación, selecciona **[!UICONTROL Yo mismo crearé acciones]**.
-2. Seleccione **[!UICONTROL Crearé mis acciones]**.
+2. Select **[!UICONTROL Crearé mis acciones]**.
 3. En la página Acciones, seleccione **[!UICONTROL Crear acción]**.
 4. Siga [Crear una acción desde cero](/help/guides/create-action.md) para definir los metadatos, implementar un controlador y conectar un widget si es necesario.
 

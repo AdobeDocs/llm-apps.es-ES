@@ -1,9 +1,9 @@
 ---
 title: Cree su aplicación
 description: Cree una aplicación LLM de Adobe en el patio de recreo desde su sitio web o con sus propios repositorios añadidos a Cloud Manager.
-source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
+source-git-commit: 62aaf04d1baea91a6df4cf052a05831007a739e0
 workflow-type: tm+mt
-source-wordcount: '2451'
+source-wordcount: '2546'
 ht-degree: 1%
 ---
 
@@ -26,27 +26,26 @@ Abra [Aplicaciones LLM de Adobe](https://experience.adobe.com/llm-apps). La pág
 | | **[!UICONTROL Probar en el patio]** | **[!UICONTROL Crear aplicación LLM]** |
 |---|---|---|
 | Úselo para lo siguiente | Explore la experiencia en minutos con una aplicación lista para probar creada desde su sitio web. | Cree una aplicación en los repositorios que posee. |
-| Usted proporciona | Un nombre de aplicación, la dirección URL de su sitio web, un programa de AEM y una región de datos. | Se agregaron dos repositorios a [!DNL Cloud Manager], un nombre de aplicación y una región de datos. |
+| Usted proporciona | Un nombre de aplicación, la URL de su sitio web, un programa y entorno de AEM y una región de datos. | Se agregaron dos repositorios a [!DNL Cloud Manager], un nombre de aplicación, un entorno de AEM y una región de datos. También necesita [permisos en ese entorno](/help/guides/permissions.md#own-repositories). |
 | Repositorios | Adobe los crea y aloja en [!DNL GitHub]. Puede invitar a colaboradores para que trabajen en ellos. | Sus repositorios, en [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] o [!DNL Azure DevOps]. |
 | Acciones | Adobe analiza el sitio web, genera las acciones, las revisa e implementa la aplicación en Fase automáticamente, normalmente en 30-40 minutos. | Puede iniciar la generación de acciones desde la página de la aplicación o crear acciones usted mismo y, a continuación, revisarlas e implementarlas. |
 
 La IU describe el patio como un entorno de zona protegida: el sitio web de producción, las aplicaciones y las configuraciones existentes no se cambian. Mover una aplicación de Playground a sus propios repositorios aún no está disponible. Ver [Mover a sus propios repositorios](#move-to-your-own-repositories).
 
-## Creación de una aplicación de Playground {#playground}
+## Crear una aplicación de entorno de pruebas {#playground}
 
 1. En la página de bienvenida, seleccione **[!UICONTROL Probar en el patio]**. También puedes seleccionar **[!UICONTROL Crear una aplicación Playground]** en el menú que está junto a **Tu aplicación** en la página de una aplicación con tus propios repositorios.
 1. Escriba **[!UICONTROL LLM App Name]**. Use un nombre que identifique la marca o experiencia, como *Frescopa Coffee*.
 1. Escriba la **[!UICONTROL dirección URL del sitio web]** de un sitio web público que represente los productos, servicios o tareas del cliente de su marca, por ejemplo `https://frescopa.coffee/`. La plataforma analiza este sitio web para generar las acciones de la aplicación. Utilice un sitio web que esté autorizado a analizar.
-1. Seleccione **[!UICONTROL Comprobar sitio web]**. La plataforma abre el sitio web del mismo modo que lo hace durante la generación, lo que puede tardar hasta un minuto. Continuar cuando **[!UICONTROL lleguemos a su sitio web.]** . Si la comprobación indica que no se puede acceder al sitio web, corrija la dirección y vuelva a comprobarlo.
-1. En **[!UICONTROL ¿Quién puede administrar esta aplicación?]**, seleccione un programa de AEM. Los usuarios con el rol de Desarrollador de AEM en ese programa pueden crear e implementar la aplicación. El programa de AEM no ha cambiado.
+1. En **[!UICONTROL ¿Quién puede administrar esta aplicación?]**, seleccione el **[!UICONTROL programa de AEM]** y el **[!UICONTROL entorno de AEM]** al que pertenece la aplicación. El programa y el entorno de AEM no se han modificado.
 1. En la **[!UICONTROL región de datos de Application Insights]**, elija **[!UICONTROL Estados Unidos (EE.UU.)]** o **[!UICONTROL Europa (UE)]**.
-1. Seleccione **[!UICONTROL Crear aplicación]**.
+1. Select **[!UICONTROL Crear aplicación]**.
 
-![Cree su aplicación LLM — Detalles de la aplicación Playground con el nombre de la aplicación, una dirección URL del sitio web comprobada, el programa AEM y la región de datos; el contorno rojo marca la dirección URL del sitio web y el sitio web de comprobación](/help/assets/guide-infrastructure/playground-app-details.png)
+![Cree su aplicación LLM — Detalles de la aplicación Playground con el nombre de la aplicación, la URL del sitio web, un programa de AEM seleccionado y el entorno de AEM (nombres enmascarados), y la región de datos; las marcas de contorno rojas ¿Quién puede administrar esta aplicación?](/help/assets/guide-infrastructure/playground-app-details.png)
 
 >[!IMPORTANT]
 >
->La región de datos del programa AEM y Application Insights no se puede cambiar una vez creada la aplicación. La región determina dónde se almacenan los datos de Application Insights de la aplicación.
+>El programa de AEM, el entorno de AEM y la región de datos de Application Insights no se pueden cambiar una vez creada la aplicación. La región determina dónde se almacenan los datos de Application Insights de la aplicación.
 
 Para salir sin crear la aplicación, selecciona **[!UICONTROL Cancelar]** y luego **[!UICONTROL Descartar]**.
 
@@ -73,9 +72,9 @@ Una vez finalizada la instalación, la página de la aplicación muestra **Su ru
 
 ![Página de la aplicación Playground: su ruta para el inicio, el vínculo del entorno de prueba, las acciones generadas con las vistas previas de los widgets y la implementación; los contornos rojos marcan Copiar URL, Administrar acciones e Implementar](/help/assets/guide-infrastructure/playground-home.png)
 
-1. **Pruebe su aplicación y comparta el vínculo con sus compañeros de equipo.** Seleccione **[!UICONTROL Copiar URL]** para copiar el vínculo **[!UICONTROL Entorno de prueba]**, la URL del servidor MCP de ensayo de la aplicación. Úsalo para probar la aplicación en [ChatGPT](/help/guides/test-in-chatgpt.md) o [Claude](/help/guides/test-in-claude.md), y compártela con tu equipo. Seleccione **[!UICONTROL Consulte las directrices]** para obtener instrucciones sobre las pruebas.
-1. **Compruebe las acciones y widgets que hemos creado para usted.** Cada tarjeta muestra una acción y una previsualización de su widget. Seleccione **[!UICONTROL Administrar acciones]** para abrir las acciones, editarlas o agregar nuevas. Ver [Revisar las acciones generadas](/help/guides/creating-actions.md#review-generated-actions).
-1. **Personalice su aplicación e implemente sus cambios.** Cambie la lógica empresarial en el repositorio del controlador o la interfaz de usuario en el repositorio de widgets y, a continuación, seleccione **[!UICONTROL Implementar]**. Seleccione **[!UICONTROL Guía de personalización]** para obtener ayuda. Ver [Personalizar un controlador generado](/help/guides/customize-handler.md) y [Personalizar un widget generado](/help/guides/widgets.md).
+1. **Pruebe su aplicación y comparta el vínculo con sus compañeros de equipo.** Select **[!UICONTROL Copie la URL]** para copiar el vínculo **[!UICONTROL Entorno de prueba]**, la URL del servidor MCP de ensayo de la aplicación. Úsalo para probar la aplicación en [ChatGPT](/help/guides/test-in-chatgpt.md) o [Claude](/help/guides/test-in-claude.md), y compártela con tu equipo. Select **[!UICONTROL Consulte las directrices]** para obtener instrucciones sobre las pruebas.
+1. **Compruebe las acciones y widgets que hemos creado para usted.** Cada tarjeta muestra una acción y una previsualización de su widget. Select **[!UICONTROL Administrar acciones]** para abrir las acciones, editarlas o agregar nuevas. Ver [Revisar las acciones generadas](/help/guides/creating-actions.md#review-generated-actions).
+1. **Personalice su aplicación e implemente sus cambios.** Cambie la lógica empresarial en el repositorio del controlador o la interfaz de usuario en el repositorio de widgets y, a continuación, seleccione **[!UICONTROL Implementar]**. **[!UICONTROL Guía de personalización]** de Select para obtener ayuda. Ver [Personalizar un controlador generado](/help/guides/customize-handler.md) y [Personalizar un widget generado](/help/guides/widgets.md).
 
 ### Trabajar en los repositorios de Playground {#playground-repository-access}
 
@@ -83,7 +82,7 @@ Adobe aloja los repositorios de la aplicación Playground en [!DNL GitHub]. Para
 
 1. Escriba un **[!UICONTROL nombre de usuario de GitHub]**. Los colaboradores no tienen por qué pertenecer a su organización.
 1. En **[!UICONTROL Acceso]**, seleccione **[!UICONTROL Puede editar]** o **[!UICONTROL Puede ver]**.
-1. Seleccione **[!UICONTROL Invitar]**.
+1. Select **[!UICONTROL Invitar]**.
 
 ![Configuración de la aplicación: sección del repositorio con nombres de repositorio enmascarados y acceso al repositorio con los controles de nombre de usuario, acceso e invitación de GitHub descritos](/help/assets/guide-infrastructure/playground-repository-access.png)
 
@@ -103,8 +102,8 @@ En la página de bienvenida, seleccione **[!UICONTROL Crear aplicación LLM]**. 
 
 ### Antes de empezar {#own-repositories-prerequisites}
 
-- Acceso al programa [!DNL Cloud Manager] al que pertenecerá la aplicación.
-- Dos repositorios, uno para controladores de acciones y otro para widgets. Los repositorios vacíos están bien, incluido un repositorio que contiene solo el archivo LÉAME que su host de Git creó.
+- Los permisos para administrar aplicaciones en el entorno de AEM a los que pertenecerá la aplicación: acceso a su programa [!DNL Cloud Manager], la función **Desarrollador**, un derecho de [!DNL App Builder] y la pertenencia de **Administradores de AEM** al entorno. Ver [Permisos para crear y administrar aplicaciones](/help/guides/permissions.md).
+- Dos repositorios en el mismo programa [!DNL Cloud Manager], uno para controladores de acciones y otro para widgets. Los repositorios vacíos están bien, incluido un repositorio que contiene solo el archivo LÉAME que su host de Git creó.
 - Ambos repositorios [se agregaron a Cloud Manager](https://experienceleague.adobe.com/es/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositorios privados, con la propiedad validada y el estado **Listo**. [!DNL Cloud Manager] debe poder escribirles; un token de acceso de solo lectura no es suficiente.
 
 Solo aparecen en la lista los repositorios que aloje usted mismo. No se admiten los repositorios hospedados por Adobe en [!DNL Cloud Manager].
@@ -132,7 +131,7 @@ El repositorio de acciones contiene los controladores del lado del servidor y la
 
 1. En **[!UICONTROL programa de Cloud Manager]**, seleccione el programa que contiene el repositorio de acciones.
 2. En **[!UICONTROL repositorio de Cloud Manager]**, seleccione el repositorio de acciones. Si falta, agréguelo en [!DNL Cloud Manager] con **[!UICONTROL Ir a Cloud Manager]** y, a continuación, actualice la lista.
-3. Seleccione **[!UICONTROL Validar repositorio]**. La validación inicializa un repositorio vacío con la plantilla de aplicaciones LLM de Adobe. Un repositorio existente debe contener un proyecto de acciones compatible.
+3. Select **[!UICONTROL Validar repositorio]**. La validación inicializa un repositorio vacío con la plantilla de aplicaciones LLM de Adobe. Un repositorio existente debe contener un proyecto de acciones compatible.
 4. Cuando aparezca **[!UICONTROL Repositorio validado]**, seleccione **[!UICONTROL Siguiente paso]**.
 
 ![Configuración de la infraestructura de acción: programa y repositorio de Cloud Manager seleccionados, con repositorio validado](/help/assets/guide-infrastructure/action-repository.png)
@@ -143,13 +142,13 @@ La plataforma inserta el código de acción generado en una rama de este reposit
 
 Los widgets son respuestas visuales opcionales adjuntas a las acciones, como tarjetas de productos o formularios de reserva. Edge Delivery Services (EDS) les sirve desde un sitio que utiliza su repositorio de widgets.
 
-1. En **[!UICONTROL Origen del widget]**, seleccione **[!UICONTROL Seleccionar el repositorio del widget manualmente]**.
+1. En **[!UICONTROL Origen del widget]**, seleccione **[!UICONTROL Repositorio de widgets de Select manualmente]**.
 
-   ![Configuración de la infraestructura de widgets — Origen del widget con Seleccionar repositorio de widgets manualmente](/help/assets/guide-infrastructure/widget-source.png)
+   ![Configuración de la infraestructura de widgets — Origen del widget con el repositorio de widgets de Select manualmente](/help/assets/guide-infrastructure/widget-source.png)
 
-2. En **[!UICONTROL programa de Cloud Manager]**, seleccione el programa que contiene el repositorio de widgets. Puede diferir del programa del repositorio de acciones.
+2. El **[!UICONTROL programa Cloud Manager]** es el programa del repositorio de acciones y no se puede cambiar.
 3. En **[!UICONTROL repositorio de Edge Delivery Services]**, seleccione el repositorio de widgets. No seleccione el repositorio de acciones.
-4. Seleccione **[!UICONTROL Validar repositorio]**. La validación inicializa un repositorio vacío con la plantilla de AEM. Un repositorio existente debe ser un proyecto EDS compatible.
+4. Select **[!UICONTROL Validar repositorio]**. La validación inicializa un repositorio vacío con la plantilla de AEM. Un repositorio existente debe ser un proyecto EDS compatible.
 
 Lo que sucede a continuación depende de dónde se aloje el repositorio de widgets.
 
@@ -159,7 +158,7 @@ Para un repositorio en [!DNL GitLab], [!DNL Bitbucket], [!DNL Azure DevOps] o [!
 
 ![Configuración de la infraestructura de widgets: se ha validado el repositorio de widgets y el sitio de Edge Delivery Services al que Cloud Manager lo sincroniza](/help/assets/guide-infrastructure/widget-repository.png)
 
-[!DNL Cloud Manager] sincroniza el código del repositorio con ese sitio, por lo que no necesita Sincronización de código de AEM. Seleccione **[!UICONTROL Siguiente paso]**.
+[!DNL Cloud Manager] sincroniza el código del repositorio con ese sitio, por lo que no necesita Sincronización de código de AEM. Select **[!UICONTROL Siguiente paso]**.
 
 Si la validación informa de que no hay ningún sitio vinculado, vincule el repositorio a un sitio EDS en [!DNL Cloud Manager] con **Traer su propio Git** y vuelva a validar. Ver [Trae tu propio Git](https://www.aem.live/developer/byo-git).
 
@@ -169,7 +168,7 @@ Un repositorio de [!DNL GitHub] utiliza la sincronización de código de AEM par
 
 ##### Configuración del acceso al sitio de AEM {#aem-site-access}
 
-**Nueva instalación:** Seleccione **[!UICONTROL Instalar sincronización de código de AEM]** y conceda acceso al repositorio de widgets. Complete el asistente de instalación en la página de confirmación de la instalación para agregarse como administrador del sitio.
+**Nueva instalación:** Select **[!UICONTROL Instale AEM Code Sync]** y asígnele acceso al repositorio de widgets. Complete el asistente de instalación en la página de confirmación de la instalación para agregarse como administrador del sitio.
 
 **Sitio EDS existente:** Mantenga su instalación de sincronización de código de AEM y confirme que cubre el repositorio de widgets seleccionado. Pida al administrador de un sitio existente que abra la Administración de usuarios de AEM en `https://tools.aem.live/tools/user-admin/index.html/?org=<org>&site=<site>` y agregue su cuenta de Adobe con el rol `admin`. No es necesario volver a instalar la sincronización de código.
 
@@ -207,15 +206,18 @@ Si la validación falla, sigue el mensaje para comprobar [acceso al sitio AEM](#
 El último paso del asistente es **[!UICONTROL Detalles de la aplicación]**.
 
 1. Escriba **[!UICONTROL LLM App Name]**. Use un nombre que identifique la marca o experiencia, como *Frescopa Coffee*.
-2. En **[!UICONTROL ¿Quién puede administrar esta aplicación?]**, el asistente muestra el programa del repositorio de acciones. No se puede cambiar aquí.
-3. En la **[!UICONTROL región de datos de Application Insights]**, elija **[!UICONTROL Estados Unidos (EE.UU.)]** o **[!UICONTROL Europa (UE)]**.
-4. Seleccione **[!UICONTROL Crear aplicación]**.
+2. En **[!UICONTROL ¿Quién puede administrar esta aplicación?]**, el **[!UICONTROL programa de AEM]** es el programa de su repositorio de acciones. No se puede cambiar aquí.
+3. En **[!UICONTROL Entorno de AEM]**, seleccione el entorno al que pertenece la aplicación. La aplicación hereda sus permisos de este entorno: las personas pueden administrar la aplicación si se enumeran en **[!UICONTROL Usuarios]** en el perfil de **Administradores de AEM** para Autor o Publicación de este entorno, y también tienen el rol de **Desarrollador** y acceso de [!DNL App Builder] en su organización. Solo se enumeran los entornos en los que cumpla estos requisitos. Ver [Permisos para crear y administrar aplicaciones](/help/guides/permissions.md).
+4. En la **[!UICONTROL región de datos de Application Insights]**, elija **[!UICONTROL Estados Unidos (EE.UU.)]** o **[!UICONTROL Europa (UE)]**.
+5. Select **[!UICONTROL Crear aplicación]**.
 
 >[!IMPORTANT]
 >
->La región de datos del programa AEM y Application Insights no se puede cambiar una vez creada la aplicación. La región determina dónde se almacenan los datos de Application Insights de la aplicación.
+>El programa de AEM, el entorno de AEM y la región de datos de Application Insights no se pueden cambiar una vez creada la aplicación. La región determina dónde se almacenan los datos de Application Insights de la aplicación.
 
-Si no hay ningún programa de AEM disponible, solicite a su administrador acceso. Si la carga de los programas falla, seleccione **[!UICONTROL Reintentar cargar los programas]**.
+La vinculación de la aplicación no cambia nada en el programa o entorno de AEM.
+
+Si no hay ningún programa de AEM disponible, solicite a su administrador acceso. Si la carga de los programas falla, seleccione **[!UICONTROL Reintentar cargar los programas]**. Si ningún entorno es elegible, pídale a sus administradores el acceso que falta descrito en [Permisos para crear y administrar aplicaciones](/help/guides/permissions.md#own-repositories).
 
 El asistente abre la página de la aplicación después de crearla. Al crear la aplicación, **no** inicia la generación de acciones; iníciela desde la página de la aplicación.
 

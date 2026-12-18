@@ -1,9 +1,9 @@
 ---
 title: Autentique usuarios finales con su propio proveedor de identidad
 description: Active la autenticación de usuario final para su aplicación LLM de Adobe para que una plataforma LLM admitida firme el usuario con su proveedor de identidad antes de llamar a las acciones protegidas.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2151'
+source-wordcount: '2161'
 ht-degree: 0%
 ---
 
@@ -54,6 +54,7 @@ Configure la autenticación **por entorno**. **[!UICONTROL Fase]** y **[!UICONTR
 - Un proveedor de identidad OAuth 2.1 u OpenID Connect que emite **tokens de acceso JWT** firmados con un algoritmo asimétrico. No se admiten tokens opacos ni tokens firmados por HMAC. Consulte [Requisitos de token](/help/reference/authentication-reference.md#token-requirements).
 - Acceso de administrador a ese proveedor de identidad para registrar una API y un cliente.
 - La aplicación se implementó al menos una vez en el entorno que está configurando. La URL del servidor MCP implementado es el valor al que deben vincularse los tokens.
+- Para una aplicación con sus propios repositorios, [permiso para cambiar la aplicación](/help/guides/permissions.md#own-repositories). Si la aplicación muestra **[!UICONTROL Solo lectura]**, consulte [Aplicaciones de solo lectura](/help/guides/permissions.md#read-only).
 
 ## Copiar el identificador de recurso
 
@@ -135,7 +136,7 @@ Select **[!UICONTROL Guardar]** cuando haya terminado. Los cambios de modo y ám
 
 >[!NOTE]
 >
->El tiempo de ejecución actual admite este comportamiento de autenticación mixta, verificado con la versión 1.1.5. Las aplicaciones implementadas anteriormente pueden requerir una actualización y una reimplementación en tiempo de ejecución. Algunas compilaciones de interfaz de usuario siguen mostrando una advertencia heredada de que Claude requiere autenticación para todo el conector. Compruebe el tiempo de ejecución implementado y use la opción **[!UICONTROL Iniciar sesión cuando sea necesario]** actual de Claude, en lugar de depender de la advertencia.
+>El tiempo de ejecución actual admite este comportamiento de autenticación mixta, verificado con la versión 1.1.5. Las aplicaciones implementadas anteriormente pueden requerir una actualización y una reimplementación en tiempo de ejecución. Compruebe el tiempo de ejecución implementado y use la opción **[!UICONTROL Iniciar sesión cuando sea necesario]** actual de Claude.
 
 ## Implementación del cambio
 
@@ -210,7 +211,7 @@ El complemento o conector existente utiliza la configuración actualizada despu�
 
 ### [!DNL ChatGPT]
 
-En el cuadro de diálogo **[!UICONTROL Nuevo complemento]**, configure **[!UICONTROL Autenticación]** para que coincida con la forma en que configuró las acciones de la aplicación:
+En [chatgpt.com/plugins](https://chatgpt.com/plugins), seleccione **[!UICONTROL Agregar]** y después **[!UICONTROL Agregar servidor MCP personalizado]**. Elija el método de autenticación que coincida con la forma en que configuró las acciones de la aplicación:
 
 | Acciones de la aplicación | Seleccionar |
 |--------------------|--------|

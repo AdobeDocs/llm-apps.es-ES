@@ -1,10 +1,10 @@
 ---
 title: Configuración de Adobe Analytics y Customer Journey Analytics
 description: Reenvíe eventos de aplicaciones LLM de Adobe a su propio grupo de informes de Adobe Analytics y a la vista de datos de Customer Journey Analytics a través de un flujo de datos de Adobe Experience Platform.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2976'
-ht-degree: 2%
+source-wordcount: '3006'
+ht-degree: 3%
 ---
 
 # Configuración de Adobe Analytics y Customer Journey Analytics {#analytics-setup}
@@ -45,6 +45,7 @@ Necesita:
 
 - **Un tiempo de ejecución y SDK compatibles.** El repositorio del controlador debe usar `@adobe/llm-apps-runtime` 1.2.0 o posterior. Para los widgets de EDS, utilice la versión LLM Apps SDK 0.1.13 o posterior. Para actualizar una aplicación anterior a la última versión en tiempo de ejecución y a SDK antes de habilitar Analytics, sigue [Actualizar una aplicación existente](/help/guides/upgrade-existing-app.md). Las aplicaciones que cumplen estos requisitos no necesitan una actualización.
 - **Los grupos de campos agénticos.** Su organización debe estar habilitada para los grupos de campos Información de agente y Evento de conversación. Si estos grupos de campos no aparecen al agregar grupos de campos a un esquema, póngase en contacto con el equipo de cuenta de Adobe. Ver [Implementar perspectivas de conversación](https://experienceleague.adobe.com/es/docs/analytics-platform/using/conversation-insights/implement#schema-and-datasets). Las llamadas de acción se registran en el campo `agenticExperience.tools` de Información de agente, que se encuentra en Beta en [!DNL Experience Platform].
+- **Permiso para cambiar la aplicación.** En el caso de una aplicación con sus propios repositorios, guarde la configuración de Analytics e implemente para cambiar la aplicación. Ver [Permisos para crear y administrar aplicaciones](/help/guides/permissions.md#own-repositories).
 - **[!DNL Experience Platform]permisos** para crear áreas de nombres, esquemas, conjuntos de datos y flujos de datos de identidad en su zona protegida.
 - **Para el permiso [!DNL Adobe Analytics]:** para administrar grupos de informes y reglas de procesamiento. Los administradores de productos tienen ambas de forma predeterminada.
 - **Para [!DNL Customer Journey Analytics]:** acceso de administrador de producto para crear conexiones y vistas de datos.
@@ -230,14 +231,14 @@ Se requiere **para:** [!DNL Adobe Analytics] y [!DNL Customer Journey Analytics]
 >Después de guardar, la secuencia de datos es de solo lectura en la configuración de la aplicación. Póngase en contacto con el equipo de aplicaciones LLM para cambiarlo o para desactivar Analytics. Compruebe el ID de la secuencia de datos antes de guardar. Aún puede cambiar el grupo de informes y el conjunto de datos en el propio conjunto de datos.
 
 1. Abra la aplicación y seleccione **[!UICONTROL Configuración]** en el panel de navegación izquierdo.
-2. Seleccione la ficha **[!UICONTROL Analytics]**.
+2. Select usa la ficha **[!UICONTROL Analytics]**.
 3. Activar **[!UICONTROL Habilitar Analytics]**.
 4. En **[!UICONTROL ID de secuencia de datos]**, pegue el ID de [Paso 5](#datastream).
 5. En **[!UICONTROL Requisitos]**, seleccione **[!UICONTROL Ver detalles]** y confirme que su aplicación cumple todos los requisitos.
 
    ![Configuración de la aplicación, ficha Analytics: habilitar Analytics activado, campo ID de secuencia de datos vacío y lista de requisitos expandida](/help/assets/guide-analytics/analytics-settings.png)
 
-6. Seleccione **[!UICONTROL Guardar cambios]**.
+6. Select **[!UICONTROL Guardar cambios]**.
 7. [Implemente su aplicación](/help/guides/deploy-your-app.md) en Fase. La configuración se aplica en la siguiente implementación en cada entorno.
 
 >[!NOTE]
@@ -291,7 +292,7 @@ Añada estos campos de esquema como componentes:
 | Llamadas de acción fallidas | `agenticExperience.tools.failed` | Dimensión |
 | Motivo del error | `agenticExperience.tools.errorReason` | Dimensión |
 | Plataforma | `agenticExperience.agents.name` | Dimensión |
-| Intento del usuario | `conversation.prompt.raw.text` | Dimensión |
+| Intención del usuario | `conversation.prompt.raw.text` | Dimensión |
 | Conversación | `conversation.conversationID` | Dimensión |
 | Etiqueta del widget | `web.webInteraction.name` | Dimensión |
 
@@ -335,7 +336,7 @@ Cuando los datos parezcan correctos, [implemente su aplicación](/help/guides/de
 | **La página** muestra `mcp:<code identifier>`, pero **la intención del usuario** y los campos de acción están vacíos | El repositorio del controlador usa `@adobe/llm-apps-runtime` 1.2.0 o posterior, y se implementó después de la actualización. Consulte [Antes de comenzar](#before-you-begin). |
 | **Intención de usuario** está vacío para algunas acciones | La regla de procesamiento de [Paso 4](#processing-rule) usa las variables de datos de contexto exactamente como se muestran, en minúsculas y con la eVar correcta. La acción tiene activada la opción **[!UICONTROL Recopilar intención del usuario]**. La regla solo se aplica a los datos recopilados después de guardarla. |
 | [!DNL Customer Journey Analytics] muestra menos eventos que el conjunto de datos | **[!UICONTROL Importar todos los datos nuevos]** está activado. Los eventos sin identidad principal se omiten, por ejemplo las llamadas de acción desde plataformas que no proporcionan un ID de usuario. |
-| No puede cambiar el ID de la secuencia de datos ni desactivar Analytics | Estos ajustes son de solo lectura en la Configuración de la aplicación después de la activación. Póngase en contacto con el equipo de aplicaciones LLM para obtener ayuda. Para enrutar los datos a otro sitio, cambie el grupo de informes o el conjunto de datos en el propio conjunto de datos. |
+| No puede cambiar el ID de la secuencia de datos ni desactivar Analytics | Esta configuración es de solo lectura en la configuración de la aplicación después de la activación. Póngase en contacto con el equipo de aplicaciones LLM para obtener ayuda. Para enrutar los datos a otro sitio, cambie el grupo de informes o el conjunto de datos en el propio conjunto de datos. |
 
 ## Siguientes pasos {#whats-next}
 
