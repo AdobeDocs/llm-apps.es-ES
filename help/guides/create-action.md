@@ -1,9 +1,9 @@
 ---
 title: Crear una acción desde cero
 description: Defina una acción en aplicaciones LLM de Adobe y, a continuación, cree su controlador y el widget EDS con un asistente de codificación de IA o a mano, pruébelo e impleméntelo.
-source-git-commit: a01299ed1498ad865a87dffed1d956e049a76586
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2431'
+source-wordcount: '2453'
 ht-degree: 0%
 ---
 
@@ -29,6 +29,7 @@ Necesita:
 
 - Una aplicación LLM.
 - Acceso al controlador de la aplicación y a los repositorios EDS. Para una aplicación de Playground, [invítate como colaborador](/help/guides/create-app.md#playground-repository-access).
+- Para una aplicación con sus propios repositorios, [permiso para cambiar la aplicación](/help/guides/permissions.md#own-repositories). Si la aplicación muestra **[!UICONTROL Solo lectura]**, consulte [Aplicaciones de solo lectura](/help/guides/permissions.md#read-only).
 
 ## Cómo encaja una acción
 
@@ -275,7 +276,7 @@ Si la página del widget aún no existe, deje vacías las direcciones URL de la 
 
 ## Guardar la acción
 
-Seleccione **[!UICONTROL Crear nueva acción]**. La acción aparece en la página Acciones con el distintivo **No implementado**.
+Select **[!UICONTROL Crear nueva acción]**. La acción aparece en la página Acciones con el distintivo **No implementado**.
 
 Al guardar, se crean los metadatos, pero la acción sigue necesitando un controlador.
 
@@ -566,7 +567,7 @@ Widget URL:
 https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
 ```
 
-Utilice el origen donde su sitio EDS sirve a la página. El nombre del sitio de EDS puede diferir del repositorio de GitHub y de los nombres de los propietarios. Agregue ese origen a los dominios de conexión y de recursos de **[!UICONTROL CSP Configuration]**, además de cualquier otro origen desde el que se cargue el widget. Seleccione **[!UICONTROL Guardar cambios]**.
+Utilice el origen donde su sitio EDS sirve a la página. El nombre del sitio de EDS puede diferir del repositorio de GitHub y de los nombres de los propietarios. Agregue ese origen a los dominios de conexión y de recursos de **[!UICONTROL CSP Configuration]**, además de cualquier otro origen desde el que se cargue el widget. Select **[!UICONTROL Guardar cambios]**.
 
 La configuración del widget guardado se aplicará en la siguiente implementación.
 

@@ -1,9 +1,9 @@
 ---
 title: Campos de acción y widget
 description: Definiciones de los campos de metadatos de acción, parámetros, widgets, CSP y permisos en aplicaciones LLM de Adobe.
-source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1197'
+source-wordcount: '1207'
 ht-degree: 2%
 ---
 
@@ -125,11 +125,11 @@ La política de seguridad de contenido controla los dominios externos con los qu
 
 ## Campos de extensión de ChatGPT {#chatgpt-extension-fields}
 
-Esta configuración opcional utiliza metadatos de la extensión OpenAI. Los puntos de entrada globales también funcionan en [!DNL Claude] con los mismos metadatos y la misma configuración de `openai/`; esta compatibilidad no se extiende a las demás opciones de esta sección. La disponibilidad varía según el host y el cliente. Para ver los requisitos y pasos, consulte [Configurar extensiones de ChatGPT](/help/guides/chatgpt-extensions.md).
+Esta configuración opcional utiliza metadatos de la extensión OpenAI. Los puntos de entrada globales también funcionan en [!DNL Claude] con los mismos metadatos y configuración de `openai/`, y **Initial display** también establece la preferencia de visualización de [!DNL Claude]. Las otras opciones de esta sección se aplican únicamente a [!DNL ChatGPT]. La disponibilidad varía según el host y el cliente. Para ver los requisitos y pasos, consulte [Configurar extensiones de ChatGPT](/help/guides/chatgpt-extensions.md).
 
 ### Puntos de entrada e iconos de acción
 
-Los puntos de entrada requieren un widget. Seleccione cualquier combinación de Global, Hilo y Archivo para el mismo widget o deje todo sin marcar. Global y Thread invocan la acción sin entradas; File proporciona solo el objeto `file`. Otras entradas necesarias impiden que funcione el punto de entrada correspondiente. Si el archivo se combina con global o subproceso, `file` debe ser opcional.
+Los puntos de entrada requieren un widget. Select cualquier combinación de Global, Thread y File para el mismo widget o deje todo sin marcar. Global y Thread invocan la acción sin entradas; File proporciona solo el objeto `file`. Otras entradas necesarias impiden que funcione el punto de entrada correspondiente. Si el archivo se combina con global o subproceso, `file` debe ser opcional.
 
 | Campo | Descripción |
 |---|---|
@@ -145,9 +145,8 @@ Esta configuración de widget es independiente de los puntos de entrada. El host
 
 | Campo | Opciones y comportamiento predeterminado |
 |---|---|
-| **Pantalla cuando el modelo la inicia** | `inline`, `fullscreen` o **Sin preferencia** |
 | **Modos de visualización de recursos admitidos** | **En línea**, **Pantalla completa** o ambos. Ninguno de los dos seleccionados mantiene vigentes las opciones predeterminadas de host |
-| **Visualización inicial del recurso** | **Host predeterminado**, **En línea** o **Pantalla completa**. Cuando se seleccionan los modos admitidos, se debe incluir el modo inicial |
+| **Visualización inicial** | **Host predeterminado**, **En línea** o **Pantalla completa**. Se aplica a [!DNL ChatGPT], incluidos los lanzamientos del modelo, y a [!DNL Claude], donde **Pantalla completa** solicita el panel lateral. Cuando se seleccionan los modos admitidos, se debe incluir el modo inicial |
 
 ### Menciones del compositor
 

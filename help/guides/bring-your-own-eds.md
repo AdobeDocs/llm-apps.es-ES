@@ -2,9 +2,9 @@
 title: Traer su propio proyecto de Edge Delivery Services
 description: Conecte un proyecto de servicios de entrega perimetral de Adobe existente a una acción de aplicaciones LLM de Adobe.
 hidefromtoc: true
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '901'
+source-wordcount: '926'
 ht-degree: 2%
 ---
 
@@ -28,6 +28,7 @@ Necesita:
 - Permiso para agregar dependencias y crear bloques en ese repositorio.
 - Permiso para configurar encabezados de respuesta para el sitio EDS.
 - Una acción en [!DNL LLM Apps] con un controlador que devuelve `structuredContent`.
+- Para una aplicación con sus propios repositorios, [permiso para cambiar la aplicación](/help/guides/permissions.md#own-repositories). Si la aplicación muestra **[!UICONTROL Solo lectura]**, consulte [Aplicaciones de solo lectura](/help/guides/permissions.md#read-only).
 
 Cuando vincula un repositorio existente, la plataforma comprueba `scripts/aem.js`, `blocks/`, `styles/styles.css` y `head.html`. La incrustación también importa `scripts/scripts.js` y llama a su función `decorateMain` exportada para preparar bloques. Mantener intacto el contrato de carga de bloques de EDS. Los archivos necesarios por sí solos no confirman que un proyecto muy personalizado se procese correctamente.
 
@@ -148,7 +149,7 @@ Para obtener detalles de configuración de EDS, consulte [Servicio de configurac
 
 ## Configurar la acción
 
-En [!DNL LLM Apps], abra la acción y seleccione **[!UICONTROL Detalles del widget LLM]**. En **[!UICONTROL Información de widget]**, establezca **[!UICONTROL Tipo de widget]** en **[!UICONTROL EDS]** y luego expanda **[!UICONTROL URL de plantilla]**.
+En [!DNL LLM Apps], abra la acción y seleccione **[!UICONTROL Detalles del widget LLM]**. En **[!UICONTROL Información de widget]**, establezca **[!UICONTROL Tipo de widget]** en **[!UICONTROL Bloque de Edge Delivery Services]** y luego expanda **[!UICONTROL URL de plantilla]**.
 
 Escriba
 
@@ -166,7 +167,7 @@ Escriba
 
 Reemplace los ejemplos con el mismo origen del sitio de trabajo y la misma página que verificó anteriormente. Configure los dominios CSP y los permisos de explorador con el menor privilegio. El origen de EDS debe permitirse tanto para las conexiones, como la recuperación de fragmentos de página, como para los recursos, como los scripts de bloque y los estilos. Añada otros orígenes únicamente cuando el widget lo requiera.
 
-Seleccione **[!UICONTROL Guardar cambios]** y vuelva a implementarlos en el entorno que está probando. La configuración del widget guardado no actualiza el servidor MCP en ejecución hasta la implementación.
+Select **[!UICONTROL Guarde los cambios]** y vuelva a implementarlos en el entorno que está probando. La configuración del widget guardado no actualiza el servidor MCP en ejecución hasta la implementación.
 
 Para ver las definiciones de los campos, consulte [Campos de acción y widget](/help/reference/reference-docs.md).
 

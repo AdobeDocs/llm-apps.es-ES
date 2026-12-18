@@ -1,9 +1,9 @@
 ---
 title: Implemente la aplicación
 description: Aprenda a implementar la aplicación LLM de Adobe en el ensayo y la producción mediante la interfaz de usuario de las aplicaciones LLM.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '458'
+source-wordcount: '486'
 ht-degree: 0%
 ---
 
@@ -17,11 +17,13 @@ Cuando haya revisado las acciones generadas o insertado su propio código de con
 
 **En esta guía:** Aprenda a implementar su aplicación en Stage, compruebe el resultado de la implementación y copie la URL de su servidor MCP para realizar pruebas. La implementación en Producción después de la prueba se realiza correctamente.
 
+Para implementar una aplicación con sus propios repositorios, necesita [permiso para cambiar la aplicación](/help/guides/permissions.md#own-repositories). Si la aplicación muestra **[!UICONTROL Solo lectura]**, **[!UICONTROL Implementar]** no está disponible; consulte [Aplicaciones de solo lectura](/help/guides/permissions.md#read-only).
+
 ## Inicio de la implementación
 
 Abra la página Detalles de la aplicación y seleccione **[!UICONTROL Implementar]**.
 
-Seleccione el entorno de destino y luego seleccione **[!UICONTROL Implementar]**.
+Select usa el entorno de destino y, a continuación, selecciona **[!UICONTROL Implementar]**.
 
 Si los controladores utilizan [variables de aplicación](/help/guides/app-variables.md), configúrelas para el entorno de destino antes de implementarlas. Las variables agregadas, actualizadas o eliminadas tienen efecto en esta implementación; Fase y Producción tienen valores independientes.
 
@@ -40,13 +42,13 @@ La implementación se ejecuta en cuatro pasos:
 
 ## Después de una implementación correcta
 
-Cuando se completen todos los pasos, el cuadro de diálogo mostrará **Implementación correcta**.
+Cuando se completen todos los pasos, el cuadro de diálogo mostrará **[!UICONTROL Implementación correcta]**.
 
-Para cerrar el cuadro de diálogo, seleccione **Cerrar**. En la página Detalles de la aplicación, desplácese hasta **[!UICONTROL Probar la aplicación]**:
+Para cerrar el cuadro de diálogo, seleccione **[!UICONTROL Cerrar]**. En la página Detalles de la aplicación, desplácese hasta **[!UICONTROL Probar la aplicación]**:
 
 ![Detalle de la aplicación: copie la URL del servidor MCP](/help/assets/guide-onboarding-agent/app-mcp-url.png)
 
-Cada entorno implementado muestra una URL de servidor MCP. Seleccione **[!UICONTROL Copiar URL]** y utilícelo para crear un complemento o conector en la plataforma LLM de destino.
+Cada entorno implementado muestra una URL de servidor MCP. Select **[!UICONTROL Copie la dirección URL]** y utilícela para crear un complemento o conector en la plataforma LLM de destino.
 
 La sección **Historial de implementaciones** muestra las últimas 10 implementaciones:
 

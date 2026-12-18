@@ -1,9 +1,9 @@
 ---
 title: Información general sobre las aplicaciones LLM de Adobe
 description: Descubra qué son las aplicaciones LLM de Adobe, cómo funcionan y cómo empezar a crear su aplicación.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '631'
+source-wordcount: '676'
 ht-degree: 1%
 ---
 
@@ -13,7 +13,9 @@ ht-degree: 1%
 
 [!DNL Adobe LLM Apps] permite que su marca ofrezca acciones útiles (como la detección de productos, las comprobaciones de disponibilidad o las reservas de servicios) en asistentes de IA admitidos, como [!DNL ChatGPT] y [!DNL Claude].
 
->[!VIDEO](https://video.tv.adobe.com/v/3504878/?captions=spa&learn=on&enablevpops)
+**En esta guía:** Aprenda qué hace [!DNL LLM Apps], los conceptos clave detrás de una aplicación y cómo empezar a crear su primera aplicación.
+
+>[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
 Puede abrir [!DNL LLM Apps] desde [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/) o ir directamente a [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
@@ -73,9 +75,11 @@ Para obtener detalles técnicos sobre qué generar y cómo funcionan juntos los 
 
 Cree la aplicación en tres pasos:
 
-1. [Cree su aplicación](/help/guides/create-app.md). Seleccione **[!UICONTROL Probar en el patio]** para obtener una aplicación lista para probar creada desde su sitio web, o **[!UICONTROL Crear aplicación LLM]** para usar sus propios repositorios agregados a [!DNL Cloud Manager].
+1. [Cree su aplicación](/help/guides/create-app.md). Select **[!UICONTROL Pruebe en Playground]** para obtener una aplicación lista para probar creada desde su sitio web, o **[!UICONTROL Cree una aplicación LLM]** para usar sus propios repositorios agregados a [!DNL Cloud Manager].
 2. [Cree sus acciones](/help/guides/creating-actions.md). Una aplicación de Playground genera, revisa e implementa sus acciones en Stage automáticamente. En el caso de las aplicaciones con sus propios repositorios, pida a la plataforma que analice su sitio web y genere acciones o créelas usted mismo.
 3. [Implementar y probar la aplicación](/help/guides/deploy-your-app.md). Revise el trabajo generado, impleméntelo en Fase y pruébelo en una plataforma LLM compatible.
+
+Para crear o cambiar una aplicación con sus propios repositorios, necesita permisos específicos de [!DNL Cloud Manager], Admin Console y AEM; consulte [Permisos para crear y administrar aplicaciones](/help/guides/permissions.md).
 
 La generación automática le proporciona un punto de partida con el comportamiento de ejemplo. Antes de poner la aplicación a disposición de los clientes, [conecta tus controladores a tus sistemas](/help/guides/customize-handler.md) y [personaliza los widgets](/help/guides/widgets.md).
 

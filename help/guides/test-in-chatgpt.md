@@ -1,9 +1,9 @@
 ---
 title: Pruebe su aplicación LLM como complemento de ChatGPT
 description: Cree un complemento ChatGPT a partir de la URL de su servidor MCP de aplicaciones LLM de Adobe y pruébelo en una conversación.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '641'
+source-wordcount: '642'
 ht-degree: 0%
 ---
 
@@ -36,7 +36,7 @@ En [!DNL LLM Apps]:
 ## Creación del complemento
 
 1. Abra [chatgpt.com/plugins](https://chatgpt.com/plugins).
-2. Seleccione **+**, luego **[!UICONTROL Agregar servidor MCP personalizado]**.
+2. Select **[!UICONTROL Add]** y **[!UICONTROL Agregar servidor MCP personalizado]**.
 3. Configure la conexión:
    - **[!UICONTROL Nombre]**: el nombre del complemento.
    - **[!UICONTROL Descripción]**: opcional.
@@ -47,8 +47,8 @@ En [!DNL LLM Apps]:
    >
    >Si ha activado la autenticación de usuario final, seleccione **[!UICONTROL OAuth]** cuando cada acción esté configurada en **[!UICONTROL Requerida]** o **[!UICONTROL Mixta]** para una combinación de acciones públicas y protegidas, donde se ofrecen esas opciones. Ver [Autenticar usuarios finales con su propio proveedor de identidad](/help/guides/authentication.md).
 
-4. Seleccione **[!UICONTROL Entiendo y deseo continuar]**.
-5. Seleccione **[!UICONTROL Crear como complemento]**.
+4. Select **[!UICONTROL Entiendo y deseo continuar]**.
+5. Select **[!UICONTROL Crear como complemento]**.
 6. Revise las herramientas y los metadatos detectados y, a continuación, instale o conecte el complemento resultante. Complete el inicio de sesión si la aplicación lo requiere.
 
 OpenAI es propietario de la interfaz de usuario de configuración y su diseño puede variar según la cuenta. Siga las [instrucciones de conexión](https://developers.openai.com/plugins/deploy/connect-chatgpt) actuales si las etiquetas mostradas difieren.

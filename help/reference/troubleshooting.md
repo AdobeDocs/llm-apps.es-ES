@@ -1,9 +1,9 @@
 ---
 title: Solucionar problemas de aplicaciones LLM de Adobe
 description: Resuelva problemas comunes de infraestructura, generación de acciones, controlador, widget, implementación, autenticación y conexión a la plataforma LLM.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1674'
+source-wordcount: '1847'
 ht-degree: 0%
 ---
 
@@ -20,8 +20,12 @@ Comience con el síntoma observable. No comparta credenciales, tokens, direccion
 | Síntoma | Qué debe probar |
 |---------|-------------|
 | Error al configurar la aplicación Playground | Lea el error en **[!UICONTROL El programa de instalación no finalizó]** y después seleccione **[!UICONTROL Reintentar]**. Si la página no puede comprobar el progreso, seleccione **[!UICONTROL Comprobar de nuevo]**; la instalación continúa en segundo plano. Si aparece **[!UICONTROL Su aplicación no se implementó en Stage]**, revise las acciones e implemente la aplicación usted mismo. Ver [Crear una aplicación de patio](/help/guides/create-app.md#playground-setup) |
-| **[!UICONTROL Comprobar que el sitio web]** no puede llegar al sitio web | Confirme que la dirección es un sitio web HTTPS público que se carga sin iniciar sesión y vuelva a comprobarlo. La comprobación abre el sitio del mismo modo que la generación de acciones. Ver [Crear una aplicación de patio](/help/guides/create-app.md#playground) |
 | No hay ningún programa de AEM disponible | Solicite a su administrador acceso al programa. Si no se pudo cargar, seleccione **Reintentar cargar los programas** |
+| No se admite ningún entorno de AEM o no se puede crear en el entorno seleccionado | Necesita la función Desarrollador, acceso activo a App Builder y membresía bajo **Usuarios** en el perfil de Administradores de AEM para Autor o Publicar en ese entorno. Ver [Permisos para crear y administrar aplicaciones](/help/guides/permissions.md#own-repositories) |
+| La aplicación muestra **[!UICONTROL Solo lectura]** o sus botones no están disponibles | Select **[!UICONTROL Sólo lectura]** para ver el acceso que falta y, a continuación, pídale a su administrador que lo solicite. Si **[!UICONTROL no pudimos comprobar su acceso.]** En su lugar, actualice la página. Ver [aplicaciones de solo lectura](/help/guides/permissions.md#read-only) |
+| Un cambio o implementación falla con un error de permiso | Cada cambio en una aplicación con sus propios repositorios requiere el mismo acceso. Vuelva a cargar la página. Si la aplicación muestra **[!UICONTROL Solo lectura]**, selecciónela para ver el acceso que falta y pídale al administrador. Ver [Permisos para crear y administrar aplicaciones](/help/guides/permissions.md#own-repositories) |
+| **[!UICONTROL Aparecerá un vínculo de esta aplicación a un entorno de AEM]** | La aplicación se creó antes de que las aplicaciones se vincularan a un entorno, por lo que nadie puede editarla. Select, su entorno y su programa. Si la aplicación no tiene ninguno, seleccione **[!UICONTROL Vincular aplicación]**. Ver [Vincular una aplicación existente](/help/guides/permissions.md#link-existing-app) |
+| La validación del repositorio solicita la función Desarrollador o el acceso de Administradores de AEM | Solicite a su administrador el acceso a la lista y, a continuación, seleccione de nuevo **Validar repositorio**. Ver [Permisos para crear y administrar aplicaciones](/help/guides/permissions.md#own-repositories) |
 | Los nuevos repositorios no aparecen | Agregue el repositorio al programa Cloud Manager como repositorio privado y espere a que su estado sea **Listo**. A continuación, vuelva a abrir la lista de repositorios. No se admiten repositorios alojados por Adobe en Cloud Manager |
 | No hay ningún sitio de Edge Delivery Services vinculado | Un repositorio de widgets que no esté en GitHub debe estar vinculado a un sitio EDS en Cloud Manager con Traer su propio Git. Vincúlelo y luego selecciona **Validar repositorio** de nuevo. Ver [Traer tu propio Git](https://www.aem.live/developer/byo-git) |
 | Error de validación del repositorio de acciones o widgets | Utilice un proyecto existente compatible o un repositorio vacío. Use repositorios separados para acciones y widgets, luego seleccione **Validar repositorio** nuevamente |
@@ -47,7 +51,7 @@ Comience con el síntoma observable. No comparta credenciales, tokens, direccion
 |---------|-------------|
 | El widget no se procesa | Compruebe la URL del script, la URL del widget, HTTPS, la publicación EDS, los dominios CSP y los encabezados CORS |
 | El widget se procesa pero no muestra datos | Llame al controlador con el Inspector MCP y compare su forma `structuredContent` con los campos leídos de `bridge.toolResult` |
-| El widget funciona en la vista previa directa pero no en ChatGPT | La vista previa directa puede utilizar datos de ejemplo. Pruebe el resultado del controlador implementado y compruebe que CORS y CSP permiten el origen EDS |
+| El widget funciona en la vista previa directa, pero no en la plataforma LLM | La vista previa directa puede utilizar datos de ejemplo. Pruebe el resultado del controlador implementado y compruebe que CORS y CSP permiten el origen EDS |
 | La solicitud del explorador está bloqueada | Añada solo el origen requerido al campo CSP correcto y vuelva a implementar |
 | El Editor de encabezados HTTP no puede guardar la configuración | Use el [Servicio de configuración de AEM](https://aem.live/docs/config-service-setup) o pídale al administrador de EDS que inicialice la configuración de los encabezados del sitio |
 
